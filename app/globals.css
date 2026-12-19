@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-botanical: #080b09;
+  --color-on-botanical: #f2efe9;
+  --color-leaf: #0e1310;
+  --color-on-leaf: #f2efe9;
+  --color-moss: #1c241f;
+  --color-cream: #f2efe9;
+  --color-sage: #8c968e;
+  --color-chlorophyll: #68a357;
+  --color-on-chlorophyll: #080b09;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  --font-display: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
+  --font-headline: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
+  --font-body: "Pretendard", var(--font-noto-sans-kr), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-telemetry: var(--font-jetbrains-mono), monospace;
+
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
+}
+
+:root {
+  --bg-botanical: #080b09;
+  --surface-leaf: #0e1310;
+  --border-moss: #1c241f;
+  --text-cream: #f2efe9;
+  --text-sage: #8c968e;
+  --accent-chlorophyll: #68a357;
+  --on-chlorophyll: #080b09;
+
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section-space: 64px;
+
+  --ease-state: cubic-bezier(0, 0, 0.2, 1);
+  --ease-focus: cubic-bezier(0.2, 0, 0, 1);
+  --duration-state: 150ms;
+  --duration-drawer: 300ms;
+  --duration-corridor: 400ms;
+}
+
+/* Strict 0px Architectural Geometry globally */
+*,
+*::before,
+*::after {
+  border-radius: 0px;
+}
+
+html,
+body {
+  background-color: var(--bg-botanical);
+  color: var(--text-cream);
+}
+
+/* Semantic Multilingual Editorial Typography */
+.type-display-hero {
+  font-family: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
+  font-size: clamp(2.15rem, 6vw, 5.5rem);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.type-display-hero em,
+.type-display-hero i {
+  font-style: italic;
+  color: var(--text-cream);
+}
+
+.type-display-dish {
+  font-family: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.type-display-dish em,
+.type-display-dish i {
+  font-style: italic;
+  color: var(--text-cream);
+}
+
+.type-headline-story {
+  font-family: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.type-body-narrative {
+  font-family: "Pretendard", var(--font-noto-sans-kr), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: rgba(242, 239, 233, 0.85);
+}
+
+@media (max-width: 640px) {
+  .type-body-narrative {
+    font-size: 16px;
+  }
+}
+
+:lang(ko) {
+  word-break: keep-all;
+}
+
+.type-telemetry-tag {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Seamless Vignette Radial Mask on Dark-Ground Food Photography */
+.photo-vignette-mask {
+  -webkit-mask-image: radial-gradient(circle, black 55%, transparent 100%);
+  mask-image: radial-gradient(circle, black 55%, transparent 100%);
+}
+
+/* 4-Corner L-Shaped Architectural Brackets */
+.corner-brackets {
+  position: relative;
+}
+
+.corner-brackets::before,
+.corner-brackets::after,
+.corner-brackets > .bracket-bottom::before,
+.corner-brackets > .bracket-bottom::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--border-moss);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.corner-brackets::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid var(--border-moss);
+  border-left: 1px solid var(--border-moss);
+}
+
+.corner-brackets::after {
+  top: 0;
+  right: 0;
+  border-top: 1px solid var(--border-moss);
+  border-right: 1px solid var(--border-moss);
+}
+
+.corner-brackets > .bracket-bottom::before {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1px solid var(--border-moss);
+  border-left: 1px solid var(--border-moss);
+}
+
+.corner-brackets > .bracket-bottom::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid var(--border-moss);
+  border-right: 1px solid var(--border-moss);
+}
+
+/* Stage 2 Active Dish Card Elevation */
+.dish-stage-card {
+  transition:
+    transform var(--duration-corridor) var(--ease-focus),
+    opacity var(--duration-drawer) var(--ease-state);
+}
+
+@media (min-width: 1024px) {
+  .dish-stage-card.is-active {
+    transform: translateY(-28px) scale(1.05);
+    opacity: 1;
+    z-index: 15;
+  }
+}
+
+.dish-stage-card.is-active {
+  opacity: 1;
+  z-index: 15;
+}
+
+.dish-stage-card:not(.is-active) .dish-card-media {
+  opacity: 0.45;
+  transition: opacity var(--duration-drawer) var(--ease-state);
+}
+
+.dish-stage-card:not(.is-active):hover .dish-card-media {
+  opacity: 0.78;
+}
+
+/* Hide scrollbars cleanly on horizontal track */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "042",
+    "publishedDate": "2026-12-16",
+    "readMinutes": 3,
+    "tags": ["morning", "kombu", "steam"],
+    "title": {
+      "en": "Morning Steam Over Kombu & Wild Chives",
+      "vi": "Làn Khói Sớm Trên Nước Phổ Tai & Hẹ Rừng",
+      "ko": "다시마와 야생 부추 위의 아침 수증기"
+    },
+    "blocks": {
+      "context": {
+        "en": "At dawn, the kitchen stays dark save for a single overhead tungsten lamp. We begin with dried kelp, toasted daikon peels, and scored shiitake caps that release their umami slowly without boiling.",
+        "vi": "Lúc rạng sáng, gian bếp chìm trong tĩnh lặng chỉ với một ngọn đèn vàng treo cao. Mọi thứ khởi đầu từ phổ tai khô, vỏ củ cải trắng nướng và nấm đông cô khía hoa tỏa vị ngọt thanh chậm rãi.",
+        "ko": "새벽의 부엌은 천장의 텅스텐 조명 하나만을 켠 채 어둠 속에 머뭅니다. 말린 다시마와 구운 무 껍질, 칼집 낸 표고버섯이 끓지 않는 온도에서 천천히 감칠맛을 풀어냅니다."
+      },
+      "ingredientFocus": {
+        "en": "Rather than masking vegetables beneath heavy sauces, our daily bowls rely on temperature contrast: scalding clear broth poured directly over chilled mung bean sprouts and hand-snipped garden chives.",
+        "vi": "Thay vì che lấp rau củ dưới lớp sốt đặc, những tô ăn hàng ngày dựa vào độ tương phản nhiệt độ: nước dùng trong nóng rẫy chan trực tiếp lên giá đỗ ướp lạnh và hẹ vườn cắt tay.",
+        "ko": "무거운 소스로 채소의 결을 가리는 대신 온도 대비에 집중합니다. 차갑게 식힌 숙주와 손으로 다듬은 정원 부추 위로 뜨거운 맑은 육수를 바로 붓습니다."
+      },
+      "dailyPractice": {
+        "en": "The ritual takes twenty unhurried minutes—proof that plant-based nourishment feels richest when treated with patience rather than urgency.",
+        "vi": "Nghi thức buổi sáng ấy chỉ tốn hai mươi phút thư thả—minh chứng rằng ẩm thực thực vật trọn vẹn nhất khi được chăm chút bằng sự kiên nhẫn.",
+        "ko": "이 고요한 의식은 단 20분이면 충분합니다. 서두름 대신 기다림으로 대할 때 식물성 한 끼가 가장 깊어진다는 작은 증명입니다."
+      }
+    },
+    "media": {
+      "posterUrl": "https://lh3.googleusercontent.com/aida/ALJJyrDo_QslPNkKoVYWpqqC1-8kO9tmTvMF0SZxMZw1bKJgkfgwZ96RuQfmH-rmJPnpelJ5B0JEY9_kq9-RT-OS8maa9Vl9fGZzeL3okhUCjkB49c08wx9tg-T4cfLGjZ1ZjZvvPG6bMTHzkCGae00in4b7HFuqYu3I9rQebxWPyuOXUaEWYHetoVzbO2elRwe30qeMA6efdmSR7jU_GjeoAaFxLTQYkex6Jbl1yYa3ZTyLOxgoFHfriJl5yDB_",
+      "alt": {
+        "en": "Low-angle steam rising from a ceramic bowl of botanical rice noodles, chives, and scored shiitake",
+        "vi": "Góc thấp làn khói bốc lên từ tô gốm bún gạo thảo mộc, lá hẹ và nấm đông cô khía hoa",
+        "ko": "세라믹 볼의 쌀국수와 부추, 칼집 낸 표고버섯 위로 피어오르는 수증기"
+      },
+      "isLiveShot": true
+    }
+  },
+  {
+    "id": "043",
+    "publishedDate": "2026-12-17",
+    "readMinutes": 4,
+    "tags": ["fermentation", "kimchi", "cast-iron"],
+    "title": {
+      "en": "Fermentation as Quiet Architecture",
+      "vi": "Lên Men Như Một Kiến Trúc Tĩnh Lặng",
+      "ko": "고요한 건축으로서의 발효"
+    },
+    "blocks": {
+      "context": {
+        "en": "Three-week aged vegan kimchi brings bright acidity to buckwheat noodles without a drop of fish sauce.",
+        "vi": "Kim chi thuần chay ủ ba tuần mang lại độ chua thanh sắc nét cho sợi mì kiều mạch mà không cần một giọt nước mắm nào.",
+        "ko": "젓갈 한 방울 없이 3주간 숙성한 비건 김치가 메밀국수에 맑고 선명한 산미를 더해줍니다."
+      },
+      "ingredientFocus": {
+        "en": "Pressed enoki mushrooms are seared dry in cast iron until their edges crisp like lace, balancing the cool crunch of soybean sprouts.",
+        "vi": "Nấm kim châm ép chặt áp chảo gang khô cho rìa giòn như lớp ren mỏng, cân bằng độ giòn mát của giá đậu nành.",
+        "ko": "무쇠팬에 눌러 구운 팽이버섯의 가장자리가 레이스처럼 바삭하게 익으며 차가운 콩나물의 아삭함과 균형을 이룹니다."
+      },
+      "dailyPractice": {
+        "en": "Every element sits on matte black stoneware so the natural ochre and crimson pigments speak without distraction.",
+        "vi": "Từng thành phần đặt trên gốm đen mờ để sắc vàng đất và đỏ thẫm tự nhiên tự cất tiếng nói không bị phân tâm.",
+        "ko": "모든 재료는 무광 흑유 그릇 위에 놓여 자연스러운 황토빛과 붉은빛이 오롯이 드러납니다."
+      }
+    },
+    "media": {
+      "posterUrl": "https://lh3.googleusercontent.com/aida/ALJJyrCcPuGyFAdQbA2yD59MHAP6S4iVDPWERb0KzO6OAuzTYx1iNhDyHNpatTpTr1qUA_B50f3qST31uR284bQN7OJza1dYPHm-opD8y03dUoFphnsfoMuBId7S1cJneM_tF-PCHW1aZH5uUs7pmCBvqT3LY_J2F7WlpKy5CS-zKIRADJEsqR0S4Rp5VOlxE1I26BaMC3dwRWDFsrK3az7L6mA6_uzMhen5evjCLYuYB52JwtxPyVbGDuLu9MM",
+      "alt": {
+        "en": "Low-angle spicy fermented cabbage noodles with roasted enoki clusters and golden tofu",
+        "vi": "Góc thấp mì kim chi cải thảo lên men cùng nấm kim châm nướng và đậu hũ vàng",
+        "ko": "구운 팽이버섯과 노릇한 두부를 곁들인 숙성 김치 메밀국수"
+      },
+      "isLiveShot": false
+    }
+  },
+  {
+    "id": "044",
+    "publishedDate": "2026-12-18",
+    "readMinutes": 2,
+    "tags": ["afternoon", "sourdough", "raw"],
+    "title": {
+      "en": "Three Tartines for an Unhurried Afternoon",
+      "vi": "Ba Lát Tartine Cho Buổi Chiều Thư Thả",
+      "ko": "느긋한 오후를 위한 세 가지 타르틴"
+    },
+    "blocks": {
+      "context": {
+        "en": "Sourdough toasted in olive oil forms the base for whipped avocado, lime zest, and fresh garden parsley.",
+        "vi": "Bánh mì men tự nhiên nướng dầu ô liu làm nền cho bơ đánh bông, vỏ chanh xanh và ngò tây vườn tươi.",
+        "ko": "올리브유에 구운 사워도우가 휘핑 아보카도, 라임 제스트, 신선한 파슬리의 바탕이 됩니다."
+      },
+      "ingredientFocus": {
+        "en": "Button mushrooms are sliced thick and caramelized with lemon thyme, while halved heirloom cherry tomatoes add burst sweetness alongside paper-thin radish.",
+        "vi": "Nấm mỡ thái dày áp chảo cùng lá xạ hương chanh, còn cà chua bi cổ bổ đôi mang vị ngọt mọng cạnh lát củ cải mỏng như giấy.",
+        "ko": "두툼하게 썬 양송이버섯은 레몬 타임과 함께 캐러멜라이징하고, 반으로 자른 에어룸 방울토마토와 얇은 래디쉬가 상큼한 단맛을 보탭니다."
+      },
+      "dailyPractice": {
+        "en": "Designed to be eaten by hand, these open-faced studies celebrate raw texture and minimal pantry intervention.",
+        "vi": "Được thiết kế để thưởng thức bằng tay, những lát bánh mở này tôn vinh kết cấu mộc mạc và sự tối giản trong gian bếp.",
+        "ko": "손으로 가볍게 집어 먹도록 구성된 이 오픈 샌드위치는 원물의 질감과 최소한의 조리를 기념합니다."
+      }
+    },
+    "media": {
+      "posterUrl": "https://lh3.googleusercontent.com/aida/ALJJyrDB3I6y_eSYqlmrPY_-pV-tSOwyEmlXdZuqVKUvDhlztkyXn_rdehFQBU7I9tR5pZn696u8IHin8RhBwOWQT3QaCJ-80-9DB45rGzCAP2B4_LyA6cQZ-IUwR2gG96rdAlVQG9MAjRHcmxXhAvSH8S-K5IbAfgqqO38owvMdJp1OyrQ0YmprwyhQ6wi8jzmFXyIq4XRbqV44hdJtpi6nGa-RYjfMLPnrdN9aLdFP6k0uHQdXBf_wslpuU4XP",
+      "alt": {
+        "en": "Overhead trio of smashed avocado, thyme-seared button mushrooms, and heirloom cherry tomatoes on toasted bread",
+        "vi": "Góc từ trên bộ ba bánh mì nướng phủ bơ nghiền, nấm mỡ xào xạ hương và cà chua bi cổ",
+        "ko": "아보카도, 타임 양송이버섯, 에어룸 토마토를 얹은 세 가지 타르틴"
+      },
+      "isLiveShot": false
+    }
+  }
+]

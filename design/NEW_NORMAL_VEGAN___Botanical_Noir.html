@@ -1,0 +1,991 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEW NORMAL VEGAN — Botanical Noir Editorial</title>
+
+  <!-- Tailwind CSS CDN + Shared Design System Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="17074bb540eb50c4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'botanical': '#080B09',
+        'on-botanical': '#F2EFE9',
+        'leaf': '#0E1310',
+        'on-leaf': '#F2EFE9',
+        'moss': '#1C241F',
+        'cream': '#F2EFE9',
+        'sage': '#8C968E',
+        'chlorophyll': '#68A357',
+        'on-chlorophyll': '#080B09',
+        'dark-surface': '#080B09',
+        'dark-on-surface': '#F2EFE9',
+        'dark-surface-container': '#0E1310',
+        'dark-on-surface-container': '#F2EFE9',
+        'dark-primary': '#68A357',
+        'dark-on-primary': '#080B09',
+        'dark-outline': '#1C241F',
+        'dark-muted': '#8C968E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'xl': '0px',
+        'full': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'telemetry': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-hero': ['72px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-hero-mobile': ['32px', { lineHeight: '1.05', letterSpacing: '-0.015em', fontWeight: '400' }],
+        'display-dish': ['36px', { lineHeight: '1.1', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'display-dish-mobile': ['28px', { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '400' }],
+        'headline-story': ['28px', { lineHeight: '1.2', fontWeight: '400' }],
+        'body-narrative': ['16px', { lineHeight: '1.75', fontWeight: '400' }],
+        'telemetry-tag': ['12px', { lineHeight: '1.4', letterSpacing: '0.09em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'corridor-focus': '400ms',
+        'drawer-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'corridor-focus': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'corridor-focus': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+  <!-- Multilingual Typography: Newsreader (EN/VI Display), Noto Serif KR (KR Display), Pretendard + Noto Sans KR (Body), JetBrains Mono (Telemetry HUD) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;family=Noto+Sans+KR:wght@400;500&amp;family=Noto+Serif+KR:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       BOTANICAL NOIR — GLOBAL ARCHITECTURAL RULES & CUSTOM EDITORIAL CLASSES
+       ========================================================================== */
+    :root {
+      --bg-botanical: #080B09;
+      --surface-leaf: #0E1310;
+      --border-moss: #1C241F;
+      --text-cream: #F2EFE9;
+      --text-sage: #8C968E;
+      --accent-chlorophyll: #68A357;
+    }
+
+    /* Strict 0px Geometry globally on all elements */
+    *, *::before, *::after {
+      border-radius: 0px !important;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Multilingual Display Typography (Weight 400 + Italic emotional keywords; never 300) */
+    .type-display-hero {
+      font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .type-display-hero em,
+    .type-display-hero i {
+      font-style: italic;
+      color: var(--text-cream);
+    }
+
+    .type-display-dish {
+      font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+      font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+      line-height: 1.1;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+
+    /* Multilingual Narrative Body Typography */
+    .type-body-narrative {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: rgba(242, 239, 233, 0.85);
+    }
+    :lang(ko) {
+      word-break: keep-all;
+    }
+
+    /* Telemetry HUD Monospace Tag */
+    .type-telemetry-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Seamless Framing on Dark-Ground Food Photography */
+    .photo-vignette-mask {
+      -webkit-mask-image: radial-gradient(circle, black 55%, transparent 100%);
+      mask-image: radial-gradient(circle, black 55%, transparent 100%);
+    }
+
+    /* 4-Corner L-Shaped Architectural Brackets (ONLY on active/featured focal blocks) */
+    .corner-brackets {
+      position: relative;
+    }
+    .corner-brackets::before,
+    .corner-brackets::after,
+    .corner-brackets > .bracket-bottom::before,
+    .corner-brackets > .bracket-bottom::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--border-moss);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .corner-brackets::before {
+      top: 0;
+      left: 0;
+      border-top: 1px solid var(--border-moss);
+      border-left: 1px solid var(--border-moss);
+    }
+    .corner-brackets::after {
+      top: 0;
+      right: 0;
+      border-top: 1px solid var(--border-moss);
+      border-right: 1px solid var(--border-moss);
+    }
+    .corner-brackets > .bracket-bottom::before {
+      bottom: 0;
+      left: 0;
+      border-bottom: 1px solid var(--border-moss);
+      border-left: 1px solid var(--border-moss);
+    }
+    .corner-brackets > .bracket-bottom::after {
+      bottom: 0;
+      right: 0;
+      border-bottom: 1px solid var(--border-moss);
+      border-right: 1px solid var(--border-moss);
+    }
+
+    /* Stage 2 Active Dish Card Elevation */
+    .dish-stage-card {
+      transition: transform 400ms cubic-bezier(0.2, 0, 0, 1), opacity 300ms ease-out;
+    }
+    .dish-stage-card.is-active {
+      transform: translateY(-28px) scale(1.05);
+      opacity: 1;
+      z-index: 15;
+    }
+    .dish-stage-card:not(.is-active) img {
+      opacity: 0.45;
+      transition: opacity 300ms ease-out;
+    }
+    .dish-stage-card:not(.is-active):hover img {
+      opacity: 0.78;
+    }
+  </style>
+</head>
+<body class="bg-botanical text-on-botanical antialiased selection:bg-chlorophyll selection:text-on-chlorophyll overflow-x-hidden">
+
+  <!-- ========================================================================
+       FIXED STICKY HEADER (z-index: 40)
+       Minimal 10% Interrupt Chrome — Brand Telemetry + Language Switcher + Archive Count
+       ======================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 h-14 border-b border-moss bg-botanical/85 backdrop-blur-sm px-gutter-lg flex items-center justify-between">
+    <a href="#hero-scrollytelling" class="type-telemetry-tag text-cream hover:text-chlorophyll transition-colors duration-state-change">
+      <span data-design-text-token="telemetry-tag">[ NEW NORMAL // VEGAN EDITORIAL ]</span>
+    </a>
+
+    <div class="flex items-center gap-gutter-lg">
+      <!-- Multilingual Switcher (EN / VI / KR) -->
+      <nav aria-label="Language switcher" class="flex items-center gap-gutter-xs type-telemetry-tag">
+        <button type="button" data-lang-btn="en" class="px-gutter-xs py-1 text-chlorophyll border-b border-chlorophyll transition-colors duration-state-change">EN</button>
+        <span class="text-moss">/</span>
+        <button type="button" data-lang-btn="vi" class="px-gutter-xs py-1 text-sage hover:text-cream transition-colors duration-state-change">VI</button>
+        <span class="text-moss">/</span>
+        <button type="button" data-lang-btn="ko" class="px-gutter-xs py-1 text-sage hover:text-cream transition-colors duration-state-change">KR</button>
+      </nav>
+
+      <!-- Archive Counter Trigger -->
+      <button type="button" id="header-archive-trigger" class="type-telemetry-tag text-sage hover:text-cream transition-colors duration-state-change hidden sm:inline-block">
+        <span data-design-text-token="telemetry-tag">[ ARCHIVE: 1,000 ]</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="relative min-h-screen w-full">
+
+    <!-- ======================================================================
+         STAGE 1 (0%–35%): LINEAR EDITORIAL & 3-LAYER SCROLLYTELLING
+         ====================================================================== -->
+    <section id="hero-scrollytelling" class="relative min-h-[180vh] w-full pt-14 border-b border-moss">
+
+      <!-- LAYER 1 (z-index: 1): Sticky Centered Giant Editorial Headline -->
+      <div class="sticky top-14 h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center px-gutter-lg z-[1]">
+        <div class="max-w-5xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
+          <span class="type-telemetry-tag text-sage" data-i18n="hero-kicker" data-design-text-token="telemetry-tag">
+            [ ISSUE 014 // WINTER BOTANICAL ARCHIVE ]
+          </span>
+          <h1 class="type-display-hero text-cream text-balance" data-i18n="hero-headline" data-design-text-token="display-hero">
+            Quiet stillness of <em>botanical</em> cuisine
+          </h1>
+          <p class="type-body-narrative max-w-prose text-center text-pretty" data-i18n="hero-sub" data-design-text-token="body-narrative">
+            One hundred percent plant-based compositions photographed in darkness, where roasted roots, wild mushrooms, and living herbs emerge from shadow.
+          </p>
+        </div>
+
+        <!-- Bottom Scroll Cue: 2px progress bar in #68A357 + [ SCROLL TO PREPARE ] -->
+        <div class="absolute bottom-gutter-xl inset-x-0 flex flex-col items-center gap-gutter-sm px-gutter-lg">
+          <div class="w-48 bg-moss overflow-hidden" style="height: 2px;">
+            <div id="hero-scroll-progress" class="h-full w-1/3 bg-chlorophyll transition-transform duration-state-change"></div>
+          </div>
+          <span class="type-telemetry-tag text-sage" data-i18n="scroll-cue" data-design-text-token="telemetry-tag">
+            [ SCROLL TO PREPARE ]
+          </span>
+        </div>
+      </div>
+
+      <!-- LAYER 2 (z-index: 2): Full-Viewport Transparent Anchor for Scroll-Driven WebP Alpha Sequences -->
+      <div data-slot="scroll-alpha-canvas" aria-hidden="true" class="fixed inset-0 z-[2] pointer-events-none flex items-center justify-center">
+        <!-- Subtle centered preview demonstrating depth overlap over the headline; Next.js mounts WebP alpha sequence here -->
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrARFoIQXfEp7ime7hDOLLlt4M1ZcZkt-19AmEEwhdjpmUPj7BzATjjHJMAWVigMpKeDJiNNnakuJW0k4anR9W_dEQU2F--wWAz_Jcb7akovkJQIaXachNzKIqoImIOi7xG-yQZ4DBfEMLtfHozVR1tJrf2CD99PXC0rwHeyf4Db0tf08TFKN2GY2CqWD4fvzxtEWbXjrYnxY_ngLvAPuhxswV8dCw9ICzFyY7GHThmDLMAS0MrrhNnDeicEiixEL5q_RDczZUq2" alt class="w-[260px] md:w-[340px] opacity-85 mix-blend-screen photo-vignette-mask select-none translate-y-6" data-stitch-original-src="ac7ef2e9b63bebc2===../../images/hero_ingredient_truffle_sage.jpg">
+      </div>
+
+      <!-- LAYER 3 (z-index: 3): Foreground Anchor for Three.js / Canvas Botanical Bokeh Leaves -->
+      <div data-slot="botanical-bokeh-layer" aria-hidden="true" class="fixed inset-0 z-[3] pointer-events-none overflow-hidden">
+        <!-- Left & right atmospheric dark-green bokeh placeholders for Three.js foreground leaf particles -->
+        <div class="absolute -left-16 top-1/4 w-48 h-48 bg-chlorophyll/10 blur-3xl"></div>
+        <div class="absolute -right-12 bottom-1/4 w-56 h-56 bg-chlorophyll/10 blur-3xl"></div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         PLATING STAGE (#plating-stage): 12-Column Editorial Split
+         ====================================================================== -->
+    <section id="plating-stage" class="relative z-10 bg-botanical border-b border-moss">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+
+        <!-- Left (7 cols): Centered Fixed Black Plate Zone where Layer 2 Flying Ingredients Land -->
+        <div class="lg:col-span-7 min-h-[72vh] flex items-center justify-center p-gutter-xl border-b lg:border-b-0 lg:border-r border-moss bg-botanical">
+          <div data-slot="black-plate-anchor" class="relative w-full max-w-2xl aspect-[3/2] flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkTez-40cDnkB9gVhxew06aG02yQMXflJXd6WWY-ANZfichZ8G4at3ITVOdpCcxDMETu4yWZQz1Z_tN5e0cxnrLbds-xJ1qbti3hC0C17MNzRHkyvN1TI6bO3gXTqLEW_Jp6uNYL6MhbjVAZ08276lwJYZ_5tLRNh51TwiV76hEUz8L2nmVp8wOOhGfRXm_n4Vfar08g7T_tujyWf3UjWexMsqOSgKzczzSiPELLfW8CYDumkdO9GsgVlG" alt="Overhead bowl of crimson rice noodles, golden lotus root, shiitake mushroom, and Thai basil on black surface" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="f44b3cfa0e57b7c9===../../uploads/dscf1910-0bb3f5.jpg">
+          </div>
+        </div>
+
+        <!-- Right (5 cols, #0E1310/40): Telemetry Tag, Short Narrative, and [ EXPLORE STORY ↓ ] -->
+        <div class="lg:col-span-5 bg-leaf/40 p-gutter-xl lg:p-section flex flex-col justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-lg">
+            <span class="type-telemetry-tag text-chlorophyll" data-design-text-token="telemetry-tag">
+              [ 01 // 320 KCAL • 100% PLANT-BASED ]
+            </span>
+
+            <h2 class="type-display-dish text-cream text-balance" data-i18n="plating-title" data-design-text-token="display-dish">
+              Crimson Broth &amp; <em>Lotus Medallions</em>
+            </h2>
+
+            <p class="type-body-narrative text-pretty" data-i18n="plating-body" data-design-text-token="body-narrative">
+              Before a single herb touches the rim, roasted star anise and charred ginger steep for four hours in mountain spring water. Crisp turmeric-stained lotus root and sweet basil arrive last, preserving the quiet tension between heat and raw botanical crunch.
+            </p>
+          </div>
+
+          <div class="pt-gutter-lg border-t border-moss flex items-center justify-between">
+            <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">
+              TEMP: 78°C // NO REFINED OIL
+            </span>
+            <a href="#lifestyle-stories" class="type-telemetry-tag text-cream hover:text-chlorophyll transition-colors duration-state-change">
+              <span data-design-text-token="telemetry-tag">[ EXPLORE STORY ↓ ]</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VEGAN LIFESTYLE & DAILY STORIES (#lifestyle-stories)
+         Asymmetric 2-Column Magazine Grid with 1px #1C241F Dividers
+         ====================================================================== -->
+    <section id="lifestyle-stories" class="relative z-10 bg-botanical border-b border-moss">
+
+      <!-- Section Masthead Bar -->
+      <div class="px-gutter-lg py-gutter-md border-b border-moss flex items-center justify-between">
+        <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">
+          [ FIELD NOTES // DAILY PLANT-BASED LIVING ]
+        </span>
+        <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">
+          3 STORIES • WINTER ARCHIVE
+        </span>
+      </div>
+
+      <!-- Story 01 (Primary Asymmetric Feature: 7 cols media / 5 cols narrative) -->
+      <article class="grid grid-cols-1 lg:grid-cols-12 border-b border-moss">
+        <div class="lg:col-span-7 p-gutter-lg lg:p-gutter-xl border-b lg:border-b-0 lg:border-r border-moss">
+          <!-- Primary Story Media Frame with Live Video Shot Anchor -->
+          <div class="relative aspect-[3/2] w-full overflow-hidden bg-botanical">
+            <div data-slot="live-video-shot" data-state="poster-first" class="relative w-full h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo_QslPNkKoVYWpqqC1-8kO9tmTvMF0SZxMZw1bKJgkfgwZ96RuQfmH-rmJPnpelJ5B0JEY9_kq9-RT-OS8maa9Vl9fGZzeL3okhUCjkB49c08wx9tg-T4cfLGjZ1ZjZvvPG6bMTHzkCGae00in4b7HFuqYu3I9rQebxWPyuOXUaEWYHetoVzbO2elRwe30qeMA6efdmSR7jU_GjeoAaFxLTQYkex6Jbl1yYa3ZTyLOxgoFHfriJl5yDB_" alt="Low-angle steam rising from a ceramic bowl of botanical rice noodles, chives, and scored shiitake" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="ca89bc65a5ef5289===../../uploads/dscf2540-93122f.jpg">
+              <!-- Subtle [ ● LIVE SHOT ] HUD Tag in #68A357 -->
+              <div class="absolute top-gutter-md left-gutter-md bg-botanical/85 border border-moss px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs">
+                <span class="w-1.5 h-1.5 bg-chlorophyll inline-block"></span>
+                <span class="type-telemetry-tag text-chlorophyll" data-design-text-token="telemetry-tag">[ ● LIVE SHOT ]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-gutter-lg lg:p-gutter-xl flex flex-col justify-center gap-gutter-md">
+          <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">
+            [ STORY // 042 • 3 MIN READ ]
+          </span>
+          <h3 class="font-headline text-headline-story text-cream text-balance" data-design-text-token="headline-story">
+            Morning Steam Over Kombu &amp; Wild Chives
+          </h3>
+          <p class="type-body-narrative text-pretty" data-design-text-token="body-narrative">
+            At dawn, the kitchen stays dark save for a single overhead tungsten lamp. We begin with dried kelp, toasted daikon peels, and scored shiitake caps that release their umami slowly without boiling.
+          </p>
+          <p class="type-body-narrative text-pretty" data-design-text-token="body-narrative">
+            Rather than masking vegetables beneath heavy sauces, our daily bowls rely on temperature contrast: scalding clear broth poured directly over chilled mung bean sprouts and hand-snipped garden chives.
+          </p>
+          <p class="type-body-narrative text-pretty" data-design-text-token="body-narrative">
+            The ritual takes twenty unhurried minutes—proof that plant-based nourishment feels richest when treated with patience rather than urgency.
+          </p>
+        </div>
+      </article>
+
+      <!-- Stories 02 & 03 (Asymmetric 2-Column Magazine Row) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Story 02 (5 cols) -->
+        <article class="lg:col-span-5 p-gutter-lg lg:p-gutter-xl border-b lg:border-b-0 lg:border-r border-moss flex flex-col gap-gutter-md">
+          <div class="aspect-[3/2] w-full overflow-hidden bg-botanical mb-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcPuGyFAdQbA2yD59MHAP6S4iVDPWERb0KzO6OAuzTYx1iNhDyHNpatTpTr1qUA_B50f3qST31uR284bQN7OJza1dYPHm-opD8y03dUoFphnsfoMuBId7S1cJneM_tF-PCHW1aZH5uUs7pmCBvqT3LY_J2F7WlpKy5CS-zKIRADJEsqR0S4Rp5VOlxE1I26BaMC3dwRWDFsrK3az7L6mA6_uzMhen5evjCLYuYB52JwtxPyVbGDuLu9MM" alt="Low-angle spicy fermented cabbage noodles with roasted enoki clusters and golden tofu" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="06551ade9051b67e===../../uploads/dscf4879-fd29d4.jpg">
+          </div>
+          <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">
+            [ STORY // 043 • 4 MIN READ ]
+          </span>
+          <h3 class="font-headline text-headline-story text-cream text-balance" data-design-text-token="headline-story">
+            Fermentation as Quiet Architecture
+          </h3>
+          <p class="type-body-narrative text-pretty" data-design-text-token="body-narrative">
+            Three-week aged vegan kimchi brings bright acidity to buckwheat noodles without a drop of fish sauce.
+          </p>
+          <p class="type-body-narrative text-pretty" data-design-text-token="body-narrative">
+            Pressed enoki mushrooms are seared dry in cast iron until their edges crisp like lace, balancing the cool crunch of soybean sprouts.
+          </p>
+          <p class="type-body-narrative text-pretty" data-design-text-token="body-narrative">
+            Every element sits on matte black stoneware so the natural ochre and crimson pigments speak without distraction.
+          </p>
+        </article>
+
+        <!-- Story 03 (7 cols) -->
+        <article class="lg:col-span-7 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md bg-leaf/25">
+          <div class="aspect-[16/9] w-full overflow-hidden bg-botanical mb-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDB3I6y_eSYqlmrPY_-pV-tSOwyEmlXdZuqVKUvDhlztkyXn_rdehFQBU7I9tR5pZn696u8IHin8RhBwOWQT3QaCJ-80-9DB45rGzCAP2B4_LyA6cQZ-IUwR2gG96rdAlVQG9MAjRHcmxXhAvSH8S-K5IbAfgqqO38owvMdJp1OyrQ0YmprwyhQ6wi8jzmFXyIq4XRbqV44hdJtpi6nGa-RYjfMLPnrdN9aLdFP6k0uHQdXBf_wslpuU4XP" alt="Overhead trio of smashed avocado, thyme-seared button mushrooms, and heirloom cherry tomatoes on toasted bread" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="71b6ffaddb731ffd===../../uploads/dscf1930-a68f47.jpg">
+          </div>
+          <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">
+            [ STORY // 044 • 2 MIN READ ]
+          </span>
+          <h3 class="font-headline text-headline-story text-cream text-balance" data-design-text-token="headline-story">
+            Three Tartines for an Unhurried Afternoon
+          </h3>
+          <p class="type-body-narrative max-w-prose text-pretty" data-design-text-token="body-narrative">
+            Sourdough toasted in olive oil forms the base for whipped avocado, lime zest, and fresh garden parsley.
+          </p>
+          <p class="type-body-narrative max-w-prose text-pretty" data-design-text-token="body-narrative">
+            Button mushrooms are sliced thick and caramelized with lemon thyme, while halved heirloom cherry tomatoes add burst sweetness alongside paper-thin radish.
+          </p>
+          <p class="type-body-narrative max-w-prose text-pretty" data-design-text-token="body-narrative">
+            Designed to be eaten by hand, these open-faced studies celebrate raw texture and minimal pantry intervention.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STAGE 2 (35%–100%): PINNED DUAL-AXIS DISH CORRIDOR (#dish-corridor)
+         100vh Pinned Showcase + Horizontal Dish Track + 180-Tick Timeline Ruler
+         ====================================================================== -->
+    <section id="dish-corridor" class="relative z-10 min-h-screen bg-botanical flex flex-col justify-between pt-gutter-xl pb-gutter-lg border-b border-moss overflow-hidden">
+
+      <!-- Corridor Top Telemetry Bar -->
+      <div class="px-gutter-lg flex items-center justify-between">
+        <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">
+          [ STAGE 02 // DUAL-AXIS DISH CORRIDOR ]
+        </span>
+        <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">
+          SCROLL OR SELECT DISH TO INSPECT
+        </span>
+      </div>
+
+      <!-- Horizontal Dish Track Anchor -->
+      <div data-slot="dish-horizontal-track" class="relative w-full py-gutter-xl px-gutter-lg flex items-center justify-center gap-gutter-lg lg:gap-gutter-xl overflow-x-auto no-scrollbar">
+
+        <!-- Dish Card 012 (Left Outer) -->
+        <article data-dish-id="012" class="dish-stage-card shrink-0 w-[260px] lg:w-[300px] cursor-pointer">
+          <div class="aspect-square w-full overflow-hidden bg-botanical">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAT3pctq5UvvB6WdVH1jZlX5RGWxW94HgE468_P9ItOPVuUyEtXTX9nwLa8GtxUJ9fs8G211n0kN9KpFogZN4KoZsVqGKBkZQvjq3brKMt0_9L3qeSmSV6p_pVYiVdqe9pDwaD7YFshg0a3PRODyxLl750F-PdrL9xDgoMeNY1urbHaZutmo921yahzDH2nBtY8lqV7C1unJCZomiyqROaiTd6UHhExe9ugbQeA7hgP9gR_8GpczIXtjDIm" alt="Shiitake Herb Pho" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="d34832d0a418be9f===../../uploads/dscf1778-521c5b.jpg">
+          </div>
+          <div class="mt-gutter-sm flex items-center justify-between">
+            <span class="type-telemetry-tag text-sage">[ #012 // 2026.12 ]</span>
+            <span class="type-telemetry-tag text-sage">BOWLS</span>
+          </div>
+        </article>
+
+        <!-- Dish Card 013 (Left Inner) -->
+        <article data-dish-id="013" class="dish-stage-card shrink-0 w-[280px] lg:w-[320px] cursor-pointer">
+          <div class="aspect-square w-full overflow-hidden bg-botanical">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkTez-40cDnkB9gVhxew06aG02yQMXflJXd6WWY-ANZfichZ8G4at3ITVOdpCcxDMETu4yWZQz1Z_tN5e0cxnrLbds-xJ1qbti3hC0C17MNzRHkyvN1TI6bO3gXTqLEW_Jp6uNYL6MhbjVAZ08276lwJYZ_5tLRNh51TwiV76hEUz8L2nmVp8wOOhGfRXm_n4Vfar08g7T_tujyWf3UjWexMsqOSgKzczzSiPELLfW8CYDumkdO9GsgVlG" alt="Crimson Lotus Noodle" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="f44b3cfa0e57b7c9===../../uploads/dscf1910-0bb3f5.jpg">
+          </div>
+          <div class="mt-gutter-sm flex items-center justify-between">
+            <span class="type-telemetry-tag text-sage">[ #013 // 2026.12 ]</span>
+            <span class="type-telemetry-tag text-sage">NOODLES</span>
+          </div>
+        </article>
+
+        <!-- Dish Card 014 (CENTER ACTIVE STATE .is-active) -->
+        <!-- Surrounded by 4 thin #1C241F corner brackets and 4 JetBrains Mono corner tags -->
+        <article data-dish-id="014" class="dish-stage-card is-active corner-brackets shrink-0 w-[340px] sm:w-[420px] lg:w-[480px] p-gutter-lg bg-botanical">
+          <div class="bracket-bottom"></div>
+
+          <!-- Top Corner Tags -->
+          <div class="flex items-center justify-between mb-gutter-md">
+            <span class="type-telemetry-tag text-cream" data-design-text-token="telemetry-tag">[ #014 // 2026.12 ]</span>
+            <span class="type-telemetry-tag text-chlorophyll" data-design-text-token="telemetry-tag">[ ANGLE 03 / 06 • LIVE SHOT ]</span>
+          </div>
+
+          <!-- Active Dish Media Frame with Angle Stack, Live Video Shot & 6-Tick Angle Progress -->
+          <div data-slot="dish-angle-stack" class="relative w-full flex flex-col gap-gutter-xs">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-botanical">
+              <div data-slot="live-video-shot" data-state="poster-first" class="w-full h-full">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2MNjFEixP-LWyJ5MyKmZ3QmzXdO5j7lh_aCHLopNji8EsFumk1AKjq1P7PV_RaAC9b8u5fvlXq0lBEbicrPWktktOJ6PYO11Vsfer46wh9SMlj_Xjmm3f7R30wSkaTkv4ilEjEFgpRWzB5eofDcchSyUfF49BUrbIe1BnMR0R3PNsdk7UuNHmezEzcBWfoF-900i1YfXqTiV-s1_F2CI_QMrhehudkyTPxTWSGW1eEdW8sGV_jQU5FcyO" alt="Butterfly Pea Indigo Rice Platter with lotus root, shredded crispy oyster mushroom, snap peas, and julienned carrots" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="5287b53690b7399e===../../uploads/dscf3225-2-d3463b.jpg">
+              </div>
+            </div>
+            <div data-slot="angle-progress-ticks" aria-label="Dish angle progress 3 of 6" class="grid grid-cols-6 gap-gutter-xs pt-gutter-xs">
+              <span class="block bg-moss" style="height: 1px;"></span>
+              <span class="block bg-moss" style="height: 1px;"></span>
+              <span class="block bg-chlorophyll" style="height: 2px;"></span>
+              <span class="block bg-moss" style="height: 1px;"></span>
+              <span class="block bg-moss" style="height: 1px;"></span>
+              <span class="block bg-moss" style="height: 1px;"></span>
+            </div>
+          </div>
+
+          <!-- Bottom Corner Tags: Dish Name + [ VIEW RECIPE → ] Trigger -->
+          <div class="mt-gutter-md flex items-end justify-between gap-gutter-md">
+            <h3 class="type-display-dish text-cream" data-design-text-token="display-dish">
+              Indigo Lotus <em>Platter</em>
+            </h3>
+            <button type="button" data-slot="recipe-drawer-trigger" data-dish-target="014" class="type-telemetry-tag text-chlorophyll hover:text-cream transition-colors duration-state-change shrink-0 pb-1">
+              <span data-design-text-token="telemetry-tag">[ VIEW RECIPE → ]</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Dish Card 015 (Right Inner) -->
+        <article data-dish-id="015" class="dish-stage-card shrink-0 w-[280px] lg:w-[320px] cursor-pointer">
+          <div class="aspect-square w-full overflow-hidden bg-botanical">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCattEhge9YZBXDXsKTBUznKws30l-Zu-kMDVhFoD7_nA2U1CcXKaDVdMv6VvHYs4InljzeljqphAL4HQa4HetsIVrByokGclfocqUkn2zZsauXLGZ7MaXOJyodIGa2cVfHTWqLEo7Zcd-470LgPKamaguCFYy3_FtQ_R-X5tVngIu9oRyzLHvYXqH7zXNNM36m4MTAKi_2VX94oXP2i0esAKVAyJJMu3aGQHMd6ZaHZJRCl45HY36ngIRW" alt="Heirloom Tomato &amp; Basil Spaghetti" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="3427cbde0baf4203===../../uploads/dscf3023-87232e.jpg">
+          </div>
+          <div class="mt-gutter-sm flex items-center justify-between">
+            <span class="type-telemetry-tag text-sage">[ #015 // 2026.12 ]</span>
+            <span class="type-telemetry-tag text-sage">NOODLES</span>
+          </div>
+        </article>
+
+        <!-- Dish Card 016 (Right Outer) -->
+        <article data-dish-id="016" class="dish-stage-card shrink-0 w-[260px] lg:w-[300px] cursor-pointer">
+          <div class="aspect-square w-full overflow-hidden bg-botanical">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDB3I6y_eSYqlmrPY_-pV-tSOwyEmlXdZuqVKUvDhlztkyXn_rdehFQBU7I9tR5pZn696u8IHin8RhBwOWQT3QaCJ-80-9DB45rGzCAP2B4_LyA6cQZ-IUwR2gG96rdAlVQG9MAjRHcmxXhAvSH8S-K5IbAfgqqO38owvMdJp1OyrQ0YmprwyhQ6wi8jzmFXyIq4XRbqV44hdJtpi6nGa-RYjfMLPnrdN9aLdFP6k0uHQdXBf_wslpuU4XP" alt="Botanical Mushroom &amp; Avocado Tartines" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="71b6ffaddb731ffd===../../uploads/dscf1930-a68f47.jpg">
+          </div>
+          <div class="mt-gutter-sm flex items-center justify-between">
+            <span class="type-telemetry-tag text-sage">[ #016 // 2026.12 ]</span>
+            <span class="type-telemetry-tag text-sage">PLATTERS</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Bottom of Pinned Viewport: 1px Horizontal Timeline Ruler (001 to 180) -->
+      <div class="px-gutter-lg pt-gutter-md border-t border-moss">
+        <div data-slot="timeline-ruler" aria-label="Dish Archive Timeline 001 to 180" class="w-full flex flex-col gap-gutter-xs">
+          <div class="flex items-end justify-between h-6 border-b border-moss">
+            <div class="flex items-end gap-2 w-full overflow-hidden justify-between" id="timeline-ticks">
+              <span class="w-px h-3 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-4 bg-sage"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-3 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-6 bg-chlorophyll" title="Active Dish #014"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-3 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-4 bg-sage"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-2 bg-moss"></span>
+              <span class="w-px h-3 bg-moss"></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between type-telemetry-tag text-sage">
+            <span>001</span>
+            <span class="text-chlorophyll">[ ACTIVE: 014 ]</span>
+            <span>090</span>
+            <span>180</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         MINIMAL 1PX BORDER-TOP FOOTER
+         ====================================================================== -->
+    <footer class="relative z-10 bg-botanical border-t border-moss px-gutter-lg py-gutter-xl pb-24 flex items-center justify-between">
+      <a href="https://instagram.com/new_normal_vegan_lala" target="_blank" rel="noopener noreferrer" class="type-telemetry-tag text-sage hover:text-chlorophyll transition-colors duration-state-change">
+        <span data-design-text-token="telemetry-tag">@new_normal_vegan_lala</span>
+      </a>
+      <a href="#hero-scrollytelling" class="type-telemetry-tag text-cream hover:text-chlorophyll transition-colors duration-state-change">
+        <span data-design-text-token="telemetry-tag">[ ↑ BACK TO TOP ]</span>
+      </a>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       10% INTERRUPT HUD: FLOATING BOTTOM-RIGHT INDEX TRIGGER (z-index: 40)
+       ======================================================================== -->
+  <button type="button" data-slot="index-drawer-trigger" id="index-drawer-trigger" class="fixed bottom-gutter-lg right-gutter-lg z-40 bg-botanical border border-moss px-gutter-md py-gutter-sm type-telemetry-tag text-cream hover:border-chlorophyll hover:text-chlorophyll transition-colors duration-state-change">
+    <span data-design-text-token="telemetry-tag">[ INDEX: 014 / 180 ]</span>
+  </button>
+
+  <!-- ========================================================================
+       OVERLAY DRAWER 1: INDEX OVERLAY DRAWER (#index-drawer, z-index: 50)
+       Filter bar, 1px search input, and 4-column 1px grid of dish thumbnails
+       ======================================================================== -->
+  <aside id="index-drawer" role="dialog" aria-modal="true" aria-label="Dish Archive Index" hidden class="fixed inset-0 z-50 bg-botanical/95 backdrop-blur-sm flex flex-col overflow-hidden">
+    <!-- Drawer Header -->
+    <div class="h-14 border-b border-moss px-gutter-lg flex items-center justify-between shrink-0">
+      <span class="type-telemetry-tag text-cream" data-design-text-token="telemetry-tag">[ ARCHIVE INDEX // 180 PLANT-BASED STUDIES ]</span>
+      <button type="button" id="close-index-drawer" class="type-telemetry-tag text-sage hover:text-chlorophyll border border-moss px-gutter-sm py-gutter-xs transition-colors duration-state-change">
+        [ CLOSE ESC ]
+      </button>
+    </div>
+
+    <!-- Filter Bar + 1px Search Input -->
+    <div class="border-b border-moss px-gutter-lg py-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md shrink-0 bg-leaf/40">
+      <div class="flex flex-wrap items-center gap-gutter-sm type-telemetry-tag" role="tablist" aria-label="Dish categories">
+        <button type="button" data-filter="all" class="px-gutter-sm py-gutter-xs bg-chlorophyll text-on-chlorophyll">[ ALL ]</button>
+        <button type="button" data-filter="bowls" class="px-gutter-sm py-gutter-xs border border-moss text-sage hover:text-cream">[ BOWLS ]</button>
+        <button type="button" data-filter="noodles" class="px-gutter-sm py-gutter-xs border border-moss text-sage hover:text-cream">[ NOODLES ]</button>
+        <button type="button" data-filter="platters" class="px-gutter-sm py-gutter-xs border border-moss text-sage hover:text-cream">[ PLATTERS ]</button>
+        <button type="button" data-filter="sweets" class="px-gutter-sm py-gutter-xs border border-moss text-sage hover:text-cream">[ SWEETS ]</button>
+      </div>
+
+      <div class="w-full md:w-72">
+        <label for="index-search" class="sr-only">Search dishes</label>
+        <input id="index-search" type="search" placeholder="SEARCH INGREDIENT OR CODE..." class="w-full bg-botanical border border-moss px-gutter-md py-gutter-xs type-telemetry-tag text-cream placeholder:text-sage focus:border-chlorophyll focus:outline-none focus:ring-0">
+      </div>
+    </div>
+
+    <!-- 4-Column 1px Grid of Dish Thumbnails -->
+    <div class="flex-1 overflow-y-auto p-gutter-lg">
+      <div id="index-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-moss">
+
+        <button type="button" data-category="bowls" data-dish-open="012" class="text-left border-r border-b border-moss p-gutter-md hover:bg-leaf transition-colors duration-state-change group">
+          <div class="flex items-center justify-between type-telemetry-tag text-sage mb-gutter-sm">
+            <span>[ #012 ]</span>
+            <span>2026.12.04</span>
+          </div>
+          <div class="aspect-[3/2] w-full overflow-hidden bg-botanical mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAT3pctq5UvvB6WdVH1jZlX5RGWxW94HgE468_P9ItOPVuUyEtXTX9nwLa8GtxUJ9fs8G211n0kN9KpFogZN4KoZsVqGKBkZQvjq3brKMt0_9L3qeSmSV6p_pVYiVdqe9pDwaD7YFshg0a3PRODyxLl750F-PdrL9xDgoMeNY1urbHaZutmo921yahzDH2nBtY8lqV7C1unJCZomiyqROaiTd6UHhExe9ugbQeA7hgP9gR_8GpczIXtjDIm" alt="Shiitake Herb Pho" class="w-full h-full object-cover photo-vignette-mask group-hover:scale-105 transition-transform duration-corridor-focus" data-stitch-original-src="d34832d0a418be9f===../../uploads/dscf1778-521c5b.jpg">
+          </div>
+          <p class="font-headline text-xl text-cream">Shiitake Herb Pho</p>
+        </button>
+
+        <button type="button" data-category="noodles" data-dish-open="013" class="text-left border-r border-b border-moss p-gutter-md hover:bg-leaf transition-colors duration-state-change group">
+          <div class="flex items-center justify-between type-telemetry-tag text-sage mb-gutter-sm">
+            <span>[ #013 ]</span>
+            <span>2026.12.08</span>
+          </div>
+          <div class="aspect-[3/2] w-full overflow-hidden bg-botanical mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkTez-40cDnkB9gVhxew06aG02yQMXflJXd6WWY-ANZfichZ8G4at3ITVOdpCcxDMETu4yWZQz1Z_tN5e0cxnrLbds-xJ1qbti3hC0C17MNzRHkyvN1TI6bO3gXTqLEW_Jp6uNYL6MhbjVAZ08276lwJYZ_5tLRNh51TwiV76hEUz8L2nmVp8wOOhGfRXm_n4Vfar08g7T_tujyWf3UjWexMsqOSgKzczzSiPELLfW8CYDumkdO9GsgVlG" alt="Crimson Lotus Noodle" class="w-full h-full object-cover photo-vignette-mask group-hover:scale-105 transition-transform duration-corridor-focus" data-stitch-original-src="f44b3cfa0e57b7c9===../../uploads/dscf1910-0bb3f5.jpg">
+          </div>
+          <p class="font-headline text-xl text-cream">Crimson Lotus Noodle</p>
+        </button>
+
+        <button type="button" data-category="platters" data-dish-open="014" class="text-left border-r border-b border-moss p-gutter-md bg-leaf/60 hover:bg-leaf transition-colors duration-state-change group">
+          <div class="flex items-center justify-between type-telemetry-tag text-chlorophyll mb-gutter-sm">
+            <span>[ #014 • ACTIVE ]</span>
+            <span>2026.12.11</span>
+          </div>
+          <div class="aspect-[3/2] w-full overflow-hidden bg-botanical mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2MNjFEixP-LWyJ5MyKmZ3QmzXdO5j7lh_aCHLopNji8EsFumk1AKjq1P7PV_RaAC9b8u5fvlXq0lBEbicrPWktktOJ6PYO11Vsfer46wh9SMlj_Xjmm3f7R30wSkaTkv4ilEjEFgpRWzB5eofDcchSyUfF49BUrbIe1BnMR0R3PNsdk7UuNHmezEzcBWfoF-900i1YfXqTiV-s1_F2CI_QMrhehudkyTPxTWSGW1eEdW8sGV_jQU5FcyO" alt="Indigo Lotus Platter" class="w-full h-full object-cover photo-vignette-mask group-hover:scale-105 transition-transform duration-corridor-focus" data-stitch-original-src="5287b53690b7399e===../../uploads/dscf3225-2-d3463b.jpg">
+          </div>
+          <p class="font-headline text-xl text-cream">Indigo Lotus Platter</p>
+        </button>
+
+        <button type="button" data-category="noodles" data-dish-open="015" class="text-left border-r border-b border-moss p-gutter-md hover:bg-leaf transition-colors duration-state-change group">
+          <div class="flex items-center justify-between type-telemetry-tag text-sage mb-gutter-sm">
+            <span>[ #015 ]</span>
+            <span>2026.12.14</span>
+          </div>
+          <div class="aspect-[3/2] w-full overflow-hidden bg-botanical mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCattEhge9YZBXDXsKTBUznKws30l-Zu-kMDVhFoD7_nA2U1CcXKaDVdMv6VvHYs4InljzeljqphAL4HQa4HetsIVrByokGclfocqUkn2zZsauXLGZ7MaXOJyodIGa2cVfHTWqLEo7Zcd-470LgPKamaguCFYy3_FtQ_R-X5tVngIu9oRyzLHvYXqH7zXNNM36m4MTAKi_2VX94oXP2i0esAKVAyJJMu3aGQHMd6ZaHZJRCl45HY36ngIRW" alt="Heirloom Tomato Spaghetti" class="w-full h-full object-cover photo-vignette-mask group-hover:scale-105 transition-transform duration-corridor-focus" data-stitch-original-src="3427cbde0baf4203===../../uploads/dscf3023-87232e.jpg">
+          </div>
+          <p class="font-headline text-xl text-cream">Heirloom Tomato Spaghetti</p>
+        </button>
+
+        <button type="button" data-category="platters" data-dish-open="016" class="text-left border-r border-b border-moss p-gutter-md hover:bg-leaf transition-colors duration-state-change group">
+          <div class="flex items-center justify-between type-telemetry-tag text-sage mb-gutter-sm">
+            <span>[ #016 ]</span>
+            <span>2026.12.16</span>
+          </div>
+          <div class="aspect-[3/2] w-full overflow-hidden bg-botanical mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDB3I6y_eSYqlmrPY_-pV-tSOwyEmlXdZuqVKUvDhlztkyXn_rdehFQBU7I9tR5pZn696u8IHin8RhBwOWQT3QaCJ-80-9DB45rGzCAP2B4_LyA6cQZ-IUwR2gG96rdAlVQG9MAjRHcmxXhAvSH8S-K5IbAfgqqO38owvMdJp1OyrQ0YmprwyhQ6wi8jzmFXyIq4XRbqV44hdJtpi6nGa-RYjfMLPnrdN9aLdFP6k0uHQdXBf_wslpuU4XP" alt="Avocado &amp; Thyme Mushroom Tartines" class="w-full h-full object-cover photo-vignette-mask group-hover:scale-105 transition-transform duration-corridor-focus" data-stitch-original-src="71b6ffaddb731ffd===../../uploads/dscf1930-a68f47.jpg">
+          </div>
+          <p class="font-headline text-xl text-cream">Mushroom &amp; Herb Tartines</p>
+        </button>
+
+        <button type="button" data-category="bowls" data-dish-open="017" class="text-left border-r border-b border-moss p-gutter-md hover:bg-leaf transition-colors duration-state-change group">
+          <div class="flex items-center justify-between type-telemetry-tag text-sage mb-gutter-sm">
+            <span>[ #017 ]</span>
+            <span>2026.12.17</span>
+          </div>
+          <div class="aspect-[3/2] w-full overflow-hidden bg-botanical mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo_QslPNkKoVYWpqqC1-8kO9tmTvMF0SZxMZw1bKJgkfgwZ96RuQfmH-rmJPnpelJ5B0JEY9_kq9-RT-OS8maa9Vl9fGZzeL3okhUCjkB49c08wx9tg-T4cfLGjZ1ZjZvvPG6bMTHzkCGae00in4b7HFuqYu3I9rQebxWPyuOXUaEWYHetoVzbO2elRwe30qeMA6efdmSR7jU_GjeoAaFxLTQYkex6Jbl1yYa3ZTyLOxgoFHfriJl5yDB_" alt="Kombu &amp; Chive Clear Broth" class="w-full h-full object-cover photo-vignette-mask group-hover:scale-105 transition-transform duration-corridor-focus" data-stitch-original-src="ca89bc65a5ef5289===../../uploads/dscf2540-93122f.jpg">
+          </div>
+          <p class="font-headline text-xl text-cream">Kombu &amp; Chive Broth</p>
+        </button>
+
+        <button type="button" data-category="noodles" data-dish-open="018" class="text-left border-r border-b border-moss p-gutter-md hover:bg-leaf transition-colors duration-state-change group">
+          <div class="flex items-center justify-between type-telemetry-tag text-sage mb-gutter-sm">
+            <span>[ #018 ]</span>
+            <span>2026.12.18</span>
+          </div>
+          <div class="aspect-[3/2] w-full overflow-hidden bg-botanical mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcPuGyFAdQbA2yD59MHAP6S4iVDPWERb0KzO6OAuzTYx1iNhDyHNpatTpTr1qUA_B50f3qST31uR284bQN7OJza1dYPHm-opD8y03dUoFphnsfoMuBId7S1cJneM_tF-PCHW1aZH5uUs7pmCBvqT3LY_J2F7WlpKy5CS-zKIRADJEsqR0S4Rp5VOlxE1I26BaMC3dwRWDFsrK3az7L6mA6_uzMhen5evjCLYuYB52JwtxPyVbGDuLu9MM" alt="Kimchi &amp; Crisp Enoki Noodles" class="w-full h-full object-cover photo-vignette-mask group-hover:scale-105 transition-transform duration-corridor-focus" data-stitch-original-src="06551ade9051b67e===../../uploads/dscf4879-fd29d4.jpg">
+          </div>
+          <p class="font-headline text-xl text-cream">Kimchi &amp; Enoki Noodles</p>
+        </button>
+
+        <button type="button" data-category="sweets" data-dish-open="014" class="text-left border-r border-b border-moss p-gutter-md hover:bg-leaf transition-colors duration-state-change group">
+          <div class="flex items-center justify-between type-telemetry-tag text-sage mb-gutter-sm">
+            <span>[ #019 ]</span>
+            <span>2026.12.19</span>
+          </div>
+          <div class="aspect-[3/2] w-full overflow-hidden bg-botanical mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrARFoIQXfEp7ime7hDOLLlt4M1ZcZkt-19AmEEwhdjpmUPj7BzATjjHJMAWVigMpKeDJiNNnakuJW0k4anR9W_dEQU2F--wWAz_Jcb7akovkJQIaXachNzKIqoImIOi7xG-yQZ4DBfEMLtfHozVR1tJrf2CD99PXC0rwHeyf4Db0tf08TFKN2GY2CqWD4fvzxtEWbXjrYnxY_ngLvAPuhxswV8dCw9ICzFyY7GHThmDLMAS0MrrhNnDeicEiixEL5q_RDczZUq2" alt="Black Truffle &amp; Sage Infusion" class="w-full h-full object-cover photo-vignette-mask group-hover:scale-105 transition-transform duration-corridor-focus" data-stitch-original-src="ac7ef2e9b63bebc2===../../images/hero_ingredient_truffle_sage.jpg">
+          </div>
+          <p class="font-headline text-xl text-cream">Truffle &amp; Sage Study</p>
+        </button>
+
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       OVERLAY DRAWER 2: RECIPE QUICK-VIEW DRAWER (#recipe-drawer, z-index: 50)
+       Split-screen 50/50 with 1px divider, serving multiplier & tabular-nums
+       ======================================================================== -->
+  <aside id="recipe-drawer" role="dialog" aria-modal="true" aria-label="Recipe Quick View" hidden class="fixed inset-0 z-50 bg-botanical/95 backdrop-blur-sm flex flex-col overflow-hidden">
+    <!-- Drawer Top Bar -->
+    <div class="h-14 border-b border-moss px-gutter-lg flex items-center justify-between shrink-0">
+      <span class="type-telemetry-tag text-chlorophyll" id="recipe-drawer-code" data-design-text-token="telemetry-tag">
+        [ RECIPE // #014 • 100% PLANT-BASED ]
+      </span>
+      <button type="button" id="close-recipe-drawer" class="type-telemetry-tag text-sage hover:text-chlorophyll border border-moss px-gutter-sm py-gutter-xs transition-colors duration-state-change">
+        [ CLOSE ESC ]
+      </button>
+    </div>
+
+    <!-- Split-Screen 50/50 Body -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 overflow-y-auto">
+
+      <!-- Left 50%: Sticky Dish Photo + [ PREP: 15M • COOK: 25M ] -->
+      <div class="lg:sticky lg:top-0 p-gutter-xl border-b lg:border-b-0 lg:border-r border-moss flex flex-col justify-between bg-botanical">
+        <div class="flex items-center justify-between mb-gutter-md">
+          <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">[ PREP: 15M • COOK: 25M ]</span>
+          <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">380 KCAL / SERVING</span>
+        </div>
+
+        <div class="aspect-[4/3] w-full overflow-hidden bg-botanical my-auto">
+          <img id="recipe-drawer-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrD2MNjFEixP-LWyJ5MyKmZ3QmzXdO5j7lh_aCHLopNji8EsFumk1AKjq1P7PV_RaAC9b8u5fvlXq0lBEbicrPWktktOJ6PYO11Vsfer46wh9SMlj_Xjmm3f7R30wSkaTkv4ilEjEFgpRWzB5eofDcchSyUfF49BUrbIe1BnMR0R3PNsdk7UuNHmezEzcBWfoF-900i1YfXqTiV-s1_F2CI_QMrhehudkyTPxTWSGW1eEdW8sGV_jQU5FcyO" alt="Indigo Lotus Platter" class="w-full h-full object-cover photo-vignette-mask" data-stitch-original-src="5287b53690b7399e===../../uploads/dscf3225-2-d3463b.jpg">
+        </div>
+
+        <div class="pt-gutter-md border-t border-moss mt-gutter-md">
+          <h2 id="recipe-drawer-title" class="type-display-dish text-cream">Indigo Lotus <em>Platter</em></h2>
+        </div>
+      </div>
+
+      <!-- Right 50%: Story Note, Ingredients Panel (bg-[#0E1310]) with 1X/2X/4X Multiplier, and Steps -->
+      <div class="p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Editorial Story Note -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">[ CULINARY NOTE ]</span>
+          <p class="type-body-narrative text-pretty" data-design-text-token="body-narrative">
+            Steamed glutinous rice steeped in dried butterfly pea blossoms forms a vivid indigo mound, framed by crisp lotus root medallions, crispy shredded oyster mushrooms, and blanched sugar snap peas.
+          </p>
+        </div>
+
+        <!-- Ingredients Panel (bg-leaf #0E1310) with Serving Multiplier -->
+        <div class="bg-leaf border border-moss p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-moss pb-gutter-sm">
+            <span class="type-telemetry-tag text-cream" data-design-text-token="telemetry-tag">[ INGREDIENTS ]</span>
+            <div class="flex items-center gap-gutter-xs type-telemetry-tag" role="group" aria-label="Serving multiplier">
+              <button type="button" data-multiplier="1" class="px-gutter-sm py-1 bg-chlorophyll text-on-chlorophyll">[ 1X ]</button>
+              <button type="button" data-multiplier="2" class="px-gutter-sm py-1 border border-moss text-sage hover:text-cream">[ 2X ]</button>
+              <button type="button" data-multiplier="4" class="px-gutter-sm py-1 border border-moss text-sage hover:text-cream">[ 4X ]</button>
+            </div>
+          </div>
+
+          <ul class="divide-y divide-moss type-body-narrative">
+            <li class="py-gutter-sm flex items-center justify-between">
+              <span>Glutinous Rice (Butterfly Pea Steeped)</span>
+              <span class="type-telemetry-tag text-cream tabular-nums" data-base-qty="150" data-unit="g">150g</span>
+            </li>
+            <li class="py-gutter-sm flex items-center justify-between">
+              <span>Shredded Oyster Mushroom</span>
+              <span class="type-telemetry-tag text-cream tabular-nums" data-base-qty="120" data-unit="g">120g</span>
+            </li>
+            <li class="py-gutter-sm flex items-center justify-between">
+              <span>Fresh Lotus Root (Thinly Sliced)</span>
+              <span class="type-telemetry-tag text-cream tabular-nums" data-base-qty="80" data-unit="g">80g</span>
+            </li>
+            <li class="py-gutter-sm flex items-center justify-between">
+              <span>Tamari &amp; Toasted Sesame Reduction</span>
+              <span class="type-telemetry-tag text-cream tabular-nums" data-base-qty="25" data-unit="ml">25ml</span>
+            </li>
+            <li class="py-gutter-sm flex items-center justify-between">
+              <span>Sugar Snap Peas &amp; Julienned Carrot</span>
+              <span class="type-telemetry-tag text-cream tabular-nums" data-base-qty="90" data-unit="g">90g</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Vertical Preparation Steps -->
+        <div class="flex flex-col gap-gutter-md">
+          <span class="type-telemetry-tag text-sage" data-design-text-token="telemetry-tag">[ PREPARATION ]</span>
+
+          <div class="border-l border-moss pl-gutter-md flex flex-col gap-gutter-xs">
+            <span class="type-telemetry-tag text-chlorophyll">[ STEP 01 ]</span>
+            <p class="type-body-narrative text-pretty">
+              Infuse warm filtered water with 8 dried butterfly pea flowers for ten minutes. Soak washed glutinous rice in the indigo liquor, then steam over bamboo for 20 minutes until glossy.
+            </p>
+          </div>
+
+          <div class="border-l border-moss pl-gutter-md flex flex-col gap-gutter-xs">
+            <span class="type-telemetry-tag text-chlorophyll">[ STEP 02 ]</span>
+            <p class="type-body-narrative text-pretty">
+              Tear oyster mushrooms into fine strands, dust lightly with tapioca starch, and crisp in a dry cast-iron skillet with tamari reduction and shallots until golden brown.
+            </p>
+          </div>
+
+          <div class="border-l border-moss pl-gutter-md flex flex-col gap-gutter-xs">
+            <span class="type-telemetry-tag text-chlorophyll">[ STEP 03 ]</span>
+            <p class="type-body-narrative text-pretty">
+              Blanch lotus root medallions and snap peas for 45 seconds, shock in ice water, and arrange clockwise around the warm indigo rice on matte black stoneware.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MINIMAL INTERACTION SCRIPT (Language Switcher, Drawers, Serving Multiplier)
+       ======================================================================== -->
+  <script>
+    (function () {
+      // 1. Multilingual Dictionary (EN / VI / KR)
+      var i18n = {
+        en: {
+          'hero-kicker': '[ ISSUE 014 // WINTER BOTANICAL ARCHIVE ]',
+          'hero-headline': 'Quiet stillness of <em>botanical</em> cuisine',
+          'hero-sub': 'One hundred percent plant-based compositions photographed in darkness, where roasted roots, wild mushrooms, and living herbs emerge from shadow.',
+          'scroll-cue': '[ SCROLL TO PREPARE ]',
+          'plating-title': 'Crimson Broth &amp; <em>Lotus Medallions</em>',
+          'plating-body': 'Before a single herb touches the rim, roasted star anise and charred ginger steep for four hours in mountain spring water. Crisp turmeric-stained lotus root and sweet basil arrive last, preserving the quiet tension between heat and raw botanical crunch.'
+        },
+        vi: {
+          'hero-kicker': '[ SỐ 014 // LƯU TRỮ ẨM THỰC THỰC VẬT ]',
+          'hero-headline': 'Nấm truffle đen áp chảo <em>cùng lá xô thơm</em>',
+          'hero-sub': 'Những món ăn thuần thực vật 100% được ghi lại trong tĩnh lặng, nơi rễ củ nướng, nấm rừng và thảo mộc tươi bừng sáng giữa nền tối.',
+          'scroll-cue': '[ CUỘN ĐỂ BẮT ĐẦU ]',
+          'plating-title': 'Nước Dùng Hồi Quế &amp; <em>Ngó Sen Vàng</em>',
+          'plating-body': 'Trước khi lá húng quế chạm miệng bát, hoa hồi nướng và gừng cháy cạnh được ủ suốt bốn giờ trong nước suối mát. Củ sen giòn ướp nghệ và nấm đông cô giữ trọn sự cân bằng giữa vị ấm nồng và độ tươi mộc mạc.'
+        },
+        ko: {
+          'hero-kicker': '[ 제014호 // 겨울 식물성 미식 아카이브 ]',
+          'hero-headline': '식물성 미식의 <em>고요한 정적</em>',
+          'hero-sub': '어둠 속에서 빛을 드러내는 100% 식물성 요리. 구운 뿌리채소와 야생 버섯, 살아 있는 허브의 결을 고요하게 기록합니다.',
+          'scroll-cue': '[ 스크롤하여 조리 시작 ]',
+          'plating-title': '홍국 육수와 <em>연근 메달리온</em>',
+          'plating-body': '바질 잎이 그릇 가장자리에 닿기 전, 구운 팔각과 생강이 맑은 물에 네 시간 동안 우러납니다. 강황으로 물든 아삭한 연근과 표고버섯이 마지막에 더해져 온기와 생동감의 균형을 이룹니다.'
+        }
+      };
+
+      var langButtons = document.querySelectorAll('[data-lang-btn]');
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var lang = btn.getAttribute('data-lang-btn');
+          document.documentElement.setAttribute('lang', lang);
+          langButtons.forEach(function (b) {
+            var active = b.getAttribute('data-lang-btn') === lang;
+            b.classList.toggle('text-chlorophyll', active);
+            b.classList.toggle('border-b', active);
+            b.classList.toggle('border-chlorophyll', active);
+            b.classList.toggle('text-sage', !active);
+          });
+          var copy = i18n[lang] || i18n.en;
+          Object.keys(copy).forEach(function (key) {
+            var el = document.querySelector('[data-i18n="' + key + '"]');
+            if (el) el.innerHTML = copy[key];
+          });
+        });
+      });
+
+      // 2. Drawers (Index & Recipe Quick-View)
+      var indexDrawer = document.getElementById('index-drawer');
+      var recipeDrawer = document.getElementById('recipe-drawer');
+      var openIndexBtns = [
+        document.getElementById('index-drawer-trigger'),
+        document.getElementById('header-archive-trigger')
+      ];
+      var closeIndexBtn = document.getElementById('close-index-drawer');
+      var closeRecipeBtn = document.getElementById('close-recipe-drawer');
+
+      function openDrawer(drawer) {
+        if (!drawer) return;
+        drawer.removeAttribute('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDrawers() {
+        if (indexDrawer) indexDrawer.setAttribute('hidden', '');
+        if (recipeDrawer) recipeDrawer.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+      }
+
+      openIndexBtns.forEach(function (btn) {
+        if (btn) btn.addEventListener('click', function () { openDrawer(indexDrawer); });
+      });
+      if (closeIndexBtn) closeIndexBtn.addEventListener('click', closeDrawers);
+      if (closeRecipeBtn) closeRecipeBtn.addEventListener('click', closeDrawers);
+
+      document.querySelectorAll('[data-slot="recipe-drawer-trigger"]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openDrawer(recipeDrawer); });
+      });
+
+      document.querySelectorAll('[data-dish-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeDrawers();
+          openDrawer(recipeDrawer);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDrawers();
+      });
+
+      // 3. Serving Multiplier (1X / 2X / 4X)
+      var multButtons = document.querySelectorAll('[data-multiplier]');
+      multButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var factor = parseInt(btn.getAttribute('data-multiplier'), 10) || 1;
+          multButtons.forEach(function (b) {
+            var isSel = b === btn;
+            b.classList.toggle('bg-chlorophyll', isSel);
+            b.classList.toggle('text-on-chlorophyll', isSel);
+            b.classList.toggle('border', !isSel);
+            b.classList.toggle('border-moss', !isSel);
+            b.classList.toggle('text-sage', !isSel);
+          });
+          document.querySelectorAll('[data-base-qty]').forEach(function (qtyEl) {
+            var base = parseFloat(qtyEl.getAttribute('data-base-qty'));
+            var unit = qtyEl.getAttribute('data-unit') || '';
+            qtyEl.textContent = (base * factor) + unit;
+          });
+        });
+      });
+
+      // 4. Index Category Filter
+      var filterBtns = document.querySelectorAll('[data-filter]');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            var isSel = b === btn;
+            b.classList.toggle('bg-chlorophyll', isSel);
+            b.classList.toggle('text-on-chlorophyll', isSel);
+            b.classList.toggle('border', !isSel);
+            b.classList.toggle('border-moss', !isSel);
+            b.classList.toggle('text-sage', !isSel);
+          });
+          document.querySelectorAll('#index-grid [data-category]').forEach(function (card) {
+            var match = cat === 'all' || card.getAttribute('data-category') === cat;
+            card.style.display = match ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

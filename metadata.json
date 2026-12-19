@@ -1,0 +1,6 @@
+{
+  "name": "NEW NORMAL VEGAN — Botanical Noir Editorial",
+  "description": "A multilingual botanical noir editorial archive of 100% plant-based compositions photographed in darkness, featuring scrollytelling plating, daily field notes, an interactive dish corridor, and scalable recipes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
