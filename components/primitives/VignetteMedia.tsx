@@ -17,6 +17,18 @@ interface VignetteMediaProps {
   slot?: string;
 }
 
+const VIDEO_MOUNT_DEBOUNCE_MS = 250;
+
+function releaseVideoDecoder(video: HTMLVideoElement | null): void {
+  if (!video) return;
+  video.pause();
+  video.removeAttribute('src');
+  video.querySelectorAll('source').forEach((source) => {
+    source.removeAttribute('src');
+  });
+  video.load();
+}
+
 export function VignetteMedia({
   posterUrl,
   alt,
@@ -30,13 +42,15 @@ export function VignetteMedia({
   slot,
 }: VignetteMediaProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [inView, setInView] = useState(false);
+  const [shouldMountVideo, setShouldMountVideo] = useState(false);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   const hasVideo = Boolean(videoWebmUrl || videoMp4Url);
   const hasError = failedUrl === posterUrl;
 
-  // Poster-first lazy video mounting with IntersectionObserver src unloading
+  // Poster-first lazy visibility tracking
   useEffect(() => {
     if (!hasVideo || !containerRef.current) return;
     if (typeof IntersectionObserver === 'undefined') return;
@@ -54,11 +68,58 @@ export function VignetteMedia({
     return () => observer.disconnect();
   }, [hasVideo]);
 
+  // 250ms scroll-idle debounce before mounting <video> elements during rapid corridor scrolling
+  useEffect(() => {
+    if (!hasVideo || !inView || hasError) {
+      setShouldMountVideo(false);
+      return;
+    }
+
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const scheduleMount = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        setShouldMountVideo(true);
+      }, VIDEO_MOUNT_DEBOUNCE_MS);
+    };
+
+    const handleScroll = () => {
+      setShouldMountVideo(false);
+      scheduleMount();
+    };
+
+    scheduleMount();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [hasVideo, inView, hasError]);
+
+  // Explicit hardware decoder memory release on out-of-view or unmount
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!shouldMountVideo) {
+      releaseVideoDecoder(videoEl);
+      return;
+    }
+
+    return () => {
+      releaseVideoDecoder(videoEl);
+    };
+  }, [shouldMountVideo, videoWebmUrl, videoMp4Url]);
+
+  const isVideoActive = hasVideo && shouldMountVideo && !hasError;
+
   return (
     <div
       ref={containerRef}
       data-slot={slot}
-      data-state={hasVideo ? (inView ? 'playing-live' : 'poster-first') : undefined}
+      data-state={
+        hasVideo ? (isVideoActive ? 'playing-live' : 'poster-first') : undefined
+      }
       className={cn(
         'relative w-full h-full overflow-hidden bg-botanical',
         className
@@ -92,8 +153,9 @@ export function VignetteMedia({
         />
       )}
 
-      {hasVideo && inView && !hasError ? (
+      {isVideoActive ? (
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop

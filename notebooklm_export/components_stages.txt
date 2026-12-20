@@ -1,0 +1,2279 @@
+
+========================================
+FILE: ./components/stages/BotanicParallaxBackdrop.tsx
+========================================
+
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { motion, type MotionValue } from 'motion/react';
+import {
+  computeBackdropLayout,
+  PEDESTAL_CALIBRATION,
+  type BackdropLayout,
+} from '@/data/pedestal-calibration';
+
+interface BotanicParallaxBackdropProps {
+  /** Scroll-driven vertical offset (in px, negative values shift upward toward the pedestal). */
+  parallaxY?: MotionValue<number> | number;
+  /** Scroll-driven frosted dark scrim opacity (e.g., 0.70 across Sections 1-3, easing to 0.42 in Finale). */
+  scrimOpacity?: MotionValue<number> | number;
+  /** Optional neutral-returning depth zoom multiplier (1.00 -> 1.08 during intro, easing back to 1.00 before finale). */
+  bgScale?: MotionValue<number> | number;
+  /** Shows a red crosshair at rockTopCenter and pedestal width span when ?debug=pedestal is active. */
+  debugMode?: boolean;
+  /** Optional static Y override used during debug scrubbing. */
+  debugParallaxY?: number;
+}
+
+export function BotanicParallaxBackdrop({
+  parallaxY,
+  scrimOpacity,
+  bgScale = 1,
+  debugMode = false,
+  debugParallaxY,
+}: BotanicParallaxBackdropProps) {
+  const [viewport, setViewport] = useState({ w: 1280, h: 800 });
+
+  useEffect(() => {
+    const update = () => {
+      setViewport({
+        w: window.innerWidth || 1280,
+        h: window.innerHeight || 800,
+      });
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  const layout: BackdropLayout = computeBackdropLayout(viewport.w, viewport.h);
+  const resolvedY =
+    debugMode && typeof debugParallaxY === 'number'
+      ? debugParallaxY
+      : parallaxY !== undefined
+        ? parallaxY
+        : 0;
+
+  return (
+    <div
+      aria-hidden="true"
+      data-slot="botanic-parallax-backdrop"
+      className="fixed inset-0 z-0 pointer-events-none overflow-x-clip bg-[#040A07]"
+    >
+      <motion.div
+        style={{
+          width: `${layout.drawW}px`,
+          height: `${layout.drawH}px`,
+          left: `${layout.left}px`,
+          top: 0,
+          y: resolvedY,
+          scale: bgScale,
+          transformOrigin: '50% 50%',
+        }}
+        className="absolute will-change-transform select-none"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={PEDESTAL_CALIBRATION.background.src}
+          alt=""
+          draggable={false}
+          width={PEDESTAL_CALIBRATION.background.width}
+          height={PEDESTAL_CALIBRATION.background.height}
+          className="block w-full h-full object-fill select-none"
+        />
+
+        {/* Debug crosshair anchored strictly to normalized rockTopCenter on the image plane */}
+        {debugMode ? (
+          <div
+            data-slot="debug-rock-marker"
+            style={{
+              left: `${PEDESTAL_CALIBRATION.background.rockTopCenter.u * 100}%`,
+              top: `${PEDESTAL_CALIBRATION.background.rockTopCenter.v * 100}%`,
+              width: `${PEDESTAL_CALIBRATION.background.rockWidthRatio * 100}%`,
+            }}
+            className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+          >
+            {/* Horizontal span showing calibrated rockWidthRatio */}
+            <div className="w-full h-px bg-red-500/80" />
+            {/* Vertical crosshair stem */}
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-10 bg-red-500" />
+            {/* Center dot */}
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 border border-red-500 bg-red-500/25" />
+            <span className="absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] leading-none text-red-400 bg-black/80 px-1 py-0.5 border border-red-500/70">
+              {`ROCK (${PEDESTAL_CALIBRATION.background.rockTopCenter.u.toFixed(3)}, ${PEDESTAL_CALIBRATION.background.rockTopCenter.v.toFixed(3)})`}
+            </span>
+          </div>
+        ) : null}
+      </motion.div>
+
+      {/* Infinite abyss bottom fade so 9:16 forest dissolves seamlessly into #040A07 */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(4, 10, 7, 0.14) 0%, rgba(4, 10, 7, 0.04) 42%, rgba(4, 10, 7, 0.18) 76%, #040A07 100%)',
+        }}
+      />
+
+      {/* Seamless scroll-eased frosted dark glass scrim (no hard seam between Section 3 and #udon-finale) */}
+      {scrimOpacity !== undefined ? (
+        <motion.div
+          aria-hidden="true"
+          data-slot="botanic-glass-scrim"
+          style={{ opacity: scrimOpacity }}
+          className="absolute inset-0 pointer-events-none bg-[#040A07] backdrop-blur-md"
+        />
+      ) : null}
+    </div>
+  );
+}
+
+========================================
+FILE: ./components/stages/CanopyGateIntro.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { motion, useTransform, type MotionValue } from 'motion/react';
+
+interface CanopyGateIntroProps {
+  /** Isolated scroll progress scoped strictly to #canopy-intro (0.00 -> 1.00). */
+  introProgress: MotionValue<number>;
+  /** Isolated scroll progress of the main stage track (0.00 -> 1.00) used only to exit the remaining 1/5 edge strips past Hero. */
+  stageProgress: MotionValue<number>;
+  /** Normalized breakpoint marking the end of #hero-scrollytelling / start of #plating-stage. */
+  heroEndBreakpoint: number;
+}
+
+/**
+ * Foreground tropical foliage gate rendered at z-[25]:
+ * - Above the Udon bowl canvas (z-20) so it behaves as a true foreground forest gate.
+ * - Below z-30 headlines and z-40 HudHeader so EN / VI / KR switching works immediately at scrollY = 0.
+ *
+ * Choreography:
+ * - introProgress 0.00: _L and _R meet at center (x: 0%), blur(0px), opacity: 1.
+ * - introProgress 0.00 -> 0.70: part outward retaining ~1/5 (20%) viewport width per side,
+ *   ramping filter blur(0px -> 8px) and opacity(1 -> 0.80).
+ * - stageProgress 0 -> heroEndBreakpoint * 0.65: smoothly slide remaining 1/5 edge strips out
+ *   and fade opacity 0.80 -> 0 so they never overlap parted headlines in Section 2+.
+ */
+export function CanopyGateIntro({
+  introProgress,
+  stageProgress,
+  heroEndBreakpoint,
+}: CanopyGateIntroProps) {
+  const exitEnd = Math.max(0.08, heroEndBreakpoint * 0.65);
+
+  const leftX = useTransform(
+    [introProgress, stageProgress],
+    ([intro, stage]: number[]) => {
+      const i = Math.min(1, Math.max(0, intro ?? 0));
+      const s = Math.min(1, Math.max(0, stage ?? 0));
+      if (i < 0.7) {
+        const t = i / 0.7;
+        const eased = t * t * (3 - 2 * t);
+        return `${(-45 * eased).toFixed(2)}%`;
+      }
+      if (s <= 0.001) return '-45%';
+      const exitT = Math.min(1, s / exitEnd);
+      const exitEase = exitT * exitT * (3 - 2 * exitT);
+      return `${(-45 - 60 * exitEase).toFixed(2)}%`;
+    }
+  );
+
+  const rightX = useTransform(
+    [introProgress, stageProgress],
+    ([intro, stage]: number[]) => {
+      const i = Math.min(1, Math.max(0, intro ?? 0));
+      const s = Math.min(1, Math.max(0, stage ?? 0));
+      if (i < 0.7) {
+        const t = i / 0.7;
+        const eased = t * t * (3 - 2 * t);
+        return `${(45 * eased).toFixed(2)}%`;
+      }
+      if (s <= 0.001) return '45%';
+      const exitT = Math.min(1, s / exitEnd);
+      const exitEase = exitT * exitT * (3 - 2 * exitT);
+      return `${(45 + 60 * exitEase).toFixed(2)}%`;
+    }
+  );
+
+  const leafOpacity = useTransform(
+    [introProgress, stageProgress],
+    ([intro, stage]: number[]) => {
+      const i = Math.min(1, Math.max(0, intro ?? 0));
+      const s = Math.min(1, Math.max(0, stage ?? 0));
+      if (i < 0.7) {
+        const t = i / 0.7;
+        return 1 - 0.2 * t;
+      }
+      if (s <= 0.001) return 0.8;
+      const exitT = Math.min(1, s / exitEnd);
+      return Math.max(0, 0.8 * (1 - exitT));
+    }
+  );
+
+  const leafFilter = useTransform(introProgress, (intro) => {
+    const i = Math.min(1, Math.max(0, intro));
+    const px = i >= 0.7 ? 8 : (i / 0.7) * 8;
+    return `blur(${px.toFixed(1)}px)`;
+  });
+
+  return (
+    <div
+      aria-hidden="true"
+      data-slot="canopy-gate-foreground"
+      className="fixed inset-0 z-[25] pointer-events-none overflow-x-clip select-none"
+    >
+      {/* Left canopy wing (opaque foliage covers 0.00..0.72 of image width -> w-[74vw] reaches 53.3vw at x=0) */}
+      <motion.div
+        style={{
+          x: leftX,
+          opacity: leafOpacity,
+          filter: leafFilter,
+        }}
+        className="absolute inset-y-0 left-0 w-[78vw] sm:w-[76vw] md:w-[74vw] will-change-transform"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/lush-greenery-tropical-plants_L.webp"
+          alt=""
+          draggable={false}
+          className="block h-full w-full object-cover object-left select-none"
+        />
+      </motion.div>
+
+      {/* Right canopy wing (opaque foliage covers 0.28..1.00 of image width -> w-[74vw] reaches 46.7vw at x=0) */}
+      <motion.div
+        style={{
+          x: rightX,
+          opacity: leafOpacity,
+          filter: leafFilter,
+        }}
+        className="absolute inset-y-0 right-0 w-[78vw] sm:w-[76vw] md:w-[74vw] will-change-transform"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/lush-greenery-tropical-plants_R.webp"
+          alt=""
+          draggable={false}
+          className="block h-full w-full object-cover object-right select-none"
+        />
+      </motion.div>
+    </div>
+  );
+}
+
+========================================
+FILE: ./components/stages/DishCorridor.tsx
+========================================
+
+'use client';
+
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { BotanicalNoirTheme } from '@/theme/botanical-noir.tokens';
+import { cn } from '@/lib/utils';
+import type { BotanicalNoirDish } from '@/types/editorial';
+import {
+  HorizontalSpotlightTrack,
+  type SpotlightTrackItem,
+} from '@/components/capital';
+import { CornerBracketFrame } from '@/components/primitives/CornerBracketFrame';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { LocalizedTitle } from '@/components/primitives/LocalizedTitle';
+import { VignetteMedia } from '@/components/primitives/VignetteMedia';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+function formatCapturedMonth(dateString: string): string {
+  return dateString.slice(0, 7).replace('-', '.');
+}
+
+function padTwo(num: number): string {
+  return String(num).padStart(2, '0');
+}
+
+function formatAngleType(type: string): string {
+  switch (type) {
+    case 'live_shot':
+      return 'LIVE SHOT';
+    case 'angle_45':
+      return '45° STUDY';
+    case 'macro':
+      return 'MACRO';
+    default:
+      return 'OVERHEAD';
+  }
+}
+
+export function DishCorridor() {
+  const {
+    dishes,
+    lang,
+    activeDish,
+    activeDishId,
+    setActiveDishId,
+    activeAngleIndex,
+    setActiveAngleIndex,
+    openRecipeDrawer,
+    scrollToDish,
+  } = useEditorialStore();
+
+  const copy = UI_COPY[lang];
+  const totalCount = BotanicalNoirTheme.archive.corridorTotal;
+
+  const activeDishIdRef = useRef(activeDishId);
+  const activeAngleIndexRef = useRef(activeAngleIndex);
+  activeDishIdRef.current = activeDishId;
+  activeAngleIndexRef.current = activeAngleIndex;
+
+  const activeIdx = useMemo(() => {
+    const found = dishes.findIndex((d) => d.id === activeDishId);
+    return found === -1 ? 0 : found;
+  }, [dishes, activeDishId]);
+
+  const dishById = useMemo(() => {
+    const map = new Map<string, BotanicalNoirDish>();
+    for (const dish of dishes) {
+      map.set(dish.id, dish);
+    }
+    return map;
+  }, [dishes]);
+
+  const trackItems = useMemo<SpotlightTrackItem[]>(
+    () =>
+      dishes.map((dish) => ({
+        id: dish.id,
+        code: dish.id,
+        title: dish.title[lang],
+        subtitle: copy.categories[dish.category],
+        imageUrl: dish.angles[0]?.posterUrl,
+      })),
+    [dishes, lang, copy.categories]
+  );
+
+  // Keep ScrollTrigger start/end offsets synced when localized copy heights shift above Stage 2.
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [lang]);
+
+  // Refresh ScrollTrigger once custom webfonts finish loading.
+  useEffect(() => {
+    if (typeof document === 'undefined' || !document.fonts?.ready) {
+      return;
+    }
+    let cancelled = false;
+    void document.fonts.ready.then(() => {
+      if (!cancelled) {
+        ScrollTrigger.refresh();
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const currentAngle =
+    activeDish.angles[activeAngleIndex] ?? activeDish.angles[0];
+
+  const handleCycleAngle = useCallback(
+    (delta: number) => {
+      const total = activeDish.angles.length;
+      if (total <= 1) return;
+      setActiveAngleIndex((activeAngleIndex + delta + total) % total);
+    },
+    [activeDish.angles.length, activeAngleIndex, setActiveAngleIndex]
+  );
+
+  const handleStepDish = useCallback(
+    (delta: number) => {
+      const count = dishes.length;
+      if (count === 0) return;
+      const nextIdx = (activeIdx + delta + count) % count;
+      scrollToDish(dishes[nextIdx].id);
+    },
+    [dishes, activeIdx, scrollToDish]
+  );
+
+  const handleActiveTrackChange = useCallback(
+    (_index: number, item: SpotlightTrackItem) => {
+      if (item.id !== activeDishIdRef.current) {
+        setActiveDishId(item.id);
+      }
+    },
+    [setActiveDishId]
+  );
+
+  // Only fires when ScrollTrigger progress actually changes so manual idle cycling stays intact.
+  const handleScrollProgress = useCallback(
+    (_progress: number, index: number, localProgress: number) => {
+      const dish = dishes[index];
+      if (!dish || dish.angles.length <= 1) return;
+
+      const mappedAngle = Math.min(
+        dish.angles.length - 1,
+        Math.max(0, Math.floor(localProgress * dish.angles.length))
+      );
+
+      if (
+        dish.id === activeDishIdRef.current &&
+        mappedAngle !== activeAngleIndexRef.current
+      ) {
+        setActiveAngleIndex(mappedAngle);
+      }
+    },
+    [dishes, setActiveAngleIndex]
+  );
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      handleStepDish(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      handleStepDish(1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      handleCycleAngle(1);
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      handleCycleAngle(-1);
+    }
+  };
+
+  const tickCount = 21;
+  const activeTickIndex = Math.min(
+    tickCount - 1,
+    Math.max(
+      0,
+      Math.round(
+        ((activeIdx + 1) / Math.max(1, dishes.length)) * (tickCount - 1)
+      )
+    )
+  );
+
+  const renderDishCard = useCallback(
+    (item: SpotlightTrackItem, isActive: boolean) => {
+      const dish = dishById.get(item.id);
+      if (!dish) return null;
+
+      if (!isActive) {
+        return (
+          <button
+            type="button"
+            onClick={() => scrollToDish(dish.id)}
+            aria-label={`Inspect dish #${dish.id}: ${dish.title[lang]}`}
+            className="dish-stage-card w-full cursor-pointer text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+          >
+            <div className="dish-card-media aspect-square w-full overflow-hidden bg-botanical border border-moss">
+              <VignetteMedia
+                posterUrl={dish.angles[0].posterUrl}
+                alt={dish.title[lang]}
+                fallbackTitle={dish.title[lang]}
+              />
+            </div>
+            <div className="mt-gutter-sm flex items-center justify-between gap-gutter-xs">
+              <TelemetryTag tone="sage">
+                {`[ #${dish.id} // ${formatCapturedMonth(dish.capturedDate)} ]`}
+              </TelemetryTag>
+              <TelemetryTag tone="sage">
+                {copy.categories[dish.category]}
+              </TelemetryTag>
+            </div>
+          </button>
+        );
+      }
+
+      const angleCount = dish.angles.length;
+      const safeAngleIdx = Math.min(angleCount - 1, Math.max(0, activeAngleIndex));
+      const displayAngle = dish.angles[safeAngleIdx] ?? dish.angles[0];
+
+      return (
+        <div className="dish-stage-card is-active w-full bg-botanical">
+          <CornerBracketFrame className="p-gutter-sm lg:p-gutter-md bg-botanical overflow-hidden">
+            {/* Top Corner Telemetry Tags */}
+            <div className="flex flex-wrap items-center justify-between gap-x-gutter-sm gap-y-gutter-xs mb-gutter-sm lg:mb-gutter-md min-w-0">
+              <TelemetryTag tone="cream" className="shrink-0">
+                <span className="hidden sm:inline">{`[ #${dish.id} // ${formatCapturedMonth(dish.capturedDate)} ]`}</span>
+                <span className="sm:hidden">{`[ #${dish.id} ]`}</span>
+              </TelemetryTag>
+              <TelemetryTag tone="chlorophyll" className="truncate min-w-0">
+                <span className="hidden sm:inline">{`[ ANGLE ${padTwo(safeAngleIdx + 1)} / ${padTwo(angleCount)} • ${formatAngleType(displayAngle.type)} ]`}</span>
+                <span className="sm:hidden">{`[ ${padTwo(safeAngleIdx + 1)}/${padTwo(angleCount)} • ${formatAngleType(displayAngle.type)} ]`}</span>
+              </TelemetryTag>
+            </div>
+
+            {/* Angle Stack + Live Video Shot + Clickable Progress Ticks */}
+            <div
+              data-slot="dish-angle-stack"
+              className="relative w-full flex flex-col gap-gutter-xs"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-botanical group">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCycleAngle(1);
+                  }}
+                  aria-label={`Cycle angle for ${dish.title[lang]}`}
+                  className="block w-full h-full cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={`${dish.id}-${displayAngle.angleIndex}`}
+                      initial={{ opacity: 0.45, scale: 1.02 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0.45 }}
+                      transition={{
+                        duration: 0.25,
+                        ease: BotanicalNoirTheme.motion.easing.corridorFocus,
+                      }}
+                      className="w-full h-full"
+                    >
+                      <VignetteMedia
+                        slot="live-video-shot"
+                        posterUrl={displayAngle.posterUrl}
+                        videoWebmUrl={displayAngle.videoWebmUrl}
+                        videoMp4Url={displayAngle.videoMp4Url}
+                        alt={dish.title[lang]}
+                        fallbackTitle={dish.title[lang]}
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                </button>
+
+                {angleCount > 1 ? (
+                  <div className="pointer-events-none absolute inset-x-gutter-sm top-1/2 -translate-y-1/2 flex items-center justify-between opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleCycleAngle(-1);
+                      }}
+                      aria-label="Previous camera angle"
+                      className="pointer-events-auto w-9 h-9 flex items-center justify-center bg-botanical/85 border border-moss text-cream hover:border-chlorophyll hover:text-chlorophyll transition-colors duration-150 cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleCycleAngle(1);
+                      }}
+                      aria-label="Next camera angle"
+                      className="pointer-events-auto w-9 h-9 flex items-center justify-center bg-botanical/85 border border-moss text-cream hover:border-chlorophyll hover:text-chlorophyll transition-colors duration-150 cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+
+              {/* Minimal Angle Progress Indicator Bar */}
+              <div
+                data-slot="angle-progress-ticks"
+                aria-label={`Dish angle progress ${safeAngleIdx + 1} of ${angleCount}`}
+                className="grid gap-gutter-xs pt-gutter-xs"
+                style={{
+                  gridTemplateColumns: `repeat(${angleCount}, minmax(0, 1fr))`,
+                }}
+              >
+                {dish.angles.map((angle, idx) => {
+                  const isCurrent = idx === safeAngleIdx;
+                  return (
+                    <button
+                      key={angle.angleIndex}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveAngleIndex(idx);
+                      }}
+                      aria-label={`View angle ${idx + 1}: ${formatAngleType(angle.type)}`}
+                      aria-pressed={isCurrent}
+                      className="py-2 flex items-center cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+                    >
+                      <span
+                        className={cn(
+                          'block w-full transition-colors duration-150',
+                          isCurrent
+                            ? 'bg-chlorophyll h-[2px]'
+                            : 'bg-moss hover:bg-sage h-[1px]'
+                        )}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bottom Corner Tags: Dish Name + [ VIEW RECIPE → ] Trigger */}
+            <div className="mt-gutter-sm lg:mt-gutter-md flex items-end justify-between gap-gutter-sm">
+              <h3
+                className="type-display-dish text-cream text-balance"
+                data-design-text-token="display-dish"
+              >
+                <LocalizedTitle
+                  title={dish.title[lang]}
+                  italicKeyword={dish.italicKeyword?.[lang]}
+                />
+              </h3>
+              <button
+                type="button"
+                data-slot="recipe-drawer-trigger"
+                data-dish-target={dish.id}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openRecipeDrawer(dish.id);
+                }}
+                className="shrink-0 pb-1 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+              >
+                <TelemetryTag
+                  tone="chlorophyll"
+                  className="hidden sm:inline hover:text-cream transition-colors duration-150"
+                >
+                  {copy.viewRecipe}
+                </TelemetryTag>
+                <TelemetryTag
+                  tone="chlorophyll"
+                  className="sm:hidden hover:text-cream transition-colors duration-150"
+                >
+                  {copy.viewRecipeShort}
+                </TelemetryTag>
+              </button>
+            </div>
+          </CornerBracketFrame>
+        </div>
+      );
+    },
+    [
+      dishById,
+      lang,
+      copy.categories,
+      copy.viewRecipe,
+      copy.viewRecipeShort,
+      activeAngleIndex,
+      handleCycleAngle,
+      setActiveAngleIndex,
+      openRecipeDrawer,
+      scrollToDish,
+    ]
+  );
+
+  const topTelemetryBar = (
+    <div className="px-gutter-md md:px-gutter-lg pt-[calc(3.5rem+12px)] pb-gutter-sm flex items-center justify-between gap-gutter-sm bg-botanical/95 backdrop-blur-[2px] border-b border-moss min-w-0 overflow-hidden">
+      <TelemetryTag tone="sage" className="truncate min-w-0 flex-1">
+        {copy.corridorMasthead}
+      </TelemetryTag>
+      <div className="flex items-center gap-gutter-md shrink-0">
+        <TelemetryTag tone="sage" className="hidden md:inline">
+          {copy.corridorHint}
+        </TelemetryTag>
+        <div className="flex items-center gap-gutter-xs">
+          <button
+            type="button"
+            onClick={() => handleStepDish(-1)}
+            aria-label="Previous dish"
+            className="w-8 h-8 flex items-center justify-center border border-moss text-sage hover:border-chlorophyll hover:text-chlorophyll transition-colors duration-150 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+          >
+            <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleStepDish(1)}
+            aria-label="Next dish"
+            className="w-8 h-8 flex items-center justify-center border border-moss text-sage hover:border-chlorophyll hover:text-chlorophyll transition-colors duration-150 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+          >
+            <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const bottomTimelineRuler = (
+    <div className="px-gutter-md md:px-gutter-lg py-gutter-md bg-botanical/90 backdrop-blur-[2px] border-t border-moss">
+      <div
+        data-slot="timeline-ruler"
+        aria-label={`Dish Archive Timeline 001 to ${totalCount}`}
+        className="w-full flex flex-col gap-gutter-xs"
+      >
+        <div className="flex items-end justify-between h-6 border-b border-moss">
+          <div className="flex items-end gap-2 w-full overflow-x-clip justify-between">
+            {Array.from({ length: tickCount }).map((_, idx) => {
+              const isMajor = idx === 3 || idx === 10 || idx === 17;
+              const isMid = idx === 0 || idx === 7 || idx === 13 || idx === 20;
+              const isActiveTick = idx === activeTickIndex;
+              const mappedDishIdx = Math.min(
+                dishes.length - 1,
+                Math.floor((idx / tickCount) * dishes.length)
+              );
+              const mappedDish = dishes[mappedDishIdx];
+
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`Jump to ${mappedDish.title[lang]}`}
+                  onClick={() => scrollToDish(mappedDish.id)}
+                  className="h-6 flex items-end px-0.5 cursor-pointer group focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+                >
+                  <span
+                    className={cn(
+                      'w-px transition-colors duration-150',
+                      isActiveTick
+                        ? 'h-6 bg-chlorophyll'
+                        : isMajor
+                          ? 'h-4 bg-sage group-hover:bg-cream'
+                          : isMid
+                            ? 'h-3 bg-moss group-hover:bg-sage'
+                            : 'h-2 bg-moss group-hover:bg-sage'
+                    )}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between type-telemetry-tag text-sage">
+          <span>001</span>
+          <span className="text-chlorophyll">
+            {`[ ${copy.activeLabel}: ${activeDish.id} ]`}
+          </span>
+          <span className="hidden sm:inline">
+            {String(Math.ceil(totalCount / 2)).padStart(3, '0')}
+          </span>
+          <span>{String(totalCount).padStart(3, '0')}</span>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <section
+      id="dish-corridor"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      aria-label="Interactive dish corridor"
+      className="relative z-10 w-full glass-corridor border-b border-moss/80 overflow-x-clip focus:outline-none"
+    >
+      <div data-slot="dish-horizontal-track" className="w-full">
+        <HorizontalSpotlightTrack
+          items={trackItems}
+          scrollTriggerId="dish-corridor-pin"
+          scrub={0.6}
+          liftOffsetPx={28}
+          activeScale={1.05}
+          itemGapPx={48}
+          hideDefaultChrome
+          style={{ backgroundColor: 'transparent' }}
+          onActiveChange={handleActiveTrackChange}
+          onScrollProgress={handleScrollProgress}
+          renderItem={renderDishCard}
+          topOverlay={topTelemetryBar}
+          bottomOverlay={bottomTimelineRuler}
+        />
+      </div>
+
+      {/* Screen-reader live region announcing active dish & angle */}
+      <span className="sr-only" aria-live="polite">
+        {`${activeDish.title[lang]}, angle ${activeAngleIndex + 1} of ${activeDish.angles.length}, ${formatAngleType(currentAngle.type)}`}
+      </span>
+    </section>
+  );
+}
+
+========================================
+FILE: ./components/stages/EditorialFooter.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+
+export function EditorialFooter() {
+  const { lang } = useEditorialStore();
+  const copy = UI_COPY[lang];
+
+  const handleBackToTop = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <footer className="relative z-10 glass-corridor border-t border-moss/80 px-gutter-md md:px-gutter-lg pt-gutter-lg md:py-gutter-xl pb-24 flex items-center justify-between gap-gutter-sm">
+      <a
+        href="https://instagram.com/new_normal_vegan_lala"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+      >
+        <TelemetryTag
+          tone="sage"
+          className="hover:text-chlorophyll transition-colors duration-150"
+        >
+          @new_normal_vegan_lala
+        </TelemetryTag>
+      </a>
+
+      <a
+        href="#hero-scrollytelling"
+        onClick={handleBackToTop}
+        className="whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+      >
+        <TelemetryTag
+          tone="cream"
+          className="hover:text-chlorophyll transition-colors duration-150"
+        >
+          {copy.backToTop}
+        </TelemetryTag>
+      </a>
+    </footer>
+  );
+}
+
+========================================
+FILE: ./components/stages/FieldNotesSection.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { VignetteMedia } from '@/components/primitives/VignetteMedia';
+
+/**
+ * Dedicated long-form reading section placed strictly BELOW #dish-corridor
+ * so the 3 Field Notes article cards sit on frosted .glass-panel surfaces
+ * and never collide with the Udon scroll journey bowl.
+ */
+export function FieldNotesSection() {
+  const { stories, lang } = useEditorialStore();
+  const copy = UI_COPY[lang];
+
+  const [featuredStory, secondStory, thirdStory] = stories;
+
+  return (
+    <section
+      id="field-notes"
+      aria-label="Field Notes daily plant-based living"
+      className="relative z-10 w-full border-b border-moss/80 overflow-x-clip glass-corridor"
+    >
+      {/* Section Masthead Bar */}
+      <div className="px-gutter-md md:px-gutter-lg py-gutter-sm md:py-gutter-md border-b border-moss/80 flex items-center justify-between gap-gutter-sm glass-panel">
+        <TelemetryTag tone="sage" className="truncate">
+          {copy.storiesMasthead}
+        </TelemetryTag>
+        <TelemetryTag tone="sage" className="hidden sm:inline">
+          {copy.storiesCount}
+        </TelemetryTag>
+        <TelemetryTag tone="sage" className="sm:hidden">
+          {stories.length} STORIES
+        </TelemetryTag>
+      </div>
+
+      {/* Story 01 (Primary Asymmetric Feature: 7 cols media / 5 cols narrative) */}
+      {featuredStory ? (
+        <article className="grid grid-cols-1 lg:grid-cols-12 border-b border-moss/80 glass-panel">
+          <div className="lg:col-span-7 p-gutter-md md:p-gutter-lg lg:p-gutter-xl border-b lg:border-b-0 lg:border-r border-moss/80">
+            <div className="relative aspect-[3/2] w-full overflow-hidden bg-abyss">
+              <VignetteMedia
+                slot="live-video-shot"
+                posterUrl={featuredStory.media.posterUrl}
+                alt={featuredStory.media.alt[lang]}
+                videoWebmUrl={featuredStory.media.videoWebmUrl}
+                videoMp4Url={featuredStory.media.videoMp4Url}
+                fallbackTitle={featuredStory.title[lang]}
+              />
+              {featuredStory.media.isLiveShot ? (
+                <div className="absolute top-gutter-sm left-gutter-sm md:top-gutter-md md:left-gutter-md bg-abyss/85 border border-moss px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs z-10">
+                  <span
+                    className="w-1.5 h-1.5 bg-chlorophyll inline-block shrink-0"
+                    aria-hidden="true"
+                  />
+                  <TelemetryTag tone="chlorophyll">
+                    {copy.liveShotLabel}
+                  </TelemetryTag>
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col justify-center gap-gutter-md">
+            <TelemetryTag tone="sage">
+              {`[ ${copy.storyLabel} // ${featuredStory.id} • ${featuredStory.readMinutes} ${copy.minRead} ]`}
+            </TelemetryTag>
+            <h3
+              className="type-headline-story text-cream text-balance"
+              data-design-text-token="headline-story"
+            >
+              {featuredStory.title[lang]}
+            </h3>
+            <p className="type-body-narrative text-pretty">
+              {featuredStory.blocks.context[lang]}
+            </p>
+            <p className="type-body-narrative text-pretty">
+              {featuredStory.blocks.ingredientFocus[lang]}
+            </p>
+            <p className="type-body-narrative text-pretty">
+              {featuredStory.blocks.dailyPractice[lang]}
+            </p>
+          </div>
+        </article>
+      ) : null}
+
+      {/* Stories 02 & 03 (Asymmetric 2-Column Magazine Row) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {secondStory ? (
+          <article className="lg:col-span-5 p-gutter-md md:p-gutter-lg lg:p-gutter-xl border-b lg:border-b-0 lg:border-r border-moss/80 flex flex-col gap-gutter-md glass-panel">
+            <div className="aspect-[3/2] w-full overflow-hidden bg-abyss mb-gutter-xs">
+              <VignetteMedia
+                posterUrl={secondStory.media.posterUrl}
+                alt={secondStory.media.alt[lang]}
+                fallbackTitle={secondStory.title[lang]}
+              />
+            </div>
+            <TelemetryTag tone="sage">
+              {`[ ${copy.storyLabel} // ${secondStory.id} • ${secondStory.readMinutes} ${copy.minRead} ]`}
+            </TelemetryTag>
+            <h3
+              className="type-headline-story text-cream text-balance"
+              data-design-text-token="headline-story"
+            >
+              {secondStory.title[lang]}
+            </h3>
+            <p className="type-body-narrative text-pretty">
+              {secondStory.blocks.context[lang]}
+            </p>
+            <p className="type-body-narrative text-pretty">
+              {secondStory.blocks.ingredientFocus[lang]}
+            </p>
+            <p className="type-body-narrative text-pretty">
+              {secondStory.blocks.dailyPractice[lang]}
+            </p>
+          </article>
+        ) : null}
+
+        {thirdStory ? (
+          <article className="lg:col-span-7 p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md glass-panel">
+            <div className="aspect-[3/2] lg:aspect-[16/9] w-full overflow-hidden bg-abyss mb-gutter-xs">
+              <VignetteMedia
+                posterUrl={thirdStory.media.posterUrl}
+                alt={thirdStory.media.alt[lang]}
+                fallbackTitle={thirdStory.title[lang]}
+              />
+            </div>
+            <TelemetryTag tone="sage">
+              {`[ ${copy.storyLabel} // ${thirdStory.id} • ${thirdStory.readMinutes} ${copy.minRead} ]`}
+            </TelemetryTag>
+            <h3
+              className="type-headline-story text-cream text-balance"
+              data-design-text-token="headline-story"
+            >
+              {thirdStory.title[lang]}
+            </h3>
+            <p className="type-body-narrative max-w-prose text-pretty">
+              {thirdStory.blocks.context[lang]}
+            </p>
+            <p className="type-body-narrative max-w-prose text-pretty">
+              {thirdStory.blocks.ingredientFocus[lang]}
+            </p>
+            <p className="type-body-narrative max-w-prose text-pretty">
+              {thirdStory.blocks.dailyPractice[lang]}
+            </p>
+          </article>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+========================================
+FILE: ./components/stages/FloatingIndexTrigger.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { BotanicalNoirTheme } from '@/theme/botanical-noir.tokens';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+
+export function FloatingIndexTrigger() {
+  const { lang, activeDish, openIndexDrawer } = useEditorialStore();
+  const copy = UI_COPY[lang];
+
+  return (
+    <button
+      type="button"
+      data-slot="index-drawer-trigger"
+      id="index-drawer-trigger"
+      onClick={openIndexDrawer}
+      className="fixed bottom-gutter-md right-gutter-md md:bottom-gutter-lg md:right-gutter-lg z-40 bg-abyss/85 backdrop-blur-sm border border-moss px-gutter-md py-gutter-sm hover:border-chlorophyll transition-colors duration-150 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+    >
+      <TelemetryTag
+        tone="cream"
+        className="hover:text-chlorophyll transition-colors duration-150"
+      >
+        {`[ ${copy.indexTriggerPrefix}: ${activeDish.id} / ${BotanicalNoirTheme.archive.corridorTotal} ]`}
+      </TelemetryTag>
+    </button>
+  );
+}
+
+========================================
+FILE: ./components/stages/HeroScrollytelling.tsx
+========================================
+
+'use client';
+
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { useUdonIntroReveal } from '@/components/stages/UdonIntroRevealContext';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { ScrollPartingHeadline } from '@/components/primitives/ScrollPartingHeadline';
+
+export function HeroScrollytelling() {
+  const { lang } = useEditorialStore();
+  const copy = UI_COPY[lang];
+  const sectionRef = useRef<HTMLElement>(null);
+  const introHeroReveal = useUdonIntroReveal();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const progressScale = useTransform(scrollYProgress, [0, 1], [0.22, 1]);
+  const stageCopyOpacity = useTransform(scrollYProgress, [0, 0.85, 1], [1, 0.92, 0.55]);
+  const copyOpacity = useTransform(() => {
+    const stageVal = stageCopyOpacity.get();
+    const revealVal = introHeroReveal ? introHeroReveal.get() : 1;
+    return stageVal * revealVal;
+  });
+
+  return (
+    <section
+      ref={sectionRef}
+      id="hero-scrollytelling"
+      className="relative min-h-[150vh] md:min-h-[175vh] w-full pt-14 border-b border-moss/70 overflow-x-clip bg-transparent"
+    >
+      {/* z-10: Transparent tier placeholder (full-viewport frosted scrim lives on BotanicParallaxBackdrop to prevent double-darkening) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10"
+      />
+
+      {/* z-30: Sticky minimal-text parting headline above the z-20 rotating Udon bowl */}
+      <motion.div
+        style={{ opacity: copyOpacity }}
+        className="sticky top-14 z-30 h-[calc(100vh-3.5rem)] flex flex-col items-center justify-between px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl overflow-x-clip pointer-events-none"
+      >
+        <TelemetryTag
+          tone="sage"
+          className="text-center whitespace-normal sm:whitespace-nowrap bg-abyss/55 backdrop-blur-sm border border-moss/60 px-gutter-sm py-gutter-xs"
+        >
+          {copy.heroKicker}
+        </TelemetryTag>
+
+        <div className="w-full max-w-[90rem] mx-auto">
+          <ScrollPartingHeadline
+            as="h1"
+            targetRef={sectionRef}
+            title={copy.heroHeadline}
+            italicKeyword={copy.heroHeadlineItalic}
+            maxPushPx={84}
+            dataDesignTextToken="display-hero"
+          />
+        </div>
+
+        {/* Bottom Scroll Cue: 2px progress bar in #68A357 + [ SCROLL TO PREPARE ] */}
+        <div className="flex flex-col items-center gap-gutter-sm">
+          <div className="w-40 md:w-48 h-[2px] bg-moss overflow-x-clip">
+            <motion.div
+              id="hero-scroll-progress"
+              style={{ scaleX: progressScale, transformOrigin: '0% 50%' }}
+              className="h-full w-full bg-chlorophyll"
+            />
+          </div>
+          <TelemetryTag tone="sage">{copy.scrollCue}</TelemetryTag>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+========================================
+FILE: ./components/stages/HudHeader.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { cn } from '@/lib/utils';
+import type { Locale } from '@/types/editorial';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+
+const LANG_OPTIONS: Array<{ code: Locale; label: string }> = [
+  { code: 'en', label: 'EN' },
+  { code: 'vi', label: 'VI' },
+  { code: 'ko', label: 'KR' },
+];
+
+export function HudHeader() {
+  const { lang, setLang, openIndexDrawer } = useEditorialStore();
+  const copy = UI_COPY[lang];
+
+  return (
+    <header className="fixed top-0 inset-x-0 z-40 h-14 border-b border-moss bg-botanical/85 backdrop-blur-sm px-gutter-md md:px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <a
+        href="#hero-scrollytelling"
+        className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-chlorophyll focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+      >
+        <TelemetryTag tone="cream" className="hidden sm:inline hover:text-chlorophyll transition-colors">
+          {copy.headerBrand}
+        </TelemetryTag>
+        <TelemetryTag tone="cream" className="sm:hidden hover:text-chlorophyll transition-colors">
+          {copy.headerBrandMobile}
+        </TelemetryTag>
+      </a>
+
+      <div className="flex items-center gap-gutter-md md:gap-gutter-lg shrink-0">
+        <nav
+          aria-label="Language switcher"
+          className="flex items-center gap-gutter-xs type-telemetry-tag"
+        >
+          {LANG_OPTIONS.map((option, idx) => {
+            const isActive = lang === option.code;
+            return (
+              <React.Fragment key={option.code}>
+                {idx > 0 ? (
+                  <span className="text-moss select-none" aria-hidden="true">
+                    /
+                  </span>
+                ) : null}
+                <button
+                  type="button"
+                  data-lang-btn={option.code}
+                  aria-pressed={isActive}
+                  onClick={() => setLang(option.code)}
+                  className={cn(
+                    'px-gutter-xs py-1 min-h-[32px] whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll',
+                    isActive
+                      ? 'text-chlorophyll border-b border-chlorophyll'
+                      : 'text-sage hover:text-cream border-b border-transparent'
+                  )}
+                >
+                  {option.label}
+                </button>
+              </React.Fragment>
+            );
+          })}
+        </nav>
+
+        <button
+          type="button"
+          id="header-archive-trigger"
+          onClick={openIndexDrawer}
+          className="hidden sm:inline-block whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+        >
+          <TelemetryTag tone="sage" className="hover:text-cream transition-colors">
+            {copy.headerArchive}
+          </TelemetryTag>
+        </button>
+      </div>
+    </header>
+  );
+}
+
+========================================
+FILE: ./components/stages/LifestyleStories.tsx
+========================================
+
+'use client';
+
+import React, { useRef } from 'react';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { ScrollPartingHeadline } from '@/components/primitives/ScrollPartingHeadline';
+
+/**
+ * Section 3: Minimal-text visual glass chapter exposing the forest canopy
+ * while food_dropping (23..48) continues straight down at opacity: 1 (z-20).
+ * Long-form Field Notes article cards live in <FieldNotesSection /> below #dish-corridor.
+ */
+export function LifestyleStories() {
+  const { lang } = useEditorialStore();
+  const copy = UI_COPY[lang];
+  const sectionRef = useRef<HTMLElement>(null);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="lifestyle-stories"
+      aria-label="Botanical canopy visual chapter"
+      className="relative min-h-[135vh] md:min-h-[150vh] w-full border-b border-moss/70 overflow-x-clip bg-transparent"
+    >
+      {/* z-10: Transparent tier placeholder (full-viewport frosted scrim lives on BotanicParallaxBackdrop to prevent double-darkening) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10"
+      />
+
+      {/* z-30: Sticky minimal-text parting headline above the descending bowl */}
+      <div className="sticky top-14 z-30 h-[calc(100vh-3.5rem)] flex flex-col items-center justify-between px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl overflow-x-clip pointer-events-none">
+        <TelemetryTag
+          tone="sage"
+          className="text-center whitespace-normal sm:whitespace-nowrap bg-abyss/50 backdrop-blur-sm border border-moss/70 px-gutter-sm py-gutter-xs"
+        >
+          {copy.storiesChapterTelemetry}
+        </TelemetryTag>
+
+        <div className="w-full max-w-6xl mx-auto">
+          <ScrollPartingHeadline
+            as="h2"
+            targetRef={sectionRef}
+            title={copy.storiesChapterHeadline}
+            italicKeyword={copy.storiesChapterHeadlineItalic}
+            maxPushPx={54}
+            dataDesignTextToken="display-hero"
+          />
+        </div>
+
+        <a
+          href="#udon-finale"
+          className="pointer-events-auto whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+        >
+          <TelemetryTag
+            tone="cream"
+            className="hover:text-chlorophyll transition-colors duration-150"
+          >
+            {copy.storiesChapterCue}
+          </TelemetryTag>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+========================================
+FILE: ./components/stages/PlatingStage.tsx
+========================================
+
+'use client';
+
+import React, { useRef } from 'react';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { ScrollPartingHeadline } from '@/components/primitives/ScrollPartingHeadline';
+
+export function PlatingStage() {
+  const { lang } = useEditorialStore();
+  const copy = UI_COPY[lang];
+  const sectionRef = useRef<HTMLElement>(null);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="plating-stage"
+      className="relative min-h-[140vh] md:min-h-[155vh] w-full border-b border-moss/70 overflow-x-clip bg-transparent"
+    >
+      {/* z-10: Transparent tier placeholder (full-viewport frosted scrim lives on BotanicParallaxBackdrop to prevent double-darkening) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10"
+      />
+
+      {/* z-30: Sticky minimal-text parting headline while food_dropping (0..22) glides straight through */}
+      <div className="sticky top-14 z-30 h-[calc(100vh-3.5rem)] flex flex-col items-center justify-between px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl overflow-x-clip pointer-events-none">
+        <TelemetryTag
+          tone="chlorophyll"
+          className="text-center whitespace-normal sm:whitespace-nowrap bg-abyss/60 backdrop-blur-sm border border-moss/70 px-gutter-sm py-gutter-xs"
+        >
+          {copy.platingTelemetry}
+        </TelemetryTag>
+
+        <div className="w-full max-w-6xl mx-auto">
+          <ScrollPartingHeadline
+            as="h2"
+            targetRef={sectionRef}
+            title={copy.platingTitle}
+            italicKeyword={copy.platingTitleItalic}
+            maxPushPx={56}
+            dataDesignTextToken="display-hero"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-gutter-md pointer-events-auto">
+          <TelemetryTag tone="sage">{copy.platingTemp}</TelemetryTag>
+          <a
+            href="#lifestyle-stories"
+            className="whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+          >
+            <TelemetryTag
+              tone="cream"
+              className="hover:text-chlorophyll transition-colors duration-150"
+            >
+              {copy.platingCta}
+            </TelemetryTag>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+========================================
+FILE: ./components/stages/UdonCalloutOverlay.tsx
+========================================
+
+'use client';
+
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import udonCalloutsData from '@/public/frames/udon_callouts.json';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { useUdonIntroReveal } from '@/components/stages/UdonIntroRevealContext';
+import type { Locale } from '@/types/editorial';
+
+interface CalloutIngredient {
+  id: string;
+  labels: Record<Locale, string>;
+  color: string;
+}
+
+interface CalloutDataset {
+  width: number;
+  height: number;
+  frameCount: number;
+  ingredients: CalloutIngredient[];
+  tracks: Record<string, [number, number, number][]>;
+}
+
+const CALLOUTS = udonCalloutsData as unknown as CalloutDataset;
+
+const CALLOUT_ORDER: Record<string, string> = {
+  shiitake: '01',
+  udon: '02',
+  carrot: '03',
+  okra: '04',
+  broth: '05',
+};
+
+const LOOP_FRAME_END = CALLOUTS.frameCount - 1; // 158
+const FADE_OUT_START = LOOP_FRAME_END - 16; // 142 -> smoothly fades to 0 by 158
+
+interface UdonCalloutOverlayProps {
+  frameIndex: number;
+}
+
+interface ResolvedCallout {
+  id: string;
+  indexCode: string;
+  label: string;
+  color: string;
+  px: number;
+  py: number;
+  vis: number;
+  side: 'left' | 'right';
+  labelY: number;
+}
+
+function clamp(val: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, val));
+}
+
+export function UdonCalloutOverlay({ frameIndex }: UdonCalloutOverlayProps) {
+  const { lang } = useEditorialStore();
+  const introHeroReveal = useUdonIntroReveal();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      // Use unscaled layout dimensions (offsetWidth/offsetHeight) instead of
+      // getBoundingClientRect() so parent CSS transform: scale(...) never causes
+      // double-scaling coordinate drift on the callout anchors.
+      setSize({ width: el.offsetWidth, height: el.offsetHeight });
+      setIsMobile(window.innerWidth < 640);
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(el);
+    }
+
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, []);
+
+  // Only render during Phase 1 (loop_360: 0..158), fading out cleanly before PlatingStage.
+  const phaseOpacity = useMemo(() => {
+    if (frameIndex < 0 || frameIndex > LOOP_FRAME_END) return 0;
+    if (frameIndex <= FADE_OUT_START) return 1;
+    const t = (frameIndex - FADE_OUT_START) / Math.max(1, LOOP_FRAME_END - FADE_OUT_START);
+    return clamp(1 - t, 0, 1);
+  }, [frameIndex]);
+
+  const callouts = useMemo<ResolvedCallout[]>(() => {
+    if (phaseOpacity <= 0.01 || size.width <= 0 || size.height <= 0) {
+      return [];
+    }
+
+    const safeFrame = clamp(Math.round(frameIndex), 0, LOOP_FRAME_END);
+
+    // Compute exact rendered box for objectFit="contain" inside container
+    const scale = Math.min(size.width / CALLOUTS.width, size.height / CALLOUTS.height);
+    const drawW = CALLOUTS.width * scale;
+    const drawH = CALLOUTS.height * scale;
+    const offsetX = (size.width - drawW) * 0.5;
+    const offsetY = (size.height - drawH) * 0.5;
+
+    const items: ResolvedCallout[] = [];
+    for (const ing of CALLOUTS.ingredients) {
+      const track = CALLOUTS.tracks[ing.id];
+      const point = track?.[safeFrame];
+      if (!point) continue;
+
+      const [u, v, rawVis] = point;
+      const px = offsetX + u * drawW;
+      const py = offsetY + v * drawH;
+      const side: 'left' | 'right' = u >= 0.5 ? 'right' : 'left';
+
+      items.push({
+        id: ing.id,
+        indexCode: CALLOUT_ORDER[ing.id] ?? '00',
+        label: ing.labels[lang] ?? ing.labels.en,
+        color: ing.color,
+        px,
+        py,
+        vis: clamp(rawVis, 0, 1),
+        side,
+        labelY: py,
+      });
+    }
+
+    // On mobile (< 640px), keep at most the 3 clearest front-facing callouts to avoid crowding.
+    let activeItems = items;
+    if (isMobile) {
+      activeItems = [...items]
+        .sort((a, b) => b.vis - a.vis)
+        .slice(0, 3);
+    }
+
+    // Resolve same-side vertical collisions with a minimal downward/upward spread pass.
+    const minGap = isMobile ? 38 : 42;
+    const topBound = 24;
+    const bottomBound = Math.max(topBound + minGap, size.height - 28);
+
+    (['left', 'right'] as const).forEach((sideKey) => {
+      const group = activeItems
+        .filter((item) => item.side === sideKey)
+        .sort((a, b) => a.py - b.py);
+
+      for (let i = 0; i < group.length; i += 1) {
+        if (i === 0) {
+          group[i].labelY = clamp(group[i].py, topBound, bottomBound);
+        } else {
+          const prevY = group[i - 1].labelY;
+          group[i].labelY = clamp(
+            Math.max(group[i].py, prevY + minGap),
+            topBound,
+            bottomBound
+          );
+        }
+      }
+
+      // Back-propagate upward if the last item hit the bottom bound.
+      for (let i = group.length - 2; i >= 0; i -= 1) {
+        if (group[i + 1].labelY - group[i].labelY < minGap) {
+          group[i].labelY = Math.max(topBound, group[i + 1].labelY - minGap);
+        }
+      }
+    });
+
+    return activeItems;
+  }, [frameIndex, lang, isMobile, phaseOpacity, size.height, size.width]);
+
+  if (phaseOpacity <= 0.01) {
+    return (
+      <div
+        ref={containerRef}
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+    );
+  }
+
+  const leaderLen = isMobile ? 16 : 42;
+  const maxBoxWidth = isMobile ? 112 : 180;
+
+  return (
+    <motion.div
+      data-slot="udon-callout-reveal"
+      aria-hidden="true"
+      style={{ opacity: introHeroReveal ?? 1 }}
+      className="pointer-events-none absolute inset-0 z-20"
+    >
+      <div
+        ref={containerRef}
+        data-slot="udon-callout-overlay"
+        style={{ opacity: phaseOpacity }}
+        className="pointer-events-none absolute inset-0 transition-opacity duration-150"
+      >
+      {/* Crisp 1px SVG leader lines */}
+      <svg
+        width={size.width || 1}
+        height={size.height || 1}
+        className="absolute inset-0 overflow-visible"
+      >
+        {callouts.map((c) => {
+          const dir = c.side === 'right' ? 1 : -1;
+          const safeMargin = isMobile ? 6 : 8;
+          const elbowX = clamp(
+            c.px + dir * (leaderLen * 0.55),
+            safeMargin,
+            Math.max(safeMargin, size.width - safeMargin)
+          );
+          const endX = clamp(
+            c.px + dir * leaderLen,
+            isMobile ? maxBoxWidth + 6 : safeMargin,
+            isMobile
+              ? Math.max(maxBoxWidth + 6, size.width - maxBoxWidth - 6)
+              : Math.max(safeMargin, size.width - safeMargin)
+          );
+          const lineOpacity = clamp(c.vis * 0.9, 0.25, 0.95);
+
+          return (
+            <g key={c.id} opacity={lineOpacity}>
+              <polyline
+                points={`${c.px},${c.py} ${elbowX},${c.labelY} ${endX},${c.labelY}`}
+                fill="none"
+                stroke="#68A357"
+                strokeWidth="1"
+              />
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Square 4x4px anchor dots + JetBrains Mono 2-line telemetry labels */}
+      {callouts.map((c) => {
+        const dir = c.side === 'right' ? 1 : -1;
+        const isRight = c.side === 'right';
+        const safeMargin = isMobile ? 6 : 8;
+        const rawEndX = c.px + dir * leaderLen;
+        const clampedEndX = clamp(
+          rawEndX,
+          isMobile ? maxBoxWidth + safeMargin : safeMargin,
+          isMobile
+            ? Math.max(maxBoxWidth + safeMargin, size.width - maxBoxWidth - safeMargin)
+            : Math.max(safeMargin, size.width - safeMargin)
+        );
+        const rightBoxLeft = clamp(
+          clampedEndX + 4,
+          safeMargin,
+          Math.max(safeMargin, size.width - maxBoxWidth - safeMargin)
+        );
+        const leftBoxRight = clamp(
+          size.width - clampedEndX + 4,
+          safeMargin,
+          Math.max(safeMargin, size.width - maxBoxWidth - safeMargin)
+        );
+
+        return (
+          <React.Fragment key={c.id}>
+            {/* 4x4px 0px-radius square anchor dot */}
+            <div
+              style={{
+                left: `${c.px}px`,
+                top: `${c.py}px`,
+                opacity: clamp(c.vis, 0.25, 1),
+                transform: 'translate(-50%, -50%)',
+              }}
+              className="absolute w-1 h-1 bg-chlorophyll"
+            />
+
+            {/* 2-line Botanical Noir telemetry tag */}
+            <div
+              style={{
+                left: isRight ? `${rightBoxLeft}px` : undefined,
+                right: !isRight ? `${leftBoxRight}px` : undefined,
+                top: `${c.labelY}px`,
+                maxWidth: `${maxBoxWidth}px`,
+                opacity: clamp(c.vis, 0.22, 1),
+                transform: 'translateY(-50%)',
+              }}
+              className={`absolute bg-botanical/90 border border-moss px-1.5 py-0.5 ${
+                isRight ? 'text-left' : 'text-right'
+              }`}
+            >
+              <div className="font-mono text-[8px] sm:text-[9px] leading-none tracking-[0.1em] uppercase text-chlorophyll truncate">
+                {`[ ${c.indexCode} // ${c.id.toUpperCase()} ]`}
+              </div>
+              <div className="font-mono text-[9px] sm:text-[10px] leading-tight tracking-[0.02em] text-cream mt-0.5 truncate">
+                {c.label}
+              </div>
+            </div>
+          </React.Fragment>
+        );
+      })}
+      </div>
+    </motion.div>
+  );
+}
+
+========================================
+FILE: ./components/stages/UdonFinale.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { LocalizedTitle } from '@/components/primitives/LocalizedTitle';
+
+export function UdonFinale() {
+  const { lang } = useEditorialStore();
+  const copy = UI_COPY[lang];
+
+  return (
+    <section
+      id="udon-finale"
+      aria-label="Vegetable Udon resting finale"
+      className="relative min-h-[110vh] md:min-h-[118vh] w-full border-b border-moss/70 bg-transparent overflow-x-clip flex flex-col justify-between px-gutter-md md:px-gutter-lg pt-20 pb-gutter-xl md:pb-section"
+    >
+      {/* z-10: Subtle edge vignette keeping the central stone pedestal crystal clear */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10"
+        style={{
+          background:
+            'radial-gradient(ellipse 75% 65% at 50% 62%, transparent 35%, rgba(4, 10, 7, 0.55) 100%)',
+        }}
+      />
+
+      {/* z-30: Top Prelude Telemetry Bar */}
+      <div className="relative z-30 w-full flex items-center justify-between gap-gutter-sm border-b border-moss/70 pb-gutter-sm">
+        <TelemetryTag tone="chlorophyll" className="truncate">
+          {copy.finaleTelemetry}
+        </TelemetryTag>
+        <TelemetryTag tone="sage" className="hidden sm:inline shrink-0">
+          [ FOOD_DROPPING // 063 FRAMES ]
+        </TelemetryTag>
+      </div>
+
+      {/* Central open breathing chamber where the low-angle bowl lands on the basalt stone pedestal */}
+      <div
+        data-slot="udon-finale-anchor"
+        className="relative z-30 flex-1 w-full min-h-[50vh] md:min-h-[58vh] pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* z-30: Bottom Quiet Editorial Caption & Corridor Cue (cleared above FloatingIndexTrigger) */}
+      <div className="relative z-30 w-full border-t border-moss/70 pt-gutter-md md:pt-gutter-lg pb-16 md:pb-14 flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div className="flex flex-col gap-gutter-xs max-w-xl glass-stage px-gutter-md py-gutter-sm border">
+          <h2
+            className="type-display-dish text-cream text-balance"
+            data-design-text-token="display-dish"
+          >
+            <LocalizedTitle
+              title={copy.finaleTitle}
+              italicKeyword={copy.finaleTitleItalic}
+            />
+          </h2>
+          <p className="type-body-narrative text-pretty">{copy.finaleSub}</p>
+        </div>
+
+        <a
+          href="#dish-corridor"
+          className="whitespace-nowrap shrink-0 self-start md:self-auto bg-abyss/70 backdrop-blur-sm border border-moss/70 px-gutter-md py-gutter-xs hover:border-chlorophyll transition-colors duration-150 focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+        >
+          <TelemetryTag
+            tone="cream"
+            className="hover:text-chlorophyll transition-colors duration-150"
+          >
+            {copy.finaleCta}
+          </TelemetryTag>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+========================================
+FILE: ./components/stages/UdonIntroRevealContext.tsx
+========================================
+
+'use client';
+
+import { createContext, useContext } from 'react';
+import type { MotionValue } from 'motion/react';
+
+/**
+ * Shared MotionValue from the isolated #canopy-intro phase driver:
+ * - 0.00 while the tropical canopy gate is closed.
+ * - Eases 0.00 -> 1.00 across introProgress 0.72 -> 1.00.
+ * - Locked strictly at 1.00 for the entire remainder of the page.
+ *
+ * Returns null when a component renders outside UdonScrollJourney (defaults to 1.00).
+ */
+export const UdonIntroRevealContext = createContext<MotionValue<number> | null>(null);
+
+export function useUdonIntroReveal(): MotionValue<number> | null {
+  return useContext(UdonIntroRevealContext);
+}
+
+========================================
+FILE: ./components/stages/UdonScrollJourney.tsx
+========================================
+
+'use client';
+
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion, type MotionStyle, useMotionValueEvent, useScroll, useTransform } from 'motion/react';
+import framesManifest from '@/public/frames/frames_manifest.json';
+import { AlphaSequenceCanvas } from '@/components/capital';
+import { UdonCalloutOverlay } from '@/components/stages/UdonCalloutOverlay';
+import { BotanicParallaxBackdrop } from '@/components/stages/BotanicParallaxBackdrop';
+import { CanopyGateIntro } from '@/components/stages/CanopyGateIntro';
+import { UdonIntroRevealContext } from '@/components/stages/UdonIntroRevealContext';
+import { PedestalDebugOverlay } from '@/components/debug/PedestalDebugOverlay';
+import {
+  computeBackdropLayout,
+  computeCanvasBoxSize,
+  PEDESTAL_CALIBRATION,
+  solvePedestalLanding,
+} from '@/data/pedestal-calibration';
+
+const LOOP_FRAMES = framesManifest.sequences.loop_360.frames; // 159 (0..158)
+const FOOD_DROPPING_FRAMES = framesManifest.sequences.food_dropping.frames; // 63 (0..62)
+
+const LOOP_COUNT = LOOP_FRAMES.length; // 159
+const DROP_COUNT = FOOD_DROPPING_FRAMES.length; // 63
+const TOTAL_FRAMES = LOOP_COUNT + DROP_COUNT; // 222
+
+interface PhaseBreakpoints {
+  b1: number; // end of #hero-scrollytelling / start of #plating-stage
+  b2: number; // end of #plating-stage / start of #lifestyle-stories
+  b3: number; // end of #lifestyle-stories / start of #udon-finale
+}
+
+const DEFAULT_BREAKPOINTS: PhaseBreakpoints = {
+  b1: 0.30,
+  b2: 0.56,
+  b3: 0.78,
+};
+
+function clamp01(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(1, Math.max(0, value));
+}
+
+const LOOP_INTRO_END = 18; // Gently advance loop_360 frames 0..18 during #canopy-intro
+
+/**
+ * 222-frame scroll mapping ([...loop_360 (159), ...food_dropping (63)]):
+ * - #canopy-intro (introProgress 0..1): loop_360 (0..18)
+ * - Section 1 (#hero-scrollytelling):   loop_360 (18..158)
+ * - Section 2 (#plating-stage):         food_dropping (0..22)
+ * - Section 3 (#lifestyle-stories):     food_dropping (23..48)
+ * - Section 4 (#udon-finale):           food_dropping (49..62, resting on frame_0063.webp)
+ */
+function mapProgressToUnifiedSequence(
+  introP: number,
+  stageP: number,
+  bp: PhaseBreakpoints
+): number {
+  const clampedIntro = clamp01(introP);
+  const clamped = clamp01(stageP);
+  const maxIndex = Math.max(1, TOTAL_FRAMES - 1);
+
+  // While still inside #canopy-intro (before #hero-scrollytelling reaches top), advance frames 0..18
+  if (clamped <= 0.0005 && clampedIntro < 0.999) {
+    return (clampedIntro * LOOP_INTRO_END) / maxIndex;
+  }
+
+  if (clamped <= bp.b1) {
+    const t = bp.b1 > 0 ? clamped / bp.b1 : 0;
+    const frameIndex = LOOP_INTRO_END + t * (LOOP_COUNT - 1 - LOOP_INTRO_END);
+    return frameIndex / maxIndex;
+  }
+
+  if (clamped <= bp.b2) {
+    const span = Math.max(0.0001, bp.b2 - bp.b1);
+    const t = (clamped - bp.b1) / span;
+    const dropFrame = t * Math.min(22, DROP_COUNT - 1);
+    return (LOOP_COUNT + dropFrame) / maxIndex;
+  }
+
+  if (clamped <= bp.b3) {
+    const span = Math.max(0.0001, bp.b3 - bp.b2);
+    const t = (clamped - bp.b2) / span;
+    const startDrop = Math.min(23, DROP_COUNT - 1);
+    const endDrop = Math.min(48, DROP_COUNT - 1);
+    const dropFrame = startDrop + t * Math.max(0, endDrop - startDrop);
+    return (LOOP_COUNT + dropFrame) / maxIndex;
+  }
+
+  const span = Math.max(0.0001, 1 - bp.b3);
+  const t = (clamped - bp.b3) / span;
+  const startDrop = Math.min(49, DROP_COUNT - 1);
+  const dropFrame = startDrop + t * (DROP_COUNT - 1 - startDrop);
+  return (LOOP_COUNT + dropFrame) / maxIndex;
+}
+
+export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLElement>(null);
+  const stageTrackRef = useRef<HTMLDivElement>(null);
+  const canvasWrapRef = useRef<HTMLDivElement>(null);
+
+  const [sequenceProgress, setSequenceProgress] = useState(0);
+  const [breakpoints, setBreakpoints] = useState<PhaseBreakpoints>(DEFAULT_BREAKPOINTS);
+  const [viewport, setViewport] = useState({ w: 1280, h: 800 });
+
+  // Query-gated ?debug=pedestal sandbox (SSR/static-safe via useEffect).
+  const [debugPedestal, setDebugPedestal] = useState(false);
+  const [debugProgress, setDebugProgress] = useState(1);
+  const [debugShowMarks, setDebugShowMarks] = useState(true);
+
+  const combinedFrames = useMemo<string[]>(() => {
+    const loopUrls = LOOP_FRAMES.map((name) => `/frames/loop_360/${name}`);
+    const dropUrls = FOOD_DROPPING_FRAMES.map((name) => `/frames/food_dropping/${name}`);
+    return [...loopUrls, ...dropUrls];
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('debug') === 'pedestal') {
+      setDebugPedestal(true);
+      const rawP = params.get('p');
+      if (rawP !== null) {
+        const parsed = parseFloat(rawP);
+        if (Number.isFinite(parsed)) {
+          setDebugProgress(clamp01(parsed));
+        }
+      }
+    }
+
+    const updateVp = () => {
+      setViewport({
+        w: window.innerWidth || 1280,
+        h: window.innerHeight || 800,
+      });
+    };
+    updateVp();
+    window.addEventListener('resize', updateVp);
+    return () => window.removeEventListener('resize', updateVp);
+  }, []);
+
+  // Measure section breakpoints strictly against stageTrackRef (isolated from #canopy-intro).
+  useEffect(() => {
+    const measureLayout = () => {
+      const track = stageTrackRef.current;
+      if (!track) return;
+
+      const vh = window.innerHeight || 800;
+      const trackRect = track.getBoundingClientRect();
+      const totalScrollable = Math.max(1, trackRect.height - vh);
+
+      const getRelTop = (selector: string): number | null => {
+        const el = track.querySelector<HTMLElement>(selector);
+        if (!el) return null;
+        return el.getBoundingClientRect().top - trackRect.top;
+      };
+
+      const platingTop = getRelTop('#plating-stage');
+      const storiesTop = getRelTop('#lifestyle-stories');
+      const finaleTop = getRelTop('#udon-finale');
+
+      if (platingTop !== null && storiesTop !== null && finaleTop !== null) {
+        const rawB1 = clamp01(platingTop / totalScrollable);
+        const rawB2 = clamp01(storiesTop / totalScrollable);
+        const rawB3 = clamp01(finaleTop / totalScrollable);
+
+        const b1 = Math.max(0.08, Math.min(0.75, rawB1));
+        const b2 = Math.max(b1 + 0.06, Math.min(0.84, rawB2));
+        const b3 = Math.max(b2 + 0.06, Math.min(0.92, rawB3));
+
+        setBreakpoints((prev) => {
+          if (
+            Math.abs(prev.b1 - b1) < 0.002 &&
+            Math.abs(prev.b2 - b2) < 0.002 &&
+            Math.abs(prev.b3 - b3) < 0.002
+          ) {
+            return prev;
+          }
+          return { b1, b2, b3 };
+        });
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(measureLayout);
+    window.addEventListener('resize', measureLayout);
+
+    let observer: ResizeObserver | undefined;
+    if (stageTrackRef.current && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measureLayout);
+      observer.observe(stageTrackRef.current);
+    }
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', measureLayout);
+      observer?.disconnect();
+    };
+  }, []);
+
+  // Isolated Local Phase Driver 1: #canopy-intro -> Neutral Multipliers
+  const { scrollYProgress: introProgress } = useScroll({
+    target: introRef,
+    offset: ['start start', 'end end'],
+  });
+
+  // Isolated Local Phase Driver 2: #hero-scrollytelling -> #udon-finale (unchanged [0, b1, b2, b3, 1] stops)
+  const { scrollYProgress } = useScroll({
+    target: stageTrackRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const introBowlScaleMultiplier = useTransform(introProgress, [0, 0.25, 1], [0.78, 0.78, 1]);
+  const introBgZoomOffset = useTransform(introProgress, [0, 0.25, 1], [0, 0, 0.08]);
+  const introHeroReveal = useTransform(introProgress, [0, 0.72, 1], [0, 0, 1]);
+
+  useMotionValueEvent(introProgress, 'change', (latestIntro) => {
+    setSequenceProgress(
+      mapProgressToUnifiedSequence(latestIntro, scrollYProgress.get(), breakpoints)
+    );
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latestStage) => {
+    setSequenceProgress(
+      mapProgressToUnifiedSequence(introProgress.get(), latestStage, breakpoints)
+    );
+  });
+
+  const { b1, b2, b3 } = breakpoints;
+  const stops = [0, b1, b2, b3, 1];
+
+  const layout = computeBackdropLayout(viewport.w, viewport.h);
+  const canvasBox = computeCanvasBoxSize(viewport.w, viewport.h);
+  const landing = solvePedestalLanding(
+    viewport.w,
+    viewport.h,
+    layout.endParallaxY,
+    canvasBox.boxW,
+    canvasBox.boxH
+  );
+
+  // Slow vertical parallax: forest canopy (0) through Sections 1–2, then rising to reveal pedestal in #udon-finale.
+  const parallaxY = useTransform(scrollYProgress, stops, [
+    0,
+    layout.endParallaxY * 0.16,
+    layout.endParallaxY * 0.38,
+    layout.endParallaxY * 0.82,
+    layout.endParallaxY,
+  ]);
+
+  // Darker frosted glass scrim across Sections 1–3, easing lighter into #udon-finale to reveal the basalt pedestal.
+  const scrimOpacity = useTransform(scrollYProgress, stops, [0.7, 0.72, 0.66, 0.56, 0.42]);
+
+  // Enlarged Hero/mid-scroll bowl scale easing cleanly to exact solvePedestalLanding() scale at finale.
+  const isDesktop = viewport.w >= 1024;
+  const canvasX = useTransform(scrollYProgress, stops, [0, 0, 0, 0, landing.targetX]);
+  const canvasY = useTransform(scrollYProgress, stops, [0, 0, 0, -12, landing.targetY]);
+  const stageBowlScale = useTransform(
+    scrollYProgress,
+    stops,
+    isDesktop
+      ? [1.48, 1.42, 1.32, 1.22, landing.targetScale]
+      : [1.24, 1.19, 1.15, 1.08, landing.targetScale]
+  );
+
+  // Neutral multiplier composition: 0.78 -> 1.00 during #canopy-intro, strictly 1.00 across Hero -> Finale.
+  const canvasScale = useTransform(
+    [stageBowlScale, introBowlScaleMultiplier],
+    ([stageS, introM]: number[]) => (stageS ?? 1) * (introM ?? 1)
+  );
+
+  // Depth zoom on forest BG: 1.00 -> 1.08 during #canopy-intro, easing cleanly back to 1.00 before #udon-finale
+  // so solvePedestalLanding() rockTopCenter alignment stays exact (Delta: 0.00px).
+  const bgScale = useTransform(
+    [introBgZoomOffset, scrollYProgress],
+    ([zoomOffset, stageP]: number[]) => {
+      const z = zoomOffset ?? 0;
+      const p = stageP ?? 0;
+      if (p <= b1) return 1 + z;
+      if (p >= b3) return 1;
+      const easeOut = 1 - (p - b1) / Math.max(0.0001, b3 - b1);
+      return 1 + z * easeOut;
+    }
+  );
+
+  // Subtle vertical edge mask fade (~9% top/bottom) hides loop_360 crop artifacts, easing cleanly to 0% before finale.
+  const edgeFadePct = useTransform(
+    scrollYProgress,
+    [0, b1, b2, b3, 1],
+    [9, 9, 4, 0, 0]
+  );
+
+  useMotionValueEvent(edgeFadePct, 'change', (pct) => {
+    const el = canvasWrapRef.current;
+    if (el) {
+      el.style.setProperty('--edge-fade', `${pct.toFixed(2)}%`);
+    }
+  });
+
+  // Elliptical contact shadow fades in softly beneath the bowl foot during the final 20% of Phase 4.
+  const shadowStart = b3 + (1 - b3) * 0.8;
+  const shadowOpacity = useTransform(scrollYProgress, [0, shadowStart, 1], [0, 0, 0.72]);
+
+  // Query-gated ?debug=pedestal sandbox branch for Checkpoint 1 calibration QA.
+  if (debugPedestal) {
+    const parallaxStartY = layout.endParallaxY * 0.55;
+    const currentParallaxY =
+      parallaxStartY + (layout.endParallaxY - parallaxStartY) * debugProgress;
+    const debugLanding = solvePedestalLanding(
+      viewport.w,
+      viewport.h,
+      currentParallaxY,
+      canvasBox.boxW,
+      canvasBox.boxH
+    );
+
+    const dropIdx = Math.min(
+      DROP_COUNT - 1,
+      Math.max(0, Math.round(debugProgress * (DROP_COUNT - 1)))
+    );
+    const frameSrc = `/frames/food_dropping/${FOOD_DROPPING_FRAMES[dropIdx]}`;
+
+    const ease = debugProgress * debugProgress * (3 - 2 * debugProgress);
+    const interpX = debugLanding.targetX * ease;
+    const interpY = debugLanding.targetY * ease;
+    const interpScale = 0.92 + (debugLanding.targetScale - 0.92) * ease;
+    const debugShadowOpacity =
+      debugProgress <= 0.8 ? 0 : Math.min(0.72, ((debugProgress - 0.8) / 0.2) * 0.72);
+
+    const fitScale = Math.min(
+      canvasBox.boxW / PEDESTAL_CALIBRATION.frame.width,
+      canvasBox.boxH / PEDESTAL_CALIBRATION.frame.height
+    );
+    const containW = PEDESTAL_CALIBRATION.frame.width * fitScale;
+    const containH = PEDESTAL_CALIBRATION.frame.height * fitScale;
+    const containLeft = (canvasBox.boxW - containW) * 0.5;
+    const containTop = (canvasBox.boxH - containH) * 0.5;
+
+    return (
+      <div
+        data-slot="pedestal-debug-sandbox"
+        className="relative min-h-screen w-full overflow-x-clip bg-[#040A07]"
+      >
+        <BotanicParallaxBackdrop
+          debugMode={debugShowMarks}
+          debugParallaxY={currentParallaxY}
+        />
+
+        {/* Soft elliptical contact shadow seated snugly under bowl foot ring */}
+        <div
+          aria-hidden="true"
+          style={{
+            left: `${debugLanding.rockScreenX}px`,
+            top: `${debugLanding.rockScreenY}px`,
+            width: `${debugLanding.shadowWidthPx}px`,
+            height: `${debugLanding.shadowHeightPx}px`,
+            opacity: debugShadowOpacity,
+            background:
+              'radial-gradient(ellipse at center, rgba(4, 10, 7, 0.92) 0%, rgba(4, 10, 7, 0.52) 48%, transparent 78%)',
+          }}
+          className="fixed -translate-x-1/2 -translate-y-1/2 pointer-events-none z-[19]"
+        />
+
+        <div className="fixed inset-0 z-20 flex items-center justify-center pointer-events-none">
+          <div
+            style={{
+              width: `${canvasBox.boxW}px`,
+              height: `${canvasBox.boxH}px`,
+              transform: `translate3d(${interpX}px, ${interpY}px, 0) scale(${interpScale})`,
+              transformOrigin: '50% 50%',
+            }}
+            className="relative will-change-transform"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={frameSrc}
+              alt="Vegetable udon resting bowl debug preview"
+              draggable={false}
+              className="block w-full h-full object-contain select-none"
+            />
+
+            {debugShowMarks ? (
+              <div
+                data-slot="debug-bowl-marker"
+                style={{
+                  left: `${containLeft + PEDESTAL_CALIBRATION.frame.bowlBottom.u * containW}px`,
+                  top: `${containTop + PEDESTAL_CALIBRATION.frame.bowlBottom.v * containH}px`,
+                }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+              >
+                <div className="w-8 h-px bg-red-500" />
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-px h-8 bg-red-500" />
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 border border-red-400 bg-transparent" />
+              </div>
+            ) : null}
+          </div>
+        </div>
+
+        <PedestalDebugOverlay
+          progress={debugProgress}
+          onProgressChange={setDebugProgress}
+          showCrosshairs={debugShowMarks}
+          onToggleCrosshairs={() => setDebugShowMarks((prev) => !prev)}
+          viewport={viewport}
+          layout={layout}
+          parallaxY={currentParallaxY}
+          landing={debugLanding}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <UdonIntroRevealContext.Provider value={introHeroReveal}>
+      <div
+        ref={wrapperRef}
+        data-slot="udon-scroll-journey"
+        className="relative w-full overflow-x-clip bg-transparent"
+      >
+        {/* z-0: Infinite #040A07 backdrop + slow vertical botanic_garden_BG parallax + scroll-eased dark glass scrim + neutral depth zoom */}
+        <BotanicParallaxBackdrop
+          parallaxY={parallaxY}
+          scrimOpacity={scrimOpacity}
+          bgScale={bgScale}
+        />
+
+        {/* z-20: Unified sticky 222-frame transparent WebP sequence — always opacity: 1 */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20"
+        >
+          <div
+            data-slot="scroll-alpha-canvas"
+            className="sticky top-0 h-screen w-full flex items-center justify-center overflow-x-clip"
+          >
+            {/* Elliptical contact shadow directly beneath the resting ceramic bowl foot */}
+            <motion.div
+              style={{
+                left: `${landing.rockScreenX}px`,
+                top: `${landing.rockScreenY}px`,
+                width: `${landing.shadowWidthPx}px`,
+                height: `${landing.shadowHeightPx}px`,
+                opacity: shadowOpacity,
+                background:
+                  'radial-gradient(ellipse at center, rgba(4, 10, 7, 0.92) 0%, rgba(4, 10, 7, 0.52) 48%, transparent 78%)',
+              }}
+              className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+            />
+
+            <motion.div
+              ref={canvasWrapRef}
+              style={
+                {
+                  x: canvasX,
+                  y: canvasY,
+                  scale: canvasScale,
+                  width: `${canvasBox.boxW}px`,
+                  height: `${canvasBox.boxH}px`,
+                  '--edge-fade': '9%',
+                } as MotionStyle & { '--edge-fade': string }
+              }
+              className="relative overflow-hidden will-change-transform select-none"
+            >
+              <AlphaSequenceCanvas
+                frames={combinedFrames}
+                progress={sequenceProgress}
+                priorityCount={36}
+                concurrency={4}
+                useImageBitmap={false}
+                objectFit="contain"
+                maxDpr={2}
+                style={{ backgroundColor: 'transparent' }}
+                canvasStyle={{
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, transparent 0%, black var(--edge-fade), black calc(100% - var(--edge-fade)), transparent 100%)',
+                  maskImage:
+                    'linear-gradient(to bottom, transparent 0%, black var(--edge-fade), black calc(100% - var(--edge-fade)), transparent 100%)',
+                }}
+                overlaySlot={(frameIndex) => (
+                  <UdonCalloutOverlay frameIndex={frameIndex} />
+                )}
+              />
+            </motion.div>
+          </div>
+        </div>
+
+        {/* z-[25]: Tropical canopy foreground gate (above z-20 bowl, below z-30 headlines & z-40 HudHeader) */}
+        <CanopyGateIntro
+          introProgress={introProgress}
+          stageProgress={scrollYProgress}
+          heroEndBreakpoint={b1}
+        />
+
+        {/* Isolated #canopy-intro scroll track */}
+        <section
+          ref={introRef}
+          id="canopy-intro"
+          aria-label="Botanical canopy gate intro"
+          className="relative min-h-[120vh] md:min-h-[140vh] w-full overflow-x-clip bg-transparent pointer-events-none"
+        />
+
+        {/* Isolated main stage track (#hero-scrollytelling -> #plating-stage -> #lifestyle-stories -> #udon-finale) */}
+        <div
+          ref={stageTrackRef}
+          data-slot="udon-stage-track"
+          className="relative w-full overflow-x-clip bg-transparent"
+        >
+          {children}
+        </div>
+      </div>
+    </UdonIntroRevealContext.Provider>
+  );
+}

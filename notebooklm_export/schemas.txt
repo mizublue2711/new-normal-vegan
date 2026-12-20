@@ -1,0 +1,147 @@
+
+========================================
+FILE: ./schemas/dish.schema.json
+========================================
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BotanicalNoirDish",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "orderIndex",
+    "capturedDate",
+    "category",
+    "title",
+    "telemetry",
+    "angles",
+    "ingredients",
+    "steps"
+  ],
+  "$defs": {
+    "localizedString": {
+      "type": "object",
+      "required": ["en", "vi", "ko"],
+      "properties": {
+        "en": { "type": "string" },
+        "vi": { "type": "string" },
+        "ko": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "id": { "type": "string", "pattern": "^[0-9]{3,4}$" },
+    "slug": { "type": "string" },
+    "orderIndex": { "type": "integer", "minimum": 1 },
+    "capturedDate": { "type": "string", "format": "date" },
+    "category": {
+      "type": "string",
+      "enum": ["bowls", "noodles", "platters", "sweets"]
+    },
+    "platingType": {
+      "type": "string",
+      "enum": ["overhead", "low_angle"]
+    },
+    "instagramUrl": { "type": "string", "format": "uri" },
+    "title": { "$ref": "#/$defs/localizedString" },
+    "italicKeyword": { "$ref": "#/$defs/localizedString" },
+    "telemetry": {
+      "type": "object",
+      "required": ["kcal", "prepMinutes", "cookMinutes"],
+      "properties": {
+        "kcal": { "type": "integer" },
+        "prepMinutes": { "type": "integer" },
+        "cookMinutes": { "type": "integer" },
+        "tempCelsius": { "type": "integer" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "angles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["angleIndex", "type", "posterUrl"],
+        "properties": {
+          "angleIndex": { "type": "integer" },
+          "type": {
+            "type": "string",
+            "enum": ["overhead", "angle_45", "macro", "live_shot"]
+          },
+          "posterUrl": { "type": "string" },
+          "videoWebmUrl": { "type": "string" },
+          "videoMp4Url": { "type": "string" },
+          "fileCode": { "type": "string" }
+        }
+      }
+    },
+    "culinaryNote": { "$ref": "#/$defs/localizedString" },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "baseQty", "unit"],
+        "properties": {
+          "name": { "$ref": "#/$defs/localizedString" },
+          "baseQty": { "type": "number" },
+          "unit": { "type": "string" }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/localizedString" }
+    }
+  }
+}
+
+========================================
+FILE: ./schemas/story.schema.json
+========================================
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BotanicalNoirDailyStory",
+  "type": "object",
+  "required": ["id", "publishedDate", "readMinutes", "title", "blocks", "media"],
+  "$defs": {
+    "localizedString": {
+      "type": "object",
+      "required": ["en", "vi", "ko"],
+      "properties": {
+        "en": { "type": "string" },
+        "vi": { "type": "string" },
+        "ko": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "id": { "type": "string" },
+    "publishedDate": { "type": "string", "format": "date" },
+    "readMinutes": { "type": "integer" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "title": { "$ref": "#/$defs/localizedString" },
+    "blocks": {
+      "type": "object",
+      "required": ["context", "ingredientFocus", "dailyPractice"],
+      "properties": {
+        "context": { "$ref": "#/$defs/localizedString" },
+        "ingredientFocus": { "$ref": "#/$defs/localizedString" },
+        "dailyPractice": { "$ref": "#/$defs/localizedString" }
+      }
+    },
+    "media": {
+      "type": "object",
+      "required": ["posterUrl"],
+      "properties": {
+        "posterUrl": { "type": "string" },
+        "alt": { "$ref": "#/$defs/localizedString" },
+        "videoWebmUrl": { "type": "string" },
+        "videoMp4Url": { "type": "string" },
+        "isLiveShot": { "type": "boolean" }
+      }
+    }
+  }
+}

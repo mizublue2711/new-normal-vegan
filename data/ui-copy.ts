@@ -1,10 +1,8 @@
 import type { DishCategoryFilter, Locale } from '@/types/editorial';
 
-export const HERO_INGREDIENT_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrARFoIQXfEp7ime7hDOLLlt4M1ZcZkt-19AmEEwhdjpmUPj7BzATjjHJMAWVigMpKeDJiNNnakuJW0k4anR9W_dEQU2F--wWAz_Jcb7akovkJQIaXachNzKIqoImIOi7xG-yQZ4DBfEMLtfHozVR1tJrf2CD99PXC0rwHeyf4Db0tf08TFKN2GY2CqWD4fvzxtEWbXjrYnxY_ngLvAPuhxswV8dCw9ICzFyY7GHThmDLMAS0MrrhNnDeicEiixEL5q_RDczZUq2';
+export const HERO_INGREDIENT_IMAGE = '/frames/loop_360/frame_0001.webp';
 
-export const PLATING_STAGE_IMAGE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBkTez-40cDnkB9gVhxew06aG02yQMXflJXd6WWY-ANZfichZ8G4at3ITVOdpCcxDMETu4yWZQz1Z_tN5e0cxnrLbds-xJ1qbti3hC0C17MNzRHkyvN1TI6bO3gXTqLEW_Jp6uNYL6MhbjVAZ08276lwJYZ_5tLRNh51TwiV76hEUz8L2nmVp8wOOhGfRXm_n4Vfar08g7T_tujyWf3UjWexMsqOSgKzczzSiPELLfW8CYDumkdO9GsgVlG';
+export const PLATING_STAGE_IMAGE = '/frames/motion_end/frame_0001.webp';
 
 export const UI_COPY: Record<
   Locale,
@@ -23,6 +21,15 @@ export const UI_COPY: Record<
     platingBody: string;
     platingTemp: string;
     platingCta: string;
+    storiesChapterTelemetry: string;
+    storiesChapterHeadline: string;
+    storiesChapterHeadlineItalic: string;
+    storiesChapterCue: string;
+    finaleTelemetry: string;
+    finaleTitle: string;
+    finaleTitleItalic: string;
+    finaleSub: string;
+    finaleCta: string;
     storiesMasthead: string;
     storiesCount: string;
     storyLabel: string;
@@ -54,19 +61,29 @@ export const UI_COPY: Record<
     headerBrand: '[ NEW NORMAL // VEGAN EDITORIAL ]',
     headerBrandMobile: '[ NEW NORMAL // VEGAN ]',
     headerArchive: '[ ARCHIVE: 1,000 ]',
-    heroKicker: '[ ISSUE 014 // WINTER BOTANICAL ARCHIVE ]',
-    heroHeadline: 'Quiet stillness of botanical cuisine',
-    heroHeadlineItalic: 'botanical',
+    heroKicker: '[ ISSUE 014 // VEGETABLE UDON STUDY ]',
+    heroHeadline: 'Hand-cut udon, botanical broth',
+    heroHeadlineItalic: 'botanical broth',
     heroSub:
-      'One hundred percent plant-based compositions photographed in darkness, where roasted roots, wild mushrooms, and living herbs emerge from shadow.',
+      'One hundred percent plant-based noodle composition suspended in shadow — hand-cut udon, shiitake mushroom, enoki bundles, flower-carved carrot, halved okra, and fresh greens over a blue-and-white ceramic bowl.',
     scrollCue: '[ SCROLL TO PREPARE ]',
-    platingTelemetry: '[ 01 // 320 KCAL • 100% PLANT-BASED ]',
-    platingTitle: 'Crimson Broth & Lotus Medallions',
-    platingTitleItalic: 'Lotus Medallions',
+    platingTelemetry: '[ 01 // 320 KCAL • SHIITAKE & UDON ]',
+    platingTitle: 'Vegetable Udon & Shiitake Broth',
+    platingTitleItalic: 'Shiitake Broth',
     platingBody:
-      'Before a single herb touches the rim, roasted star anise and charred ginger steep for four hours in mountain spring water. Crisp turmeric-stained lotus root and sweet basil arrive last, preserving the quiet tension between heat and raw botanical crunch.',
-    platingTemp: 'TEMP: 78°C // NO REFINED OIL',
+      'Dried shiitake, sweet daikon, and roasted carrot simmer gently into a clear amber dashi with quiet depth. Thick, bouncy hand-cut udon meets velvet mushroom caps, crisp enoki, flower-carved carrot, and halved green okra inside a blue-and-white porcelain bowl.',
+    platingTemp: 'TEMP: 82°C // ZERO REFINED OIL',
     platingCta: '[ EXPLORE STORY ↓ ]',
+    storiesChapterTelemetry: '[ 03 // CANOPY STUDY • BOTANICAL NOIR ]',
+    storiesChapterHeadline: 'Still water, living moss and warm steam',
+    storiesChapterHeadlineItalic: 'living moss',
+    storiesChapterCue: '[ DESCEND TO PEDESTAL ↓ ]',
+    finaleTelemetry: '[ ARCHIVE PRELUDE // 121 STUDIES AHEAD ↓ ]',
+    finaleTitle: 'Served hot, photographed in stillness',
+    finaleTitleItalic: 'in stillness',
+    finaleSub:
+      'Steam rises from the finished Vegetable Udon bowl before the dual-axis corridor opens into 121 plant-based studies.',
+    finaleCta: '[ ENTER CORRIDOR ↓ ]',
     storiesMasthead: '[ FIELD NOTES // DAILY PLANT-BASED LIVING ]',
     storiesCount: '3 STORIES • WINTER ARCHIVE',
     storyLabel: 'STORY',
@@ -78,7 +95,7 @@ export const UI_COPY: Record<
     viewRecipeShort: '[ RECIPE → ]',
     activeLabel: 'ACTIVE',
     indexTriggerPrefix: 'INDEX',
-    indexDrawerTitle: '[ ARCHIVE INDEX // 180 PLANT-BASED STUDIES ]',
+    indexDrawerTitle: '[ ARCHIVE INDEX // 121 PLANT-BASED STUDIES ]',
     closeEsc: '[ CLOSE ESC ]',
     searchPlaceholder: 'SEARCH INGREDIENT OR CODE...',
     emptySearch: 'NO MATCHING STUDIES IN ARCHIVE',
@@ -103,19 +120,29 @@ export const UI_COPY: Record<
     headerBrand: '[ NEW NORMAL // TẠP CHÍ THỰC VẬT ]',
     headerBrandMobile: '[ NEW NORMAL // VEGAN ]',
     headerArchive: '[ LƯU TRỮ: 1,000 ]',
-    heroKicker: '[ SỐ 014 // LƯU TRỮ ẨM THỰC THỰC VẬT ]',
-    heroHeadline: 'Nấm truffle đen áp chảo cùng lá xô thơm',
-    heroHeadlineItalic: 'cùng lá xô thơm',
+    heroKicker: '[ SỐ 014 // NGHIÊN CỨU MÌ UDON RAU CỦ ]',
+    heroHeadline: 'Mì Udon, nước dùng thảo mộc',
+    heroHeadlineItalic: 'thảo mộc',
     heroSub:
-      'Những món ăn thuần thực vật 100% được ghi lại trong tĩnh lặng, nơi rễ củ nướng, nấm rừng và thảo mộc tươi bừng sáng giữa nền tối.',
+      'Bố cục thuần thực vật 100% giữa nền tối — sợi mì udon cắt tay, nấm đông cô, nấm kim châm, cà rốt tỉa hoa, đậu bắp xanh và rau tươi phía trên tô gốm hoa lam.',
     scrollCue: '[ CUỘN ĐỂ BẮT ĐẦU ]',
-    platingTelemetry: '[ 01 // 320 KCAL • 100% THỰC VẬT ]',
-    platingTitle: 'Nước Dùng Hồi Quế & Ngó Sen Vàng',
-    platingTitleItalic: 'Ngó Sen Vàng',
+    platingTelemetry: '[ 01 // 320 KCAL • NẤM ĐÔNG CÔ & UDON ]',
+    platingTitle: 'Mì Udon Rau Củ & Nước Dùng Nấm Đông Cô',
+    platingTitleItalic: 'Nấm Đông Cô',
     platingBody:
-      'Trước khi lá húng quế chạm miệng bát, hoa hồi nướng và gừng cháy cạnh được ủ suốt bốn giờ trong nước suối mát. Củ sen giòn ướp nghệ và nấm đông cô giữ trọn sự cân bằng giữa vị ấm nồng và độ tươi mộc mạc.',
-    platingTemp: 'NHIỆT: 78°C // KHÔNG DẦU TINH LUYỆN',
+      'Nấm đông cô khô, củ cải trắng ngọt thanh và cà rốt nướng được ninh chậm thành nước dùng màu hổ phách trong vắt. Sợi udon dẻo dai hòa cùng nấm kim châm giòn nhẹ, cà rốt tỉa hoa và đậu bắp xanh cắt đôi trong tô sứ trắng vẽ hoa lam.',
+    platingTemp: 'NHIỆT: 82°C // KHÔNG DẦU TINH LUYỆN',
     platingCta: '[ KHÁM PHÁ CÂU CHUYỆN ↓ ]',
+    storiesChapterTelemetry: '[ 03 // TÁN RỪNG • NGHIÊN CỨU THỰC VẬT ]',
+    storiesChapterHeadline: 'Nước lặng, rêu xanh và làn khói ấm',
+    storiesChapterHeadlineItalic: 'rêu xanh',
+    storiesChapterCue: '[ HẠ XUỐNG BỆ ĐÁ ↓ ]',
+    finaleTelemetry: '[ KHÚC DẠO ĐẦU // 121 NGHIÊN CỨU PHÍA TRƯỚC ↓ ]',
+    finaleTitle: 'Dùng nóng, lưu giữ trong tĩnh lặng',
+    finaleTitleItalic: 'tĩnh lặng',
+    finaleSub:
+      'Làn khói mỏng bốc lên từ tô Mì Udon rau củ hoàn chỉnh trước khi mở ra hành lang 121 nghiên cứu ẩm thực thực vật.',
+    finaleCta: '[ VÀO HÀNH LANG ↓ ]',
     storiesMasthead: '[ GHI CHÉP // LỐI SỐNG THỰC VẬT HÀNG NGÀY ]',
     storiesCount: '3 BÀI VIẾT • LƯU TRỮ MÙA ĐÔNG',
     storyLabel: 'BÀI',
@@ -127,7 +154,7 @@ export const UI_COPY: Record<
     viewRecipeShort: '[ CÔNG THỨC → ]',
     activeLabel: 'ĐANG XEM',
     indexTriggerPrefix: 'MỤC LỤC',
-    indexDrawerTitle: '[ MỤC LỤC // 180 NGHIÊN CỨU THỰC VẬT ]',
+    indexDrawerTitle: '[ MỤC LỤC // 121 NGHIÊN CỨU THỰC VẬT ]',
     closeEsc: '[ ĐÓNG ESC ]',
     searchPlaceholder: 'TÌM NGUYÊN LIỆU HOẶC MÃ MÓN...',
     emptySearch: 'KHÔNG TÌM THẤY MÓN PHÙ HỢP',
@@ -152,19 +179,29 @@ export const UI_COPY: Record<
     headerBrand: '[ NEW NORMAL // 비건 에디토리얼 ]',
     headerBrandMobile: '[ NEW NORMAL // VEGAN ]',
     headerArchive: '[ 아카이브: 1,000 ]',
-    heroKicker: '[ 제014호 // 겨울 식물성 미식 아카이브 ]',
-    heroHeadline: '식물성 미식의 고요한 정적',
-    heroHeadlineItalic: '고요한 정적',
+    heroKicker: '[ 제014호 // 채소 우동 아카이브 ]',
+    heroHeadline: '수타 우동, 호박빛 채수',
+    heroHeadlineItalic: '호박빛 채수',
     heroSub:
-      '어둠 속에서 빛을 드러내는 100% 식물성 요리. 구운 뿌리채소와 야생 버섯, 살아 있는 허브의 결을 고요하게 기록합니다.',
+      '어둠 속에 떠오르는 100% 식물성 면 요리 — 수타 우동면, 표고버섯, 팽이버섯, 꽃당근, 반으로 가른 오크라, 신선한 잎채소가 청화 백자 그릇 위에 담깁니다.',
     scrollCue: '[ 스크롤하여 조리 시작 ]',
-    platingTelemetry: '[ 01 // 320 KCAL • 100% 식물성 ]',
-    platingTitle: '홍국 육수와 연근 메달리온',
-    platingTitleItalic: '연근 메달리온',
+    platingTelemetry: '[ 01 // 320 KCAL • 표고 & 우동 ]',
+    platingTitle: '채소 우동과 표고 채수 육수',
+    platingTitleItalic: '표고 채수 육수',
     platingBody:
-      '바질 잎이 그릇 가장자리에 닿기 전, 구운 팔각과 생강이 맑은 물에 네 시간 동안 우러납니다. 강황으로 물든 아삭한 연근과 표고버섯이 마지막에 더해져 온기와 생동감의 균형을 이룹니다.',
-    platingTemp: '온도: 78°C // 무정제 오일',
+      '건표고버섯과 달큰한 무, 구운 당근을 은은하게 우려내 맑은 호박빛 채수를 완성했습니다. 쫄깃한 수타 우동면 위로 표고버섯, 팽이버섯, 꽃모양 당근, 푸른 오크라가 청화 백자 그릇 안에서 고요한 조화를 이룹니다.',
+    platingTemp: '온도: 82°C // 무정제 오일',
     platingCta: '[ 스토리 탐색 ↓ ]',
+    storiesChapterTelemetry: '[ 03 // 캐노피 연구 • 보태니컬 누아르 ]',
+    storiesChapterHeadline: '고요한 물결, 푸른 이끼와 따뜻한 김',
+    storiesChapterHeadlineItalic: '푸른 이끼와',
+    storiesChapterCue: '[ 석대 위로 안착 ↓ ]',
+    finaleTelemetry: '[ 아카이브 프렐류드 // 121개 연구 대기 중 ↓ ]',
+    finaleTitle: '따뜻한 김과 함께, 고요한 완성',
+    finaleTitleItalic: '고요한 완성',
+    finaleSub:
+      '완성된 채소 우동 위로 피어오르는 김이 121개 식물성 미식 아카이브로 이어집니다.',
+    finaleCta: '[ 코리도어 진입 ↓ ]',
     storiesMasthead: '[ 필드 노트 // 데일리 비건 라이프 ]',
     storiesCount: '3개 스토리 • 겨울 아카이브',
     storyLabel: '스토리',
@@ -176,7 +213,7 @@ export const UI_COPY: Record<
     viewRecipeShort: '[ 레시피 → ]',
     activeLabel: '선택됨',
     indexTriggerPrefix: '인덱스',
-    indexDrawerTitle: '[ 아카이브 인덱스 // 180개 식물성 연구 ]',
+    indexDrawerTitle: '[ 아카이브 인덱스 // 121개 식물성 연구 ]',
     closeEsc: '[ 닫기 ESC ]',
     searchPlaceholder: '재료 또는 코드 검색...',
     emptySearch: '검색 결과가 없습니다',

@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "items": {
+    "motion.AlphaSequenceCanvas": {
+      "id": "motion.AlphaSequenceCanvas",
+      "domain": "motion",
+      "slug": "AlphaSequenceCanvas",
+      "adapter": "banner",
+      "file": "src/sub_assemblies/motion/AlphaSequenceCanvas.tsx",
+      "installedPath": "src/sub_assemblies/motion/AlphaSequenceCanvas.tsx",
+      "metaFile": "src/sub_assemblies/motion/AlphaSequenceCanvas.meta.json",
+      "sha256": "cdb32552c87f022db700567d9e2de565a1afda9ef0e291962a53370731c55fbc",
+      "updatedAt": "2026-12-19T12:14:03.267Z"
+    },
+    "motion.HorizontalSpotlightTrack": {
+      "id": "motion.HorizontalSpotlightTrack",
+      "domain": "motion",
+      "slug": "HorizontalSpotlightTrack",
+      "adapter": "banner",
+      "file": "src/sub_assemblies/motion/HorizontalSpotlightTrack.tsx",
+      "installedPath": "src/sub_assemblies/motion/HorizontalSpotlightTrack.tsx",
+      "metaFile": "src/sub_assemblies/motion/HorizontalSpotlightTrack.meta.json",
+      "sha256": "99c4ad5c6fcc3c168f4cbd2fcf1f534ef208f3e34141e3eb46c4d3235e46573a",
+      "updatedAt": "2026-12-19T12:14:03.986Z"
+    }
+  }
+}

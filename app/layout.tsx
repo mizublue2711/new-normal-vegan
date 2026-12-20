@@ -66,7 +66,7 @@ export default function RootLayout({
     >
       <body
         suppressHydrationWarning
-        className="bg-botanical text-on-botanical antialiased selection:bg-chlorophyll selection:text-on-chlorophyll overflow-x-hidden"
+        className="bg-abyss text-on-botanical antialiased selection:bg-chlorophyll selection:text-on-chlorophyll overflow-x-clip"
       >
         {children}
       </body>

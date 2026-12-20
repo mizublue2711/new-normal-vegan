@@ -16,7 +16,7 @@ export function FloatingIndexTrigger() {
       data-slot="index-drawer-trigger"
       id="index-drawer-trigger"
       onClick={openIndexDrawer}
-      className="fixed bottom-gutter-md right-gutter-md md:bottom-gutter-lg md:right-gutter-lg z-40 bg-botanical border border-moss px-gutter-md py-gutter-sm hover:border-chlorophyll transition-colors duration-150 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+      className="fixed bottom-gutter-md right-gutter-md md:bottom-gutter-lg md:right-gutter-lg z-40 bg-abyss/85 backdrop-blur-sm border border-moss px-gutter-md py-gutter-sm hover:border-chlorophyll transition-colors duration-150 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
     >
       <TelemetryTag
         tone="cream"

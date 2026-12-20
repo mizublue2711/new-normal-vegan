@@ -6,6 +6,7 @@
 
 export const BotanicalNoirTheme = {
   colors: {
+    abyss: '#040A07',
     botanical: '#080B09',
     onBotanical: '#F2EFE9',
     leaf: '#0E1310',
@@ -80,18 +81,16 @@ export const BotanicalNoirTheme = {
     },
   },
   zIndex: {
-    layerHeadline: 1,
-    layerAlphaCanvas: 2,
-    layerBokeh: 3,
-    contentStage: 10,
-    activeCard: 15,
-    brackets: 20,
+    backdrop: 0,
+    glassStage: 10,
+    alphaCanvas: 20,
+    headlines: 30,
     stickyHud: 40,
     drawerOverlay: 50,
   },
   archive: {
     totalCatalogLabel: '1,000',
-    corridorTotal: 180,
+    corridorTotal: 121,
     defaultDishId: '014',
     defaultAngleIndex: 2,
   },

@@ -1,0 +1,6424 @@
+[
+  {
+    "tempDishId": "001",
+    "category": "platters",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "braised oyster mushroom",
+      "green stem"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8562.JPG",
+        "posterPath": "dishes/001/editorial/DSCF8562.webp",
+        "thumbPath": "dishes/001/thumb/DSCF8562.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "002",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "rice ball",
+      "vegan banchan"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8570.JPG",
+        "posterPath": "dishes/002/editorial/DSCF8570.webp",
+        "thumbPath": "dishes/002/thumb/DSCF8570.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8577.JPG",
+        "posterPath": "dishes/002/editorial/DSCF8577.webp",
+        "thumbPath": "dishes/002/thumb/DSCF8577.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8583.JPG",
+        "posterPath": "dishes/002/editorial/DSCF8583.webp",
+        "thumbPath": "dishes/002/thumb/DSCF8583.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8588.JPG",
+        "posterPath": "dishes/002/editorial/DSCF8588.webp",
+        "thumbPath": "dishes/002/thumb/DSCF8588.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "003",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "sautéed dark greens",
+      "chickpea"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8589.JPG",
+        "posterPath": "dishes/003/editorial/DSCF8589.webp",
+        "thumbPath": "dishes/003/thumb/DSCF8589.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "004",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy pickled stem",
+      "mint banchan"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8590.JPG",
+        "posterPath": "dishes/004/editorial/DSCF8590.webp",
+        "thumbPath": "dishes/004/thumb/DSCF8590.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "005",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "pickled green cucumber spear"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8591.JPG",
+        "posterPath": "dishes/005/editorial/DSCF8591.webp",
+        "thumbPath": "dishes/005/thumb/DSCF8591.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "006",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "dark herb",
+      "seaweed broth"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8592.JPG",
+        "posterPath": "dishes/006/editorial/DSCF8592.webp",
+        "thumbPath": "dishes/006/thumb/DSCF8592.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "007",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "braised mushroom",
+      "glass noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8593.JPG",
+        "posterPath": "dishes/007/editorial/DSCF8593.webp",
+        "thumbPath": "dishes/007/thumb/DSCF8593.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8594.JPG",
+        "posterPath": "dishes/007/editorial/DSCF8594.webp",
+        "thumbPath": "dishes/007/thumb/DSCF8594.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8595-2.jpg",
+        "posterPath": "dishes/007/editorial/DSCF8595-2.webp",
+        "thumbPath": "dishes/007/thumb/DSCF8595-2.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8596-2.jpg",
+        "posterPath": "dishes/007/editorial/DSCF8596-2.webp",
+        "thumbPath": "dishes/007/thumb/DSCF8596-2.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8597.JPG",
+        "posterPath": "dishes/007/editorial/DSCF8597.webp",
+        "thumbPath": "dishes/007/thumb/DSCF8597.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8602.JPG",
+        "posterPath": "dishes/007/editorial/DSCF8602.webp",
+        "thumbPath": "dishes/007/thumb/DSCF8602.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8604.JPG",
+        "posterPath": "dishes/007/editorial/DSCF8604.webp",
+        "thumbPath": "dishes/007/thumb/DSCF8604.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8609.JPG",
+        "posterPath": "dishes/007/editorial/DSCF8609.webp",
+        "thumbPath": "dishes/007/thumb/DSCF8609.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8610-2.jpg",
+        "posterPath": "dishes/007/editorial/DSCF8610-2.webp",
+        "thumbPath": "dishes/007/thumb/DSCF8610-2.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "008",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "mushroom",
+      "tomato",
+      "basil flatbread"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8754.JPG",
+        "posterPath": "dishes/008/editorial/DSCF8754.webp",
+        "thumbPath": "dishes/008/thumb/DSCF8754.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8755.JPG",
+        "posterPath": "dishes/008/editorial/DSCF8755.webp",
+        "thumbPath": "dishes/008/thumb/DSCF8755.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "009",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "green herb",
+      "grape",
+      "tomato salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8756.JPG",
+        "posterPath": "dishes/009/editorial/DSCF8756.webp",
+        "thumbPath": "dishes/009/thumb/DSCF8756.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8759.JPG",
+        "posterPath": "dishes/009/editorial/DSCF8759.webp",
+        "thumbPath": "dishes/009/thumb/DSCF8759.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8760.JPG",
+        "posterPath": "dishes/009/editorial/DSCF8760.webp",
+        "thumbPath": "dishes/009/thumb/DSCF8760.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "010",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "mushroom",
+      "tomato flatbread starburst"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8767.JPG",
+        "posterPath": "dishes/010/editorial/DSCF8767.webp",
+        "thumbPath": "dishes/010/thumb/DSCF8767.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8769.JPG",
+        "posterPath": "dishes/010/editorial/DSCF8769.webp",
+        "thumbPath": "dishes/010/thumb/DSCF8769.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8770.JPG",
+        "posterPath": "dishes/010/editorial/DSCF8770.webp",
+        "thumbPath": "dishes/010/thumb/DSCF8770.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8772.JPG",
+        "posterPath": "dishes/010/editorial/DSCF8772.webp",
+        "thumbPath": "dishes/010/thumb/DSCF8772.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8773.JPG",
+        "posterPath": "dishes/010/editorial/DSCF8773.webp",
+        "thumbPath": "dishes/010/thumb/DSCF8773.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8775.JPG",
+        "posterPath": "dishes/010/editorial/DSCF8775.webp",
+        "thumbPath": "dishes/010/thumb/DSCF8775.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "011",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "mushroom flatbread",
+      "herb salad pairing"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8779.JPG",
+        "posterPath": "dishes/011/editorial/DSCF8779.webp",
+        "thumbPath": "dishes/011/thumb/DSCF8779.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "012",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "herb",
+      "cherry tomato salad",
+      "chili pour"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8783.JPG",
+        "posterPath": "dishes/012/editorial/DSCF8783.webp",
+        "thumbPath": "dishes/012/thumb/DSCF8783.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8786.JPG",
+        "posterPath": "dishes/012/editorial/DSCF8786.webp",
+        "thumbPath": "dishes/012/thumb/DSCF8786.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8788.JPG",
+        "posterPath": "dishes/012/editorial/DSCF8788.webp",
+        "thumbPath": "dishes/012/thumb/DSCF8788.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8790.JPG",
+        "posterPath": "dishes/012/editorial/DSCF8790.webp",
+        "thumbPath": "dishes/012/thumb/DSCF8790.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8791.JPG",
+        "posterPath": "dishes/012/editorial/DSCF8791.webp",
+        "thumbPath": "dishes/012/thumb/DSCF8791.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "013",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "turmeric",
+      "olive spaghetti",
+      "basil"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8795.JPG",
+        "posterPath": "dishes/013/editorial/DSCF8795.webp",
+        "thumbPath": "dishes/013/thumb/DSCF8795.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8799.JPG",
+        "posterPath": "dishes/013/editorial/DSCF8799.webp",
+        "thumbPath": "dishes/013/thumb/DSCF8799.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8800.JPG",
+        "posterPath": "dishes/013/editorial/DSCF8800.webp",
+        "thumbPath": "dishes/013/thumb/DSCF8800.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8802.JPG",
+        "posterPath": "dishes/013/editorial/DSCF8802.webp",
+        "thumbPath": "dishes/013/thumb/DSCF8802.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8806.JPG",
+        "posterPath": "dishes/013/editorial/DSCF8806.webp",
+        "thumbPath": "dishes/013/thumb/DSCF8806.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "014",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "botanical dragon fruit",
+      "avocado",
+      "dip"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8823.JPG",
+        "posterPath": "dishes/014/editorial/DSCF8823.webp",
+        "thumbPath": "dishes/014/thumb/DSCF8823.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8826.JPG",
+        "posterPath": "dishes/014/editorial/DSCF8826.webp",
+        "thumbPath": "dishes/014/thumb/DSCF8826.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8828.JPG",
+        "posterPath": "dishes/014/editorial/DSCF8828.webp",
+        "thumbPath": "dishes/014/thumb/DSCF8828.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8833.JPG",
+        "posterPath": "dishes/014/editorial/DSCF8833.webp",
+        "thumbPath": "dishes/014/thumb/DSCF8833.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8837.JPG",
+        "posterPath": "dishes/014/editorial/DSCF8837.webp",
+        "thumbPath": "dishes/014/thumb/DSCF8837.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8845.JPG",
+        "posterPath": "dishes/014/editorial/DSCF8845.webp",
+        "thumbPath": "dishes/014/thumb/DSCF8845.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8846.JPG",
+        "posterPath": "dishes/014/editorial/DSCF8846.webp",
+        "thumbPath": "dishes/014/thumb/DSCF8846.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8852.JPG",
+        "posterPath": "dishes/014/editorial/DSCF8852.webp",
+        "thumbPath": "dishes/014/thumb/DSCF8852.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8861.JPG",
+        "posterPath": "dishes/014/editorial/DSCF8861.webp",
+        "thumbPath": "dishes/014/thumb/DSCF8861.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "015",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy braised mushrooms",
+      "scallions"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8956.JPG",
+        "posterPath": "dishes/015/editorial/DSCF8956.webp",
+        "thumbPath": "dishes/015/thumb/DSCF8956.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8957.JPG",
+        "posterPath": "dishes/015/editorial/DSCF8957.webp",
+        "thumbPath": "dishes/015/thumb/DSCF8957.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "016",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "roasted herb pumpkin wedges"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8959-1.jpg",
+        "posterPath": "dishes/016/editorial/DSCF8959-1.webp",
+        "thumbPath": "dishes/016/thumb/DSCF8959-1.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8962.JPG",
+        "posterPath": "dishes/016/editorial/DSCF8962.webp",
+        "thumbPath": "dishes/016/thumb/DSCF8962.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "017",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy pickled lotus root",
+      "radish dish"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8963.JPG",
+        "posterPath": "dishes/017/editorial/DSCF8963.webp",
+        "thumbPath": "dishes/017/thumb/DSCF8963.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "018",
+    "category": "bowls",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "steamed rice",
+      "peanuts",
+      "seaweed"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8965.JPG",
+        "posterPath": "dishes/018/editorial/DSCF8965.webp",
+        "thumbPath": "dishes/018/thumb/DSCF8965.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8967.JPG",
+        "posterPath": "dishes/018/editorial/DSCF8967.webp",
+        "thumbPath": "dishes/018/thumb/DSCF8967.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8969.JPG",
+        "posterPath": "dishes/018/editorial/DSCF8969.webp",
+        "thumbPath": "dishes/018/thumb/DSCF8969.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "019",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "braised eggplant",
+      "crushed peanuts",
+      "basil"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8971.JPG",
+        "posterPath": "dishes/019/editorial/DSCF8971.webp",
+        "thumbPath": "dishes/019/thumb/DSCF8971.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8972.JPG",
+        "posterPath": "dishes/019/editorial/DSCF8972.webp",
+        "thumbPath": "dishes/019/thumb/DSCF8972.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "020",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "platters"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8985.JPG",
+        "posterPath": "dishes/020/editorial/DSCF8985.webp",
+        "thumbPath": "dishes/020/thumb/DSCF8985.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8988.JPG",
+        "posterPath": "dishes/020/editorial/DSCF8988.webp",
+        "thumbPath": "dishes/020/thumb/DSCF8988.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8991.JPG",
+        "posterPath": "dishes/020/editorial/DSCF8991.webp",
+        "thumbPath": "dishes/020/thumb/DSCF8991.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "021",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "botanical vegan tasting"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9006.jpg",
+        "posterPath": "dishes/021/editorial/DSCF9006.webp",
+        "thumbPath": "dishes/021/thumb/DSCF9006.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF9018.jpg",
+        "posterPath": "dishes/021/editorial/DSCF9018.webp",
+        "thumbPath": "dishes/021/thumb/DSCF9018.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "022",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "beetroot botanical herb soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9025.jpg",
+        "posterPath": "dishes/022/editorial/DSCF9025.webp",
+        "thumbPath": "dishes/022/thumb/DSCF9025.webp",
+        "width": 900,
+        "height": 1600,
+        "thumbWidth": 338,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "023",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "lotus root",
+      "shiitake noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF1901.JPG",
+        "posterPath": "dishes/023/editorial/DSCF1901.webp",
+        "thumbPath": "dishes/023/thumb/DSCF1901.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF1903.JPG",
+        "posterPath": "dishes/023/editorial/DSCF1903.webp",
+        "thumbPath": "dishes/023/thumb/DSCF1903.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF1906.JPG",
+        "posterPath": "dishes/023/editorial/DSCF1906.webp",
+        "thumbPath": "dishes/023/thumb/DSCF1906.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF1907.JPG",
+        "posterPath": "dishes/023/editorial/DSCF1907.webp",
+        "thumbPath": "dishes/023/thumb/DSCF1907.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF1910.JPG",
+        "posterPath": "dishes/023/editorial/DSCF1910.webp",
+        "thumbPath": "dishes/023/thumb/DSCF1910.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "024",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "shiitake",
+      "nori ramen"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5273.JPG",
+        "posterPath": "dishes/024/editorial/DSCF5273.webp",
+        "thumbPath": "dishes/024/thumb/DSCF5273.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5277.JPG",
+        "posterPath": "dishes/024/editorial/DSCF5277.webp",
+        "thumbPath": "dishes/024/thumb/DSCF5277.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5278.JPG",
+        "posterPath": "dishes/024/editorial/DSCF5278.webp",
+        "thumbPath": "dishes/024/thumb/DSCF5278.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5279.JPG",
+        "posterPath": "dishes/024/editorial/DSCF5279.webp",
+        "thumbPath": "dishes/024/thumb/DSCF5279.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5282.JPG",
+        "posterPath": "dishes/024/editorial/DSCF5282.webp",
+        "thumbPath": "dishes/024/thumb/DSCF5282.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5284.JPG",
+        "posterPath": "dishes/024/editorial/DSCF5284.webp",
+        "thumbPath": "dishes/024/thumb/DSCF5284.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5286.JPG",
+        "posterPath": "dishes/024/editorial/DSCF5286.webp",
+        "thumbPath": "dishes/024/thumb/DSCF5286.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "025",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "edible flower garden salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5308.JPG",
+        "posterPath": "dishes/025/editorial/DSCF5308.webp",
+        "thumbPath": "dishes/025/thumb/DSCF5308.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5309.JPG",
+        "posterPath": "dishes/025/editorial/DSCF5309.webp",
+        "thumbPath": "dishes/025/thumb/DSCF5309.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5311.JPG",
+        "posterPath": "dishes/025/editorial/DSCF5311.webp",
+        "thumbPath": "dishes/025/thumb/DSCF5311.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5318.JPG",
+        "posterPath": "dishes/025/editorial/DSCF5318.webp",
+        "thumbPath": "dishes/025/thumb/DSCF5318.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5321.JPG",
+        "posterPath": "dishes/025/editorial/DSCF5321.webp",
+        "thumbPath": "dishes/025/thumb/DSCF5321.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "026",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "vegan burrata",
+      "heirloom tomato spinach salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5368.JPG",
+        "posterPath": "dishes/026/editorial/DSCF5368.webp",
+        "thumbPath": "dishes/026/thumb/DSCF5368.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5371.JPG",
+        "posterPath": "dishes/026/editorial/DSCF5371.webp",
+        "thumbPath": "dishes/026/thumb/DSCF5371.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5376.JPG",
+        "posterPath": "dishes/026/editorial/DSCF5376.webp",
+        "thumbPath": "dishes/026/thumb/DSCF5376.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "027",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy cashew",
+      "mushroom noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5553.JPG",
+        "posterPath": "dishes/027/editorial/DSCF5553.webp",
+        "thumbPath": "dishes/027/thumb/DSCF5553.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5558.JPG",
+        "posterPath": "dishes/027/editorial/DSCF5558.webp",
+        "thumbPath": "dishes/027/thumb/DSCF5558.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5562.JPG",
+        "posterPath": "dishes/027/editorial/DSCF5562.webp",
+        "thumbPath": "dishes/027/thumb/DSCF5562.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5571.JPG",
+        "posterPath": "dishes/027/editorial/DSCF5571.webp",
+        "thumbPath": "dishes/027/thumb/DSCF5571.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "028",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy vegan tom yum mushroom soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5701.JPG",
+        "posterPath": "dishes/028/editorial/DSCF5701.webp",
+        "thumbPath": "dishes/028/thumb/DSCF5701.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5702.JPG",
+        "posterPath": "dishes/028/editorial/DSCF5702.webp",
+        "thumbPath": "dishes/028/thumb/DSCF5702.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5704.JPG",
+        "posterPath": "dishes/028/editorial/DSCF5704.webp",
+        "thumbPath": "dishes/028/thumb/DSCF5704.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5705.JPG",
+        "posterPath": "dishes/028/editorial/DSCF5705.webp",
+        "thumbPath": "dishes/028/thumb/DSCF5705.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5710.JPG",
+        "posterPath": "dishes/028/editorial/DSCF5710.webp",
+        "thumbPath": "dishes/028/thumb/DSCF5710.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5712.JPG",
+        "posterPath": "dishes/028/editorial/DSCF5712.webp",
+        "thumbPath": "dishes/028/thumb/DSCF5712.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "029",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "stuffed red pepper",
+      "blue butterfly-pea noodles"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5847.JPG",
+        "posterPath": "dishes/029/editorial/DSCF5847.webp",
+        "thumbPath": "dishes/029/thumb/DSCF5847.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5848.JPG",
+        "posterPath": "dishes/029/editorial/DSCF5848.webp",
+        "thumbPath": "dishes/029/thumb/DSCF5848.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5850.JPG",
+        "posterPath": "dishes/029/editorial/DSCF5850.webp",
+        "thumbPath": "dishes/029/thumb/DSCF5850.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5852.JPG",
+        "posterPath": "dishes/029/editorial/DSCF5852.webp",
+        "thumbPath": "dishes/029/thumb/DSCF5852.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5856.JPG",
+        "posterPath": "dishes/029/editorial/DSCF5856.webp",
+        "thumbPath": "dishes/029/thumb/DSCF5856.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5859.JPG",
+        "posterPath": "dishes/029/editorial/DSCF5859.webp",
+        "thumbPath": "dishes/029/thumb/DSCF5859.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5864.JPG",
+        "posterPath": "dishes/029/editorial/DSCF5864.webp",
+        "thumbPath": "dishes/029/thumb/DSCF5864.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5866.JPG",
+        "posterPath": "dishes/029/editorial/DSCF5866.webp",
+        "thumbPath": "dishes/029/thumb/DSCF5866.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5870.JPG",
+        "posterPath": "dishes/029/editorial/DSCF5870.webp",
+        "thumbPath": "dishes/029/thumb/DSCF5870.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "030",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "mango",
+      "kidney bean",
+      "tortilla salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5912.JPG",
+        "posterPath": "dishes/030/editorial/DSCF5912.webp",
+        "thumbPath": "dishes/030/thumb/DSCF5912.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5916.JPG",
+        "posterPath": "dishes/030/editorial/DSCF5916.webp",
+        "thumbPath": "dishes/030/thumb/DSCF5916.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5917.JPG",
+        "posterPath": "dishes/030/editorial/DSCF5917.webp",
+        "thumbPath": "dishes/030/thumb/DSCF5917.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5918.JPG",
+        "posterPath": "dishes/030/editorial/DSCF5918.webp",
+        "thumbPath": "dishes/030/thumb/DSCF5918.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5919.JPG",
+        "posterPath": "dishes/030/editorial/DSCF5919.webp",
+        "thumbPath": "dishes/030/thumb/DSCF5919.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "031",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "habanero tortilla salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5920.JPG",
+        "posterPath": "dishes/031/editorial/DSCF5920.webp",
+        "thumbPath": "dishes/031/thumb/DSCF5920.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5932.JPG",
+        "posterPath": "dishes/031/editorial/DSCF5932.webp",
+        "thumbPath": "dishes/031/thumb/DSCF5932.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "032",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy mushroom udon stir-fry"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5939.JPG",
+        "posterPath": "dishes/032/editorial/DSCF5939.webp",
+        "thumbPath": "dishes/032/thumb/DSCF5939.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5942.JPG",
+        "posterPath": "dishes/032/editorial/DSCF5942.webp",
+        "thumbPath": "dishes/032/thumb/DSCF5942.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5943.JPG",
+        "posterPath": "dishes/032/editorial/DSCF5943.webp",
+        "thumbPath": "dishes/032/thumb/DSCF5943.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5947.JPG",
+        "posterPath": "dishes/032/editorial/DSCF5947.webp",
+        "thumbPath": "dishes/032/thumb/DSCF5947.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5950.JPG",
+        "posterPath": "dishes/032/editorial/DSCF5950.webp",
+        "thumbPath": "dishes/032/thumb/DSCF5950.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "033",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy vegan mushroom noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5973.JPG",
+        "posterPath": "dishes/033/editorial/DSCF5973.webp",
+        "thumbPath": "dishes/033/thumb/DSCF5973.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5975.JPG",
+        "posterPath": "dishes/033/editorial/DSCF5975.webp",
+        "thumbPath": "dishes/033/thumb/DSCF5975.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5980.JPG",
+        "posterPath": "dishes/033/editorial/DSCF5980.webp",
+        "thumbPath": "dishes/033/thumb/DSCF5980.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5984.JPG",
+        "posterPath": "dishes/033/editorial/DSCF5984.webp",
+        "thumbPath": "dishes/033/thumb/DSCF5984.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5985.JPG",
+        "posterPath": "dishes/033/editorial/DSCF5985.webp",
+        "thumbPath": "dishes/033/thumb/DSCF5985.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5988.JPG",
+        "posterPath": "dishes/033/editorial/DSCF5988.webp",
+        "thumbPath": "dishes/033/thumb/DSCF5988.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5989.JPG",
+        "posterPath": "dishes/033/editorial/DSCF5989.webp",
+        "thumbPath": "dishes/033/thumb/DSCF5989.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5993.JPG",
+        "posterPath": "dishes/033/editorial/DSCF5993.webp",
+        "thumbPath": "dishes/033/thumb/DSCF5993.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "034",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "black noodle",
+      "braised tofu"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF7727.JPG",
+        "posterPath": "dishes/034/editorial/DSCF7727.webp",
+        "thumbPath": "dishes/034/thumb/DSCF7727.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF7730.JPG",
+        "posterPath": "dishes/034/editorial/DSCF7730.webp",
+        "thumbPath": "dishes/034/thumb/DSCF7730.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7732.JPG",
+        "posterPath": "dishes/034/editorial/DSCF7732.webp",
+        "thumbPath": "dishes/034/thumb/DSCF7732.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7735.JPG",
+        "posterPath": "dishes/034/editorial/DSCF7735.webp",
+        "thumbPath": "dishes/034/thumb/DSCF7735.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "035",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy purple noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF7958.JPG",
+        "posterPath": "dishes/035/editorial/DSCF7958.webp",
+        "thumbPath": "dishes/035/thumb/DSCF7958.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF7961.JPG",
+        "posterPath": "dishes/035/editorial/DSCF7961.webp",
+        "thumbPath": "dishes/035/thumb/DSCF7961.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7962.JPG",
+        "posterPath": "dishes/035/editorial/DSCF7962.webp",
+        "thumbPath": "dishes/035/thumb/DSCF7962.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "036",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "braised mushroom",
+      "bok choy noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF7988.JPG",
+        "posterPath": "dishes/036/editorial/DSCF7988.webp",
+        "thumbPath": "dishes/036/thumb/DSCF7988.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF7992.JPG",
+        "posterPath": "dishes/036/editorial/DSCF7992.webp",
+        "thumbPath": "dishes/036/thumb/DSCF7992.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7996.JPG",
+        "posterPath": "dishes/036/editorial/DSCF7996.webp",
+        "thumbPath": "dishes/036/thumb/DSCF7996.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8002.JPG",
+        "posterPath": "dishes/036/editorial/DSCF8002.webp",
+        "thumbPath": "dishes/036/thumb/DSCF8002.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "037",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "clear broth lotus root udon soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8004.JPG",
+        "posterPath": "dishes/037/editorial/DSCF8004.webp",
+        "thumbPath": "dishes/037/thumb/DSCF8004.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8005.JPG",
+        "posterPath": "dishes/037/editorial/DSCF8005.webp",
+        "thumbPath": "dishes/037/thumb/DSCF8005.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8009.JPG",
+        "posterPath": "dishes/037/editorial/DSCF8009.webp",
+        "thumbPath": "dishes/037/thumb/DSCF8009.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8014.JPG",
+        "posterPath": "dishes/037/editorial/DSCF8014.webp",
+        "thumbPath": "dishes/037/thumb/DSCF8014.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "038",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "black rice",
+      "lotus root soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF8094.JPG",
+        "posterPath": "dishes/038/editorial/DSCF8094.webp",
+        "thumbPath": "dishes/038/thumb/DSCF8094.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF8095.JPG",
+        "posterPath": "dishes/038/editorial/DSCF8095.webp",
+        "thumbPath": "dishes/038/thumb/DSCF8095.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8096.JPG",
+        "posterPath": "dishes/038/editorial/DSCF8096.webp",
+        "thumbPath": "dishes/038/thumb/DSCF8096.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF8098.JPG",
+        "posterPath": "dishes/038/editorial/DSCF8098.webp",
+        "thumbPath": "dishes/038/thumb/DSCF8098.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "039",
+    "category": "platters",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "herbal mushroom hot pot"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9369.JPG",
+        "posterPath": "dishes/039/editorial/DSCF9369.webp",
+        "thumbPath": "dishes/039/thumb/DSCF9369.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "040",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "dual soup",
+      "salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9406.JPG",
+        "posterPath": "dishes/040/editorial/DSCF9406.webp",
+        "thumbPath": "dishes/040/thumb/DSCF9406.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "041",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "vermicelli vegan ham",
+      "seaweed soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF1782.JPG",
+        "posterPath": "dishes/041/editorial/DSCF1782.webp",
+        "thumbPath": "dishes/041/thumb/DSCF1782.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "042",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "homestyle vegan rice"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF1793.JPG",
+        "posterPath": "dishes/042/editorial/DSCF1793.webp",
+        "thumbPath": "dishes/042/thumb/DSCF1793.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF1795.JPG",
+        "posterPath": "dishes/042/editorial/DSCF1795.webp",
+        "thumbPath": "dishes/042/thumb/DSCF1795.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF1797.JPG",
+        "posterPath": "dishes/042/editorial/DSCF1797.webp",
+        "thumbPath": "dishes/042/thumb/DSCF1797.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF1800.JPG",
+        "posterPath": "dishes/042/editorial/DSCF1800.webp",
+        "thumbPath": "dishes/042/thumb/DSCF1800.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF1801.JPG",
+        "posterPath": "dishes/042/editorial/DSCF1801.webp",
+        "thumbPath": "dishes/042/thumb/DSCF1801.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "043",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "mixed noodle",
+      "braised mushroom"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF4875.JPG",
+        "posterPath": "dishes/043/editorial/DSCF4875.webp",
+        "thumbPath": "dishes/043/thumb/DSCF4875.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF4877.JPG",
+        "posterPath": "dishes/043/editorial/DSCF4877.webp",
+        "thumbPath": "dishes/043/thumb/DSCF4877.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "044",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "vegan sushi",
+      "miso soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF7573.jpg",
+        "posterPath": "dishes/044/editorial/DSCF7573.webp",
+        "thumbPath": "dishes/044/thumb/DSCF7573.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF7576.jpg",
+        "posterPath": "dishes/044/editorial/DSCF7576.webp",
+        "thumbPath": "dishes/044/thumb/DSCF7576.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7582.jpg",
+        "posterPath": "dishes/044/editorial/DSCF7582.webp",
+        "thumbPath": "dishes/044/thumb/DSCF7582.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7583.jpg",
+        "posterPath": "dishes/044/editorial/DSCF7583.webp",
+        "thumbPath": "dishes/044/thumb/DSCF7583.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7584.jpg",
+        "posterPath": "dishes/044/editorial/DSCF7584.webp",
+        "thumbPath": "dishes/044/thumb/DSCF7584.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7585.jpg",
+        "posterPath": "dishes/044/editorial/DSCF7585.webp",
+        "thumbPath": "dishes/044/thumb/DSCF7585.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7586.jpg",
+        "posterPath": "dishes/044/editorial/DSCF7586.webp",
+        "thumbPath": "dishes/044/thumb/DSCF7586.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "045",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "herb",
+      "shiitake broth rice noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF1773.JPG",
+        "posterPath": "dishes/045/editorial/DSCF1773.webp",
+        "thumbPath": "dishes/045/thumb/DSCF1773.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF1776.JPG",
+        "posterPath": "dishes/045/editorial/DSCF1776.webp",
+        "thumbPath": "dishes/045/thumb/DSCF1776.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF1778.JPG",
+        "posterPath": "dishes/045/editorial/DSCF1778.webp",
+        "thumbPath": "dishes/045/thumb/DSCF1778.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "046",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "bell pepper ring salad",
+      "avocado mushroom toasts"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF1918.JPG",
+        "posterPath": "dishes/046/editorial/DSCF1918.webp",
+        "thumbPath": "dishes/046/thumb/DSCF1918.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "047",
+    "category": "bowls",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "spiral bell pepper",
+      "radish",
+      "tomato salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF1921.JPG",
+        "posterPath": "dishes/047/editorial/DSCF1921.webp",
+        "thumbPath": "dishes/047/thumb/DSCF1921.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "048",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "open-faced avocado",
+      "mushroom",
+      "cherry tomato toasts"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF1924.JPG",
+        "posterPath": "dishes/048/editorial/DSCF1924.webp",
+        "thumbPath": "dishes/048/thumb/DSCF1924.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "049",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spiral bell pepper",
+      "radish",
+      "tomato salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF1928.JPG",
+        "posterPath": "dishes/049/editorial/DSCF1928.webp",
+        "thumbPath": "dishes/049/thumb/DSCF1928.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "050",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "open-faced avocado",
+      "mushroom",
+      "cherry tomato toasts"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF1929.JPG",
+        "posterPath": "dishes/050/editorial/DSCF1929.webp",
+        "thumbPath": "dishes/050/thumb/DSCF1929.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF1931.JPG",
+        "posterPath": "dishes/050/editorial/DSCF1931.webp",
+        "thumbPath": "dishes/050/thumb/DSCF1931.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "051",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "mushroom avocado toast",
+      "tropical fruit breakfast"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2342.jpg",
+        "posterPath": "dishes/051/editorial/DSCF2342.webp",
+        "thumbPath": "dishes/051/thumb/DSCF2342.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF2345.jpg",
+        "posterPath": "dishes/051/editorial/DSCF2345.webp",
+        "thumbPath": "dishes/051/thumb/DSCF2345.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "052",
+    "category": "sweets",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "mango",
+      "dragonfruit",
+      "apple",
+      "walnut"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2352.jpg",
+        "posterPath": "dishes/052/editorial/DSCF2352.webp",
+        "thumbPath": "dishes/052/thumb/DSCF2352.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "053",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "mushroom",
+      "pepper",
+      "herb avocado toasts"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2357.jpg",
+        "posterPath": "dishes/053/editorial/DSCF2357.webp",
+        "thumbPath": "dishes/053/thumb/DSCF2357.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "054",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "clear broth mushroom",
+      "herb noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2536.jpg",
+        "posterPath": "dishes/054/editorial/DSCF2536.webp",
+        "thumbPath": "dishes/054/thumb/DSCF2536.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF2540.jpg",
+        "posterPath": "dishes/054/editorial/DSCF2540.webp",
+        "thumbPath": "dishes/054/thumb/DSCF2540.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF2542.jpg",
+        "posterPath": "dishes/054/editorial/DSCF2542.webp",
+        "thumbPath": "dishes/054/thumb/DSCF2542.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF2543.jpg",
+        "posterPath": "dishes/054/editorial/DSCF2543.webp",
+        "thumbPath": "dishes/054/thumb/DSCF2543.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "055",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "five-dish botanical dinner"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2661.jpg",
+        "posterPath": "dishes/055/editorial/DSCF2661.webp",
+        "thumbPath": "dishes/055/thumb/DSCF2661.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "056",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "red bell pepper",
+      "herb salad",
+      "dipping sauce"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2667.jpg",
+        "posterPath": "dishes/056/editorial/DSCF2667.webp",
+        "thumbPath": "dishes/056/thumb/DSCF2667.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "057",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "glazed roasted mushrooms",
+      "herbs on slate"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2668.jpg",
+        "posterPath": "dishes/057/editorial/DSCF2668.webp",
+        "thumbPath": "dishes/057/thumb/DSCF2668.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "058",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "braised bamboo shoot",
+      "mushroom"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2669.jpg",
+        "posterPath": "dishes/058/editorial/DSCF2669.webp",
+        "thumbPath": "dishes/058/thumb/DSCF2669.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "059",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "leafy green",
+      "tofu broth soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2671.jpg",
+        "posterPath": "dishes/059/editorial/DSCF2671.webp",
+        "thumbPath": "dishes/059/thumb/DSCF2671.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "060",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "vegan mushroom",
+      "tomato spaghetti bolognese"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF3014.JPG",
+        "posterPath": "dishes/060/editorial/DSCF3014.webp",
+        "thumbPath": "dishes/060/thumb/DSCF3014.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3020.JPG",
+        "posterPath": "dishes/060/editorial/DSCF3020.webp",
+        "thumbPath": "dishes/060/thumb/DSCF3020.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3021.JPG",
+        "posterPath": "dishes/060/editorial/DSCF3021.webp",
+        "thumbPath": "dishes/060/thumb/DSCF3021.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF3024.JPG",
+        "posterPath": "dishes/060/editorial/DSCF3024.webp",
+        "thumbPath": "dishes/060/thumb/DSCF3024.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3026.JPG",
+        "posterPath": "dishes/060/editorial/DSCF3026.webp",
+        "thumbPath": "dishes/060/thumb/DSCF3026.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3028.JPG",
+        "posterPath": "dishes/060/editorial/DSCF3028.webp",
+        "thumbPath": "dishes/060/thumb/DSCF3028.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3029.JPG",
+        "posterPath": "dishes/060/editorial/DSCF3029.webp",
+        "thumbPath": "dishes/060/thumb/DSCF3029.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3036.JPG",
+        "posterPath": "dishes/060/editorial/DSCF3036.webp",
+        "thumbPath": "dishes/060/thumb/DSCF3036.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3041.JPG",
+        "posterPath": "dishes/060/editorial/DSCF3041.webp",
+        "thumbPath": "dishes/060/thumb/DSCF3041.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "061",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "star-shiitake",
+      "carrot",
+      "corn",
+      "seaweed udon"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF3215.jpg",
+        "posterPath": "dishes/061/editorial/DSCF3215.webp",
+        "thumbPath": "dishes/061/thumb/DSCF3215.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF3225.jpg",
+        "posterPath": "dishes/061/editorial/DSCF3225.webp",
+        "thumbPath": "dishes/061/thumb/DSCF3225.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "062",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy red-broth shiitake",
+      "flower-carrot noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF3699.JPG",
+        "posterPath": "dishes/062/editorial/DSCF3699.webp",
+        "thumbPath": "dishes/062/thumb/DSCF3699.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3700.JPG",
+        "posterPath": "dishes/062/editorial/DSCF3700.webp",
+        "thumbPath": "dishes/062/thumb/DSCF3700.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF3702.JPG",
+        "posterPath": "dishes/062/editorial/DSCF3702.webp",
+        "thumbPath": "dishes/062/thumb/DSCF3702.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3704.JPG",
+        "posterPath": "dishes/062/editorial/DSCF3704.webp",
+        "thumbPath": "dishes/062/thumb/DSCF3704.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3709.JPG",
+        "posterPath": "dishes/062/editorial/DSCF3709.webp",
+        "thumbPath": "dishes/062/thumb/DSCF3709.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3710.JPG",
+        "posterPath": "dishes/062/editorial/DSCF3710.webp",
+        "thumbPath": "dishes/062/thumb/DSCF3710.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "063",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "savory mushroom",
+      "snap pea",
+      "tofu noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF3836.JPG",
+        "posterPath": "dishes/063/editorial/DSCF3836.webp",
+        "thumbPath": "dishes/063/thumb/DSCF3836.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3837.JPG",
+        "posterPath": "dishes/063/editorial/DSCF3837.webp",
+        "thumbPath": "dishes/063/thumb/DSCF3837.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3838.JPG",
+        "posterPath": "dishes/063/editorial/DSCF3838.webp",
+        "thumbPath": "dishes/063/thumb/DSCF3838.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF3842.JPG",
+        "posterPath": "dishes/063/editorial/DSCF3842.webp",
+        "thumbPath": "dishes/063/thumb/DSCF3842.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3843.JPG",
+        "posterPath": "dishes/063/editorial/DSCF3843.webp",
+        "thumbPath": "dishes/063/thumb/DSCF3843.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3846.JPG",
+        "posterPath": "dishes/063/editorial/DSCF3846.webp",
+        "thumbPath": "dishes/063/thumb/DSCF3846.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3847.JPG",
+        "posterPath": "dishes/063/editorial/DSCF3847.webp",
+        "thumbPath": "dishes/063/thumb/DSCF3847.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "064",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "spicy orange-broth udon",
+      "golden tofu",
+      "enoki",
+      "shiitake"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF4113.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4113.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4113.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4114.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4114.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4114.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4115.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4115.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4115.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4116.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4116.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4116.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4119.jpg",
+        "posterPath": "dishes/064/editorial/DSCF4119.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4119.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4120.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4120.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4120.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4121.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4121.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4121.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4124.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4124.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4124.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4128.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4128.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4128.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4129.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4129.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4129.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF4131.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4131.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4131.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4132.JPG",
+        "posterPath": "dishes/064/editorial/DSCF4132.webp",
+        "thumbPath": "dishes/064/thumb/DSCF4132.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "065",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "basil pesto tagliatelle",
+      "toasted pine nuts"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9796.jpg",
+        "posterPath": "dishes/065/editorial/DSCF9796.webp",
+        "thumbPath": "dishes/065/thumb/DSCF9796.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF9798.jpg",
+        "posterPath": "dishes/065/editorial/DSCF9798.webp",
+        "thumbPath": "dishes/065/thumb/DSCF9798.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF9799.jpg",
+        "posterPath": "dishes/065/editorial/DSCF9799.webp",
+        "thumbPath": "dishes/065/thumb/DSCF9799.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF9800.jpg",
+        "posterPath": "dishes/065/editorial/DSCF9800.webp",
+        "thumbPath": "dishes/065/thumb/DSCF9800.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "066",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "chilled matcha soba noodles",
+      "edamame",
+      "tsuyu dip"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9853.jpg",
+        "posterPath": "dishes/066/editorial/DSCF9853.webp",
+        "thumbPath": "dishes/066/thumb/DSCF9853.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF9854.jpg",
+        "posterPath": "dishes/066/editorial/DSCF9854.webp",
+        "thumbPath": "dishes/066/thumb/DSCF9854.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF9855.jpg",
+        "posterPath": "dishes/066/editorial/DSCF9855.webp",
+        "thumbPath": "dishes/066/thumb/DSCF9855.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF9856.jpg",
+        "posterPath": "dishes/066/editorial/DSCF9856.webp",
+        "thumbPath": "dishes/066/thumb/DSCF9856.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF9857.jpg",
+        "posterPath": "dishes/066/editorial/DSCF9857.webp",
+        "thumbPath": "dishes/066/thumb/DSCF9857.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "067",
+    "category": "bowls",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "steamed edamame pods"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9858.jpg",
+        "posterPath": "dishes/067/editorial/DSCF9858.webp",
+        "thumbPath": "dishes/067/thumb/DSCF9858.webp",
+        "width": 1064,
+        "height": 1600,
+        "thumbWidth": 399,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "068",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "turmeric rice"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF4756.JPG",
+        "posterPath": "dishes/068/editorial/DSCF4756.webp",
+        "thumbPath": "dishes/068/thumb/DSCF4756.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4758.JPG",
+        "posterPath": "dishes/068/editorial/DSCF4758.webp",
+        "thumbPath": "dishes/068/thumb/DSCF4758.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4759.JPG",
+        "posterPath": "dishes/068/editorial/DSCF4759.webp",
+        "thumbPath": "dishes/068/thumb/DSCF4759.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4765.JPG",
+        "posterPath": "dishes/068/editorial/DSCF4765.webp",
+        "thumbPath": "dishes/068/thumb/DSCF4765.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "069",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "braised tofu korean"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF0116.jpg",
+        "posterPath": "dishes/069/editorial/DSCF0116.webp",
+        "thumbPath": "dishes/069/thumb/DSCF0116.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF0117.jpg",
+        "posterPath": "dishes/069/editorial/DSCF0117.webp",
+        "thumbPath": "dishes/069/thumb/DSCF0117.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF0119.jpg",
+        "posterPath": "dishes/069/editorial/DSCF0119.webp",
+        "thumbPath": "dishes/069/thumb/DSCF0119.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF0136.jpg",
+        "posterPath": "dishes/069/editorial/DSCF0136.webp",
+        "thumbPath": "dishes/069/thumb/DSCF0136.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "070",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "clear broth mushroom noodles"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF4919.JPG",
+        "posterPath": "dishes/070/editorial/DSCF4919.webp",
+        "thumbPath": "dishes/070/thumb/DSCF4919.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4922.JPG",
+        "posterPath": "dishes/070/editorial/DSCF4922.webp",
+        "thumbPath": "dishes/070/thumb/DSCF4922.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4924.JPG",
+        "posterPath": "dishes/070/editorial/DSCF4924.webp",
+        "thumbPath": "dishes/070/thumb/DSCF4924.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4932.JPG",
+        "posterPath": "dishes/070/editorial/DSCF4932.webp",
+        "thumbPath": "dishes/070/thumb/DSCF4932.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4933.JPG",
+        "posterPath": "dishes/070/editorial/DSCF4933.webp",
+        "thumbPath": "dishes/070/thumb/DSCF4933.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4935.JPG",
+        "posterPath": "dishes/070/editorial/DSCF4935.webp",
+        "thumbPath": "dishes/070/thumb/DSCF4935.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "071",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "purple noodles",
+      "seared vegan scallops"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF4936.JPG",
+        "posterPath": "dishes/071/editorial/DSCF4936.webp",
+        "thumbPath": "dishes/071/thumb/DSCF4936.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4937.JPG",
+        "posterPath": "dishes/071/editorial/DSCF4937.webp",
+        "thumbPath": "dishes/071/thumb/DSCF4937.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF4939.JPG",
+        "posterPath": "dishes/071/editorial/DSCF4939.webp",
+        "thumbPath": "dishes/071/thumb/DSCF4939.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4944.JPG",
+        "posterPath": "dishes/071/editorial/DSCF4944.webp",
+        "thumbPath": "dishes/071/thumb/DSCF4944.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4945.JPG",
+        "posterPath": "dishes/071/editorial/DSCF4945.webp",
+        "thumbPath": "dishes/071/thumb/DSCF4945.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4956.JPG",
+        "posterPath": "dishes/071/editorial/DSCF4956.webp",
+        "thumbPath": "dishes/071/thumb/DSCF4956.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4962.JPG",
+        "posterPath": "dishes/071/editorial/DSCF4962.webp",
+        "thumbPath": "dishes/071/thumb/DSCF4962.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "072",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "edible flower herb salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF4946.JPG",
+        "posterPath": "dishes/072/editorial/DSCF4946.webp",
+        "thumbPath": "dishes/072/thumb/DSCF4946.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4950.JPG",
+        "posterPath": "dishes/072/editorial/DSCF4950.webp",
+        "thumbPath": "dishes/072/thumb/DSCF4950.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF4952.JPG",
+        "posterPath": "dishes/072/editorial/DSCF4952.webp",
+        "thumbPath": "dishes/072/thumb/DSCF4952.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "073",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "vegan sushi",
+      "nigiri"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5008-2.jpg",
+        "posterPath": "dishes/073/editorial/DSCF5008-2.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5008-2.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5009.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5009.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5009.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5013.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5013.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5013.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5022.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5022.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5022.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5023.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5023.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5023.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5025.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5025.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5025.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5026.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5026.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5026.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5027.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5027.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5027.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5030.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5030.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5030.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5031.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5031.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5031.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5033.JPG",
+        "posterPath": "dishes/073/editorial/DSCF5033.webp",
+        "thumbPath": "dishes/073/thumb/DSCF5033.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "074",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "crispy mushroom",
+      "avocado dinner"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF0340.jpg",
+        "posterPath": "dishes/074/editorial/DSCF0340.webp",
+        "thumbPath": "dishes/074/thumb/DSCF0340.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF0341.jpg",
+        "posterPath": "dishes/074/editorial/DSCF0341.webp",
+        "thumbPath": "dishes/074/thumb/DSCF0341.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF0342.jpg",
+        "posterPath": "dishes/074/editorial/DSCF0342.webp",
+        "thumbPath": "dishes/074/thumb/DSCF0342.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF0343.jpg",
+        "posterPath": "dishes/074/editorial/DSCF0343.webp",
+        "thumbPath": "dishes/074/thumb/DSCF0343.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF0345.jpg",
+        "posterPath": "dishes/074/editorial/DSCF0345.webp",
+        "thumbPath": "dishes/074/thumb/DSCF0345.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF0346.jpg",
+        "posterPath": "dishes/074/editorial/DSCF0346.webp",
+        "thumbPath": "dishes/074/thumb/DSCF0346.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF0350.jpg",
+        "posterPath": "dishes/074/editorial/DSCF0350.webp",
+        "thumbPath": "dishes/074/thumb/DSCF0350.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "075",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "pan-roasted potato",
+      "garden salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5075.JPG",
+        "posterPath": "dishes/075/editorial/DSCF5075.webp",
+        "thumbPath": "dishes/075/thumb/DSCF5075.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5079.JPG",
+        "posterPath": "dishes/075/editorial/DSCF5079.webp",
+        "thumbPath": "dishes/075/thumb/DSCF5079.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5083.JPG",
+        "posterPath": "dishes/075/editorial/DSCF5083.webp",
+        "thumbPath": "dishes/075/thumb/DSCF5083.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "076",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "kimchi",
+      "nori rice"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5085.JPG",
+        "posterPath": "dishes/076/editorial/DSCF5085.webp",
+        "thumbPath": "dishes/076/thumb/DSCF5085.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5093.JPG",
+        "posterPath": "dishes/076/editorial/DSCF5093.webp",
+        "thumbPath": "dishes/076/thumb/DSCF5093.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5094.JPG",
+        "posterPath": "dishes/076/editorial/DSCF5094.webp",
+        "thumbPath": "dishes/076/thumb/DSCF5094.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5099.JPG",
+        "posterPath": "dishes/076/editorial/DSCF5099.webp",
+        "thumbPath": "dishes/076/thumb/DSCF5099.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5100.JPG",
+        "posterPath": "dishes/076/editorial/DSCF5100.webp",
+        "thumbPath": "dishes/076/thumb/DSCF5100.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5102.JPG",
+        "posterPath": "dishes/076/editorial/DSCF5102.webp",
+        "thumbPath": "dishes/076/thumb/DSCF5102.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "077",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "pickled ginger",
+      "nori rice"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5111.JPG",
+        "posterPath": "dishes/077/editorial/DSCF5111.webp",
+        "thumbPath": "dishes/077/thumb/DSCF5111.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5112.JPG",
+        "posterPath": "dishes/077/editorial/DSCF5112.webp",
+        "thumbPath": "dishes/077/thumb/DSCF5112.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5120.JPG",
+        "posterPath": "dishes/077/editorial/DSCF5120.webp",
+        "thumbPath": "dishes/077/thumb/DSCF5120.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "078",
+    "category": "noodles",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "counter-style ramen"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5130.JPG",
+        "posterPath": "dishes/078/editorial/DSCF5130.webp",
+        "thumbPath": "dishes/078/thumb/DSCF5130.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5132.JPG",
+        "posterPath": "dishes/078/editorial/DSCF5132.webp",
+        "thumbPath": "dishes/078/thumb/DSCF5132.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "079",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "shiitake",
+      "wakame vermicelli soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2383.jpg",
+        "posterPath": "dishes/079/editorial/DSCF2383.webp",
+        "thumbPath": "dishes/079/thumb/DSCF2383.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF2385.jpg",
+        "posterPath": "dishes/079/editorial/DSCF2385.webp",
+        "thumbPath": "dishes/079/thumb/DSCF2385.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF2389.jpg",
+        "posterPath": "dishes/079/editorial/DSCF2389.webp",
+        "thumbPath": "dishes/079/thumb/DSCF2389.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "080",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "persimmon",
+      "wild herb salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF2441.jpg",
+        "posterPath": "dishes/080/editorial/DSCF2441.webp",
+        "thumbPath": "dishes/080/thumb/DSCF2441.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF2447.jpg",
+        "posterPath": "dishes/080/editorial/DSCF2447.webp",
+        "thumbPath": "dishes/080/thumb/DSCF2447.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF2448.jpg",
+        "posterPath": "dishes/080/editorial/DSCF2448.webp",
+        "thumbPath": "dishes/080/thumb/DSCF2448.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF2472.jpg",
+        "posterPath": "dishes/080/editorial/DSCF2472.webp",
+        "thumbPath": "dishes/080/thumb/DSCF2472.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "081",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "walnut cranberry bread",
+      "salad board"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6143.JPG",
+        "posterPath": "dishes/081/editorial/DSCF6143.webp",
+        "thumbPath": "dishes/081/thumb/DSCF6143.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6150.JPG",
+        "posterPath": "dishes/081/editorial/DSCF6150.webp",
+        "thumbPath": "dishes/081/thumb/DSCF6150.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6153.JPG",
+        "posterPath": "dishes/081/editorial/DSCF6153.webp",
+        "thumbPath": "dishes/081/thumb/DSCF6153.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "082",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "fresh garden radish salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6156.JPG",
+        "posterPath": "dishes/082/editorial/DSCF6156.webp",
+        "thumbPath": "dishes/082/thumb/DSCF6156.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "083",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "glazed tempeh",
+      "pumpkin"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6207.JPG",
+        "posterPath": "dishes/083/editorial/DSCF6207.webp",
+        "thumbPath": "dishes/083/thumb/DSCF6207.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6210.JPG",
+        "posterPath": "dishes/083/editorial/DSCF6210.webp",
+        "thumbPath": "dishes/083/thumb/DSCF6210.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6211.JPG",
+        "posterPath": "dishes/083/editorial/DSCF6211.webp",
+        "thumbPath": "dishes/083/thumb/DSCF6211.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6214.JPG",
+        "posterPath": "dishes/083/editorial/DSCF6214.webp",
+        "thumbPath": "dishes/083/thumb/DSCF6214.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6216.JPG",
+        "posterPath": "dishes/083/editorial/DSCF6216.webp",
+        "thumbPath": "dishes/083/thumb/DSCF6216.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "084",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "miso tofu",
+      "fried rice"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6217.JPG",
+        "posterPath": "dishes/084/editorial/DSCF6217.webp",
+        "thumbPath": "dishes/084/thumb/DSCF6217.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "085",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "ginkgo nut"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6220.JPG",
+        "posterPath": "dishes/085/editorial/DSCF6220.webp",
+        "thumbPath": "dishes/085/thumb/DSCF6220.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "086",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "clear tofu",
+      "chive noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6224.JPG",
+        "posterPath": "dishes/086/editorial/DSCF6224.webp",
+        "thumbPath": "dishes/086/thumb/DSCF6224.webp",
+        "width": 1600,
+        "height": 1064,
+        "thumbWidth": 600,
+        "thumbHeight": 399,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "087",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "tet lunar new year"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9601.jpg",
+        "posterPath": "dishes/087/editorial/DSCF9601.webp",
+        "thumbPath": "dishes/087/thumb/DSCF9601.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF9603.jpg",
+        "posterPath": "dishes/087/editorial/DSCF9603.webp",
+        "thumbPath": "dishes/087/thumb/DSCF9603.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF9605.jpg",
+        "posterPath": "dishes/087/editorial/DSCF9605.webp",
+        "thumbPath": "dishes/087/thumb/DSCF9605.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "088",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "pan-seared savory rice cake"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9610.jpg",
+        "posterPath": "dishes/088/editorial/DSCF9610.webp",
+        "thumbPath": "dishes/088/thumb/DSCF9610.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "089",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "chili-glazed fried tofu"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9612.jpg",
+        "posterPath": "dishes/089/editorial/DSCF9612.webp",
+        "thumbPath": "dishes/089/thumb/DSCF9612.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "090",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "braised shiitake",
+      "goji"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9614.jpg",
+        "posterPath": "dishes/090/editorial/DSCF9614.webp",
+        "thumbPath": "dishes/090/thumb/DSCF9614.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "091",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "stuffed bitter melon soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9616.jpg",
+        "posterPath": "dishes/091/editorial/DSCF9616.webp",
+        "thumbPath": "dishes/091/thumb/DSCF9616.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "092",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "tet banchan trio"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9618.jpg",
+        "posterPath": "dishes/092/editorial/DSCF9618.webp",
+        "thumbPath": "dishes/092/thumb/DSCF9618.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "093",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "tet banquet vertical"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9652.jpg",
+        "posterPath": "dishes/093/editorial/DSCF9652.webp",
+        "thumbPath": "dishes/093/thumb/DSCF9652.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF9653.jpg",
+        "posterPath": "dishes/093/editorial/DSCF9653.webp",
+        "thumbPath": "dishes/093/thumb/DSCF9653.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF9654.jpg",
+        "posterPath": "dishes/093/editorial/DSCF9654.webp",
+        "thumbPath": "dishes/093/thumb/DSCF9654.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "094",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "roasted root",
+      "mushroom"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9679.jpg",
+        "posterPath": "dishes/094/editorial/DSCF9679.webp",
+        "thumbPath": "dishes/094/thumb/DSCF9679.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "095",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "toasted nut",
+      "herb salad"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9680.jpg",
+        "posterPath": "dishes/095/editorial/DSCF9680.webp",
+        "thumbPath": "dishes/095/thumb/DSCF9680.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "096",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "chili herb cucumber",
+      "passionfruit"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9681.jpg",
+        "posterPath": "dishes/096/editorial/DSCF9681.webp",
+        "thumbPath": "dishes/096/thumb/DSCF9681.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF9684.jpg",
+        "posterPath": "dishes/096/editorial/DSCF9684.webp",
+        "thumbPath": "dishes/096/thumb/DSCF9684.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "097",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "purple rice",
+      "crispy mushroom"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF9873.jpg",
+        "posterPath": "dishes/097/editorial/DSCF9873.webp",
+        "thumbPath": "dishes/097/thumb/DSCF9873.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF9888.jpg",
+        "posterPath": "dishes/097/editorial/DSCF9888.webp",
+        "thumbPath": "dishes/097/thumb/DSCF9888.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "098",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "golden oyster mushroom noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF3124.jpg",
+        "posterPath": "dishes/098/editorial/DSCF3124.webp",
+        "thumbPath": "dishes/098/thumb/DSCF3124.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF3130.jpg",
+        "posterPath": "dishes/098/editorial/DSCF3130.webp",
+        "thumbPath": "dishes/098/thumb/DSCF3130.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3132.jpg",
+        "posterPath": "dishes/098/editorial/DSCF3132.webp",
+        "thumbPath": "dishes/098/thumb/DSCF3132.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3133.jpg",
+        "posterPath": "dishes/098/editorial/DSCF3133.webp",
+        "thumbPath": "dishes/098/thumb/DSCF3133.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "099",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "butterfly-pea rice",
+      "lotus root"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF3225-2.jpg",
+        "posterPath": "dishes/099/editorial/DSCF3225-2.webp",
+        "thumbPath": "dishes/099/thumb/DSCF3225-2.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3226-3.jpg",
+        "posterPath": "dishes/099/editorial/DSCF3226-3.webp",
+        "thumbPath": "dishes/099/thumb/DSCF3226-3.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "100",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "rainbow garden noodle"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF3443.jpg",
+        "posterPath": "dishes/100/editorial/DSCF3443.webp",
+        "thumbPath": "dishes/100/thumb/DSCF3443.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF3466.jpg",
+        "posterPath": "dishes/100/editorial/DSCF3466.webp",
+        "thumbPath": "dishes/100/thumb/DSCF3466.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3474.jpg",
+        "posterPath": "dishes/100/editorial/DSCF3474.webp",
+        "thumbPath": "dishes/100/thumb/DSCF3474.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF3479.jpg",
+        "posterPath": "dishes/100/editorial/DSCF3479.webp",
+        "thumbPath": "dishes/100/thumb/DSCF3479.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "101",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "vegan char siu mushroom noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF4964.jpg",
+        "posterPath": "dishes/101/editorial/DSCF4964.webp",
+        "thumbPath": "dishes/101/thumb/DSCF4964.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4967.jpg",
+        "posterPath": "dishes/101/editorial/DSCF4967.webp",
+        "thumbPath": "dishes/101/thumb/DSCF4967.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4970.jpg",
+        "posterPath": "dishes/101/editorial/DSCF4970.webp",
+        "thumbPath": "dishes/101/thumb/DSCF4970.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF4971.jpg",
+        "posterPath": "dishes/101/editorial/DSCF4971.webp",
+        "thumbPath": "dishes/101/thumb/DSCF4971.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4976.jpg",
+        "posterPath": "dishes/101/editorial/DSCF4976.webp",
+        "thumbPath": "dishes/101/thumb/DSCF4976.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4977.jpg",
+        "posterPath": "dishes/101/editorial/DSCF4977.webp",
+        "thumbPath": "dishes/101/thumb/DSCF4977.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4979.jpg",
+        "posterPath": "dishes/101/editorial/DSCF4979.webp",
+        "thumbPath": "dishes/101/thumb/DSCF4979.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4983.jpg",
+        "posterPath": "dishes/101/editorial/DSCF4983.webp",
+        "thumbPath": "dishes/101/thumb/DSCF4983.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "102",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "red-broth char siu noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF4988.jpg",
+        "posterPath": "dishes/102/editorial/DSCF4988.webp",
+        "thumbPath": "dishes/102/thumb/DSCF4988.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4993.jpg",
+        "posterPath": "dishes/102/editorial/DSCF4993.webp",
+        "thumbPath": "dishes/102/thumb/DSCF4993.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4994.jpg",
+        "posterPath": "dishes/102/editorial/DSCF4994.webp",
+        "thumbPath": "dishes/102/thumb/DSCF4994.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF4996.jpg",
+        "posterPath": "dishes/102/editorial/DSCF4996.webp",
+        "thumbPath": "dishes/102/thumb/DSCF4996.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4998.jpg",
+        "posterPath": "dishes/102/editorial/DSCF4998.webp",
+        "thumbPath": "dishes/102/thumb/DSCF4998.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF4999.jpg",
+        "posterPath": "dishes/102/editorial/DSCF4999.webp",
+        "thumbPath": "dishes/102/thumb/DSCF4999.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "103",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "dark sesame lotus root soba"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5401.jpg",
+        "posterPath": "dishes/103/editorial/DSCF5401.webp",
+        "thumbPath": "dishes/103/thumb/DSCF5401.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5402.jpg",
+        "posterPath": "dishes/103/editorial/DSCF5402.webp",
+        "thumbPath": "dishes/103/thumb/DSCF5402.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5405.jpg",
+        "posterPath": "dishes/103/editorial/DSCF5405.webp",
+        "thumbPath": "dishes/103/thumb/DSCF5405.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5407.jpg",
+        "posterPath": "dishes/103/editorial/DSCF5407.webp",
+        "thumbPath": "dishes/103/thumb/DSCF5407.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5410.jpg",
+        "posterPath": "dishes/103/editorial/DSCF5410.webp",
+        "thumbPath": "dishes/103/thumb/DSCF5410.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5411.jpg",
+        "posterPath": "dishes/103/editorial/DSCF5411.webp",
+        "thumbPath": "dishes/103/thumb/DSCF5411.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "104",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "tomato broth tofu",
+      "herb noodle soup"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5584.jpg",
+        "posterPath": "dishes/104/editorial/DSCF5584.webp",
+        "thumbPath": "dishes/104/thumb/DSCF5584.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5591.jpg",
+        "posterPath": "dishes/104/editorial/DSCF5591.webp",
+        "thumbPath": "dishes/104/thumb/DSCF5591.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5593.jpg",
+        "posterPath": "dishes/104/editorial/DSCF5593.webp",
+        "thumbPath": "dishes/104/thumb/DSCF5593.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF5594.jpg",
+        "posterPath": "dishes/104/editorial/DSCF5594.webp",
+        "thumbPath": "dishes/104/thumb/DSCF5594.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "105",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "crispy turmeric vegan banh xeo"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF5627.jpg",
+        "posterPath": "dishes/105/editorial/DSCF5627.webp",
+        "thumbPath": "dishes/105/thumb/DSCF5627.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF5636.jpg",
+        "posterPath": "dishes/105/editorial/DSCF5636.webp",
+        "thumbPath": "dishes/105/thumb/DSCF5636.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "106",
+    "category": "noodles",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "stir-fried noodles",
+      "red bell pepper",
+      "green beans",
+      "thai basil",
+      "lemon",
+      "sesame seeds"
+    ],
+    "photos": [
+      {
+        "filename": "_DSF5663.JPG",
+        "posterPath": "dishes/106/editorial/_DSF5663.webp",
+        "thumbPath": "dishes/106/thumb/_DSF5663.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5664.JPG",
+        "posterPath": "dishes/106/editorial/_DSF5664.webp",
+        "thumbPath": "dishes/106/thumb/_DSF5664.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5665.JPG",
+        "posterPath": "dishes/106/editorial/_DSF5665.webp",
+        "thumbPath": "dishes/106/thumb/_DSF5665.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "_DSF5669.JPG",
+        "posterPath": "dishes/106/editorial/_DSF5669.webp",
+        "thumbPath": "dishes/106/thumb/_DSF5669.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5670.JPG",
+        "posterPath": "dishes/106/editorial/_DSF5670.webp",
+        "thumbPath": "dishes/106/thumb/_DSF5670.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5671.JPG",
+        "posterPath": "dishes/106/editorial/_DSF5671.webp",
+        "thumbPath": "dishes/106/thumb/_DSF5671.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5672.JPG",
+        "posterPath": "dishes/106/editorial/_DSF5672.webp",
+        "thumbPath": "dishes/106/thumb/_DSF5672.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5673.JPG",
+        "posterPath": "dishes/106/editorial/_DSF5673.webp",
+        "thumbPath": "dishes/106/thumb/_DSF5673.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5674.JPG",
+        "posterPath": "dishes/106/editorial/_DSF5674.webp",
+        "thumbPath": "dishes/106/thumb/_DSF5674.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "107",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "avocado",
+      "thai basil",
+      "cashews",
+      "almonds",
+      "dark greens"
+    ],
+    "photos": [
+      {
+        "filename": "_DSF5680.JPG",
+        "posterPath": "dishes/107/editorial/_DSF5680.webp",
+        "thumbPath": "dishes/107/thumb/_DSF5680.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5681.JPG",
+        "posterPath": "dishes/107/editorial/_DSF5681.webp",
+        "thumbPath": "dishes/107/thumb/_DSF5681.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5682.JPG",
+        "posterPath": "dishes/107/editorial/_DSF5682.webp",
+        "thumbPath": "dishes/107/thumb/_DSF5682.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "_DSF5683.JPG",
+        "posterPath": "dishes/107/editorial/_DSF5683.webp",
+        "thumbPath": "dishes/107/thumb/_DSF5683.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "108",
+    "category": "platters",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "white rice",
+      "black sesame",
+      "wakame seaweed soup",
+      "braised tofu",
+      "chayote",
+      "thai basil"
+    ],
+    "photos": [
+      {
+        "filename": "_DSF5686.JPG",
+        "posterPath": "dishes/108/editorial/_DSF5686.webp",
+        "thumbPath": "dishes/108/thumb/_DSF5686.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5687.JPG",
+        "posterPath": "dishes/108/editorial/_DSF5687.webp",
+        "thumbPath": "dishes/108/thumb/_DSF5687.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5688.JPG",
+        "posterPath": "dishes/108/editorial/_DSF5688.webp",
+        "thumbPath": "dishes/108/thumb/_DSF5688.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5694.JPG",
+        "posterPath": "dishes/108/editorial/_DSF5694.webp",
+        "thumbPath": "dishes/108/thumb/_DSF5694.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5698.JPG",
+        "posterPath": "dishes/108/editorial/_DSF5698.webp",
+        "thumbPath": "dishes/108/thumb/_DSF5698.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5699.JPG",
+        "posterPath": "dishes/108/editorial/_DSF5699.webp",
+        "thumbPath": "dishes/108/thumb/_DSF5699.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5700.JPG",
+        "posterPath": "dishes/108/editorial/_DSF5700.webp",
+        "thumbPath": "dishes/108/thumb/_DSF5700.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5702.JPG",
+        "posterPath": "dishes/108/editorial/_DSF5702.webp",
+        "thumbPath": "dishes/108/thumb/_DSF5702.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "109",
+    "category": "noodles",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "noodles",
+      "carrot flower",
+      "mushrooms",
+      "tofu",
+      "peanuts",
+      "thai basil"
+    ],
+    "photos": [
+      {
+        "filename": "_DSF5933.JPG",
+        "posterPath": "dishes/109/editorial/_DSF5933.webp",
+        "thumbPath": "dishes/109/thumb/_DSF5933.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5934.JPG",
+        "posterPath": "dishes/109/editorial/_DSF5934.webp",
+        "thumbPath": "dishes/109/thumb/_DSF5934.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5937.JPG",
+        "posterPath": "dishes/109/editorial/_DSF5937.webp",
+        "thumbPath": "dishes/109/thumb/_DSF5937.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5938.JPG",
+        "posterPath": "dishes/109/editorial/_DSF5938.webp",
+        "thumbPath": "dishes/109/thumb/_DSF5938.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5940.JPG",
+        "posterPath": "dishes/109/editorial/_DSF5940.webp",
+        "thumbPath": "dishes/109/thumb/_DSF5940.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF5941.JPG",
+        "posterPath": "dishes/109/editorial/_DSF5941.webp",
+        "thumbPath": "dishes/109/thumb/_DSF5941.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "110",
+    "category": "platters",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "turmeric rice",
+      "black sesame",
+      "braised tofu",
+      "shimeji mushrooms",
+      "cabbage slaw",
+      "leafy greens",
+      "soybeans"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6499.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6499.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6499.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6500.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6500.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6500.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6501.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6501.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6501.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6502.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6502.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6502.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6503.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6503.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6503.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6504.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6504.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6504.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6506.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6506.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6506.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6507.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6507.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6507.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6509.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6509.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6509.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6510.JPG",
+        "posterPath": "dishes/110/editorial/DSCF6510.webp",
+        "thumbPath": "dishes/110/thumb/DSCF6510.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "111",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "pumpkin",
+      "potato",
+      "black sesame",
+      "baked pastry"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6515.JPG",
+        "posterPath": "dishes/111/editorial/DSCF6515.webp",
+        "thumbPath": "dishes/111/thumb/DSCF6515.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6516.JPG",
+        "posterPath": "dishes/111/editorial/DSCF6516.webp",
+        "thumbPath": "dishes/111/thumb/DSCF6516.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6517.JPG",
+        "posterPath": "dishes/111/editorial/DSCF6517.webp",
+        "thumbPath": "dishes/111/thumb/DSCF6517.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6527.JPG",
+        "posterPath": "dishes/111/editorial/DSCF6527.webp",
+        "thumbPath": "dishes/111/thumb/DSCF6527.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "112",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "white rice",
+      "lotus root",
+      "tofu",
+      "green beans",
+      "pickled radish",
+      "olives",
+      "black sesame"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6528.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6528.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6528.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6529.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6529.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6529.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6530.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6530.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6530.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6531.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6531.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6531.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6532.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6532.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6532.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6533.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6533.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6533.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6534.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6534.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6534.webp",
+        "width": 1067,
+        "height": 1600,
+        "thumbWidth": 400,
+        "thumbHeight": 600,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6535.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6535.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6535.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6536.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6536.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6536.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6561.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6561.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6561.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6537.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6537.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6537.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6538.JPG",
+        "posterPath": "dishes/112/editorial/DSCF6538.webp",
+        "thumbPath": "dishes/112/thumb/DSCF6538.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "113",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "turmeric cake",
+      "okra",
+      "carrot",
+      "green herbs",
+      "tea"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6548.JPG",
+        "posterPath": "dishes/113/editorial/DSCF6548.webp",
+        "thumbPath": "dishes/113/thumb/DSCF6548.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6550.JPG",
+        "posterPath": "dishes/113/editorial/DSCF6550.webp",
+        "thumbPath": "dishes/113/thumb/DSCF6550.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6554.JPG",
+        "posterPath": "dishes/113/editorial/DSCF6554.webp",
+        "thumbPath": "dishes/113/thumb/DSCF6554.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6557.JPG",
+        "posterPath": "dishes/113/editorial/DSCF6557.webp",
+        "thumbPath": "dishes/113/thumb/DSCF6557.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "114",
+    "category": "platters",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "white rice",
+      "mushroom soup",
+      "seaweed",
+      "lotus root",
+      "tofu",
+      "pickled radish",
+      "soybeans"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6562.JPG",
+        "posterPath": "dishes/114/editorial/DSCF6562.webp",
+        "thumbPath": "dishes/114/thumb/DSCF6562.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6563.JPG",
+        "posterPath": "dishes/114/editorial/DSCF6563.webp",
+        "thumbPath": "dishes/114/thumb/DSCF6563.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6564.JPG",
+        "posterPath": "dishes/114/editorial/DSCF6564.webp",
+        "thumbPath": "dishes/114/thumb/DSCF6564.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6567.JPG",
+        "posterPath": "dishes/114/editorial/DSCF6567.webp",
+        "thumbPath": "dishes/114/thumb/DSCF6567.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "115",
+    "category": "noodles",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "purple noodles",
+      "mushrooms",
+      "tofu",
+      "peanuts",
+      "thai basil",
+      "black sesame",
+      "lemon"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6594.JPG",
+        "posterPath": "dishes/115/editorial/DSCF6594.webp",
+        "thumbPath": "dishes/115/thumb/DSCF6594.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6596.JPG",
+        "posterPath": "dishes/115/editorial/DSCF6596.webp",
+        "thumbPath": "dishes/115/thumb/DSCF6596.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6597.JPG",
+        "posterPath": "dishes/115/editorial/DSCF6597.webp",
+        "thumbPath": "dishes/115/thumb/DSCF6597.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6599.JPG",
+        "posterPath": "dishes/115/editorial/DSCF6599.webp",
+        "thumbPath": "dishes/115/thumb/DSCF6599.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6600.JPG",
+        "posterPath": "dishes/115/editorial/DSCF6600.webp",
+        "thumbPath": "dishes/115/thumb/DSCF6600.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6603.JPG",
+        "posterPath": "dishes/115/editorial/DSCF6603.webp",
+        "thumbPath": "dishes/115/thumb/DSCF6603.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6604.JPG",
+        "posterPath": "dishes/115/editorial/DSCF6604.webp",
+        "thumbPath": "dishes/115/thumb/DSCF6604.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "116",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "leafy greens",
+      "apple",
+      "avocado",
+      "parsley",
+      "pine nuts",
+      "herb dressing"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6605.JPG",
+        "posterPath": "dishes/116/editorial/DSCF6605.webp",
+        "thumbPath": "dishes/116/thumb/DSCF6605.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6606.JPG",
+        "posterPath": "dishes/116/editorial/DSCF6606.webp",
+        "thumbPath": "dishes/116/thumb/DSCF6606.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6607.JPG",
+        "posterPath": "dishes/116/editorial/DSCF6607.webp",
+        "thumbPath": "dishes/116/thumb/DSCF6607.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6608.JPG",
+        "posterPath": "dishes/116/editorial/DSCF6608.webp",
+        "thumbPath": "dishes/116/thumb/DSCF6608.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6609.JPG",
+        "posterPath": "dishes/116/editorial/DSCF6609.webp",
+        "thumbPath": "dishes/116/thumb/DSCF6609.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6610.JPG",
+        "posterPath": "dishes/116/editorial/DSCF6610.webp",
+        "thumbPath": "dishes/116/thumb/DSCF6610.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6611.JPG",
+        "posterPath": "dishes/116/editorial/DSCF6611.webp",
+        "thumbPath": "dishes/116/thumb/DSCF6611.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "117",
+    "category": "platters",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "white rice",
+      "pumpkin",
+      "chickpeas",
+      "braised greens",
+      "pickled radish",
+      "thai basil",
+      "black sesame"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6640.JPG",
+        "posterPath": "dishes/117/editorial/DSCF6640.webp",
+        "thumbPath": "dishes/117/thumb/DSCF6640.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6641.JPG",
+        "posterPath": "dishes/117/editorial/DSCF6641.webp",
+        "thumbPath": "dishes/117/thumb/DSCF6641.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      }
+    ]
+  },
+  {
+    "tempDishId": "118",
+    "category": "bowls",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "leafy greens",
+      "avocado",
+      "apple",
+      "thai basil",
+      "parsley",
+      "pine nuts",
+      "herb dressing"
+    ],
+    "photos": [
+      {
+        "filename": "_DSF6709.JPG",
+        "posterPath": "dishes/118/editorial/_DSF6709.webp",
+        "thumbPath": "dishes/118/thumb/_DSF6709.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "_DSF6710.JPG",
+        "posterPath": "dishes/118/editorial/_DSF6710.webp",
+        "thumbPath": "dishes/118/thumb/_DSF6710.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "_DSF6711.JPG",
+        "posterPath": "dishes/118/editorial/_DSF6711.webp",
+        "thumbPath": "dishes/118/thumb/_DSF6711.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6712.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6712.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6712.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6713.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6713.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6713.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6714.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6714.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6714.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6715.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6715.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6715.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6716.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6716.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6716.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6717.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6717.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6717.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6718.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6718.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6718.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6719.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6719.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6719.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6720.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6720.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6720.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6721.JPG",
+        "posterPath": "dishes/118/editorial/DSCF6721.webp",
+        "thumbPath": "dishes/118/thumb/DSCF6721.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "119",
+    "category": "bowls",
+    "platingType": "overhead",
+    "primaryIngredients": [
+      "thai basil",
+      "mandarin orange",
+      "cherry tomatoes",
+      "dark leafy greens"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6745.JPG",
+        "posterPath": "dishes/119/editorial/DSCF6745.webp",
+        "thumbPath": "dishes/119/thumb/DSCF6745.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6748.JPG",
+        "posterPath": "dishes/119/editorial/DSCF6748.webp",
+        "thumbPath": "dishes/119/thumb/DSCF6748.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6749.JPG",
+        "posterPath": "dishes/119/editorial/DSCF6749.webp",
+        "thumbPath": "dishes/119/thumb/DSCF6749.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "120",
+    "category": "noodles",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "soba noodles",
+      "lotus root",
+      "snap peas",
+      "tofu",
+      "peanuts",
+      "cilantro",
+      "red bell pepper"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF6901.JPG",
+        "posterPath": "dishes/120/editorial/DSCF6901.webp",
+        "thumbPath": "dishes/120/thumb/DSCF6901.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6902.JPG",
+        "posterPath": "dishes/120/editorial/DSCF6902.webp",
+        "thumbPath": "dishes/120/thumb/DSCF6902.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6903.JPG",
+        "posterPath": "dishes/120/editorial/DSCF6903.webp",
+        "thumbPath": "dishes/120/thumb/DSCF6903.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6911.JPG",
+        "posterPath": "dishes/120/editorial/DSCF6911.webp",
+        "thumbPath": "dishes/120/thumb/DSCF6911.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF6908.JPG",
+        "posterPath": "dishes/120/editorial/DSCF6908.webp",
+        "thumbPath": "dishes/120/thumb/DSCF6908.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF6912.JPG",
+        "posterPath": "dishes/120/editorial/DSCF6912.webp",
+        "thumbPath": "dishes/120/thumb/DSCF6912.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  },
+  {
+    "tempDishId": "121",
+    "category": "noodles",
+    "platingType": "low_angle",
+    "primaryIngredients": [
+      "glass noodles",
+      "tofu",
+      "peanuts",
+      "red bell pepper",
+      "seaweed",
+      "mint",
+      "black sesame"
+    ],
+    "photos": [
+      {
+        "filename": "DSCF7103.JPG",
+        "posterPath": "dishes/121/editorial/DSCF7103.webp",
+        "thumbPath": "dishes/121/thumb/DSCF7103.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "low_angle",
+        "isHeroCandidate": true
+      },
+      {
+        "filename": "DSCF7104.JPG",
+        "posterPath": "dishes/121/editorial/DSCF7104.webp",
+        "thumbPath": "dishes/121/thumb/DSCF7104.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "overhead",
+        "isHeroCandidate": false
+      },
+      {
+        "filename": "DSCF7105.JPG",
+        "posterPath": "dishes/121/editorial/DSCF7105.webp",
+        "thumbPath": "dishes/121/thumb/DSCF7105.webp",
+        "width": 1600,
+        "height": 1067,
+        "thumbWidth": 600,
+        "thumbHeight": 400,
+        "angleType": "macro",
+        "isHeroCandidate": false
+      }
+    ]
+  }
+]

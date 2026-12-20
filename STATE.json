@@ -1,0 +1,90 @@
+{
+  "project": {
+    "name": "new-normal-vegan",
+    "framework": "Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 + motion/react",
+    "styling_lock": {
+      "border_radius": "0px",
+      "abyss_base": "#040A07",
+      "tokens_file": "theme/botanical-noir.tokens.ts",
+      "globals_css": "app/globals.css",
+      "overflow_rule": "overflow-x-clip only on html, body, <main>, and vertical stage wrappers (never overflow-hidden or transform on scroll containers)"
+    }
+  },
+  "media_and_r2": {
+    "r2_custom_domain": "https://img.thuyvux.site",
+    "dishes_count": 121,
+    "dishes_manifest": "data/dishes.json",
+    "stories_assets_count": 42,
+    "stories_r2_manifest": "data/stories-media.r2-ready.json",
+    "scroll_frames": {
+      "total": 222,
+      "loop_360": 159,
+      "food_dropping": 63,
+      "manifest": "public/frames/frames_manifest.json"
+    },
+    "backgrounds": {
+      "forest_pedestal": "public/images/botanic_garden_BG.webp",
+      "canopy_left": "public/images/lush-greenery-tropical-plants_L.webp",
+      "canopy_right": "public/images/lush-greenery-tropical-plants_R.webp"
+    }
+  },
+  "scroll_architecture": {
+    "canopy_gate_intro": {
+      "id": "#canopy-intro",
+      "component": "components/stages/CanopyGateIntro.tsx",
+      "driver": "motion/react useScroll scoped strictly to introRef",
+      "neutral_multipliers": {
+        "introBowlScaleMultiplier": "0.78 -> 1.00 (locked at 1.00 after #canopy-intro)",
+        "introBgZoomOffset": "0.00 -> 0.08 (eases back to 0.00 before #udon-finale so solvePedestalLanding stays exact)",
+        "introHeroReveal": "0.00 -> 1.00 across 0.72 -> 1.00 of #canopy-intro via UdonIntroRevealContext"
+      }
+    },
+    "udon_scroll_journey": {
+      "component": "components/stages/UdonScrollJourney.tsx",
+      "driver": "motion/react useScroll scoped strictly to stageTrackRef (#hero-scrollytelling -> #plating-stage -> #lifestyle-stories -> #udon-finale)",
+      "stage_mapping": {
+        "intro": "loop_360 (0..18)",
+        "hero_scrollytelling": "loop_360 (18..158)",
+        "plating_stage": "food_dropping (0..22)",
+        "lifestyle_stories": "food_dropping (23..48)",
+        "udon_finale": "food_dropping (49..62, resting on frame_0063.webp)"
+      }
+    },
+    "pedestal_calibration": {
+      "file": "data/pedestal-calibration.ts",
+      "rock_top_center": { "u": 0.48, "v": 0.64 },
+      "landing_frame": "food_dropping/frame_0063.webp",
+      "target_delta_px": 0.0
+    },
+    "dish_corridor": {
+      "id": "#dish-corridor",
+      "component": "components/stages/DishCorridor.tsx",
+      "driver": "GSAP ScrollTrigger (pin: true, id: 'dish-corridor-pin') strictly isolated outside UdonScrollJourney"
+    }
+  },
+  "z_index_stack": {
+    "z-0": "BotanicParallaxBackdrop (forest BG + parallax + scroll-eased frosted scrim)",
+    "z-10": "Stage frosted glass tier placeholders",
+    "z-20": "Udon bowl AlphaSequenceCanvas + elliptical contact shadow",
+    "z-[25]": "CanopyGateIntro foreground foliage (_L / _R, pointer-events-none)",
+    "z-30": "ScrollPartingHeadline & editorial captions",
+    "z-40_z-50": "HudHeader, FloatingIndexTrigger, IndexOverlayDrawer, RecipeQuickDrawer"
+  },
+  "completed_tasks": [
+    "Initial Botanical Noir Next.js 15 App Router scaffold with R2 media & 121 dishes",
+    "222-frame scroll journey (loop_360 + food_dropping) with closed-form solvePedestalLanding() (Delta: 0.00px)",
+    "Visual & pacing refinements: darker scroll-eased frosted scrim (0.70 -> 0.42), enlarged bowl with 9% edge fade mask, unscaled UdonCalloutOverlay measure fix, extended food_dropping pacing (0..22 / 23..48 / 49..62), tightened multilingual Hero headlines",
+    "Created persistent memory STATE.json and added mandatory read/update rule to AGENT.md",
+    "Optimized lush-greenery-tropical-plants_L.png (5.2 MB) and _R.png (5.3 MB) to 900x1600 RGBA WebPs (240.8 KB and 243.3 KB)",
+    "Refactored UdonScrollJourney & BotanicParallaxBackdrop to Isolated Local Phase Driver + Neutral Multiplier architecture (UdonIntroRevealContext)",
+    "Built CanopyGateIntro.tsx (z-[25]) with closed-gate alpha-coverage calibration (w-[74vw] md, -45%/+45% parted edges ~1/5 viewport width, blur 0->8px, exit fade into #plating-stage)"
+  ],
+  "pending_followups": [
+    "Replace stories.sample.json placeholder links with data/stories-media.r2-ready.json",
+    "Human audit of data/dish_caption_mapping.json (medium / unmatched entries)",
+    "Investigate #dish-corridor GSAP ScrollTrigger pinning behavior after adding #canopy-intro above UdonScrollJourney (seen scrolling past top on desktop browser QA)",
+    "Mobile (390x844) #udon-finale caption card clearance above bowl foot & basalt pedestal",
+    "Fixed FloatingIndexTrigger pill clearance vs bottom CTAs ([ ENTER CORRIDOR ], [ SCROLL TO PREPARE ])",
+    "Refine early Hero UdonCalloutOverlay label placement so labels do not sit behind 'udon,' / 'botanical' / Hero kicker"
+  ]
+}

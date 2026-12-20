@@ -8,9 +8,15 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import rawDishes from '@/data/dishes.sample.json';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import rawDishes from '@/data/dishes.json';
 import rawStories from '@/data/stories.sample.json';
 import { BotanicalNoirTheme } from '@/theme/botanical-noir.tokens';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 import type {
   ActiveDrawer,
   BotanicalNoirDailyStory,
@@ -53,9 +59,16 @@ export function EditorialProvider({ children }: { children: React.ReactNode }) {
   const [activeDishId, setActiveDishIdState] = useState<string>(
     BotanicalNoirTheme.archive.defaultDishId
   );
-  const [activeAngleIndex, setActiveAngleIndex] = useState<number>(
-    BotanicalNoirTheme.archive.defaultAngleIndex
-  );
+  const [activeAngleIndex, setActiveAngleIndex] = useState<number>(() => {
+    const initialDish =
+      dishesData.find((d) => d.id === BotanicalNoirTheme.archive.defaultDishId) ??
+      dishesData[0];
+    if (!initialDish || initialDish.angles.length === 0) return 0;
+    return Math.min(
+      BotanicalNoirTheme.archive.defaultAngleIndex,
+      initialDish.angles.length - 1
+    );
+  });
   const [openDrawer, setOpenDrawer] = useState<ActiveDrawer>('none');
   const [servingMultiplier, setServingMultiplier] =
     useState<ServingMultiplier>(1);
@@ -72,11 +85,13 @@ export function EditorialProvider({ children }: { children: React.ReactNode }) {
   const setActiveDishId = useCallback((id: string) => {
     const target = dishesData.find((d) => d.id === id);
     setActiveDishIdState(id);
-    if (target) {
+    if (target && target.angles.length > 0) {
       const preferred =
-        target.id === BotanicalNoirTheme.archive.defaultDishId &&
-        target.angles.length > 2
-          ? 2
+        target.id === BotanicalNoirTheme.archive.defaultDishId
+          ? Math.min(
+              BotanicalNoirTheme.archive.defaultAngleIndex,
+              target.angles.length - 1
+            )
           : 0;
       setActiveAngleIndex(preferred);
     } else {
@@ -106,11 +121,23 @@ export function EditorialProvider({ children }: { children: React.ReactNode }) {
     (dishId: string) => {
       setActiveDishId(dishId);
       setOpenDrawer('none');
-      if (typeof document !== 'undefined') {
-        const corridor = document.getElementById('dish-corridor');
-        if (corridor) {
-          corridor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+      if (typeof window === 'undefined' || typeof document === 'undefined') {
+        return;
+      }
+
+      const dishIndex = dishesData.findIndex((d) => d.id === dishId);
+      const trigger = ScrollTrigger.getById('dish-corridor-pin');
+
+      if (trigger && dishIndex !== -1 && dishesData.length > 1) {
+        const ratio = dishIndex / (dishesData.length - 1);
+        const targetY = trigger.start + ratio * (trigger.end - trigger.start);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+        return;
+      }
+
+      const corridor = document.getElementById('dish-corridor');
+      if (corridor) {
+        corridor.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     },
     [setActiveDishId]

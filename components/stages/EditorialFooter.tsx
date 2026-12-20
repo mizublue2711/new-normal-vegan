@@ -15,7 +15,7 @@ export function EditorialFooter() {
   };
 
   return (
-    <footer className="relative z-10 bg-botanical border-t border-moss px-gutter-md md:px-gutter-lg pt-gutter-lg md:py-gutter-xl pb-24 flex items-center justify-between gap-gutter-sm">
+    <footer className="relative z-10 glass-corridor border-t border-moss/80 px-gutter-md md:px-gutter-lg pt-gutter-lg md:py-gutter-xl pb-24 flex items-center justify-between gap-gutter-sm">
       <a
         href="https://instagram.com/new_normal_vegan_lala"
         target="_blank"

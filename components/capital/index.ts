@@ -1,16 +1,14 @@
-/**
- * Reserved adapter interfaces for future external modules
- * pulled from CAPITAL-RESOURCES (AlphaSequenceCanvas, BotanicalBokehLayer).
- * Kept intentionally decoupled so Stage 1 can swap layers seamlessly.
- */
+export {
+  AlphaSequenceCanvas,
+  type AlphaSequenceCanvasProps,
+} from './AlphaSequenceCanvas';
 
-export interface AlphaSequenceCanvasProps {
-  sequenceId: string;
-  frameCount: number;
-  progress: number;
-  fallbackPosterUrl: string;
-  className?: string;
-}
+export {
+  HorizontalSpotlightTrack,
+  type HorizontalSpotlightTrackProps,
+  type SpotlightTrackItem,
+  type SpotlightHudSpec,
+} from './HorizontalSpotlightTrack';
 
 export interface BotanicalBokehLayerProps {
   particleCount?: number;

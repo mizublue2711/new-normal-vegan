@@ -50,7 +50,7 @@ export function RecipeQuickDrawer() {
             duration: BotanicalNoirTheme.motion.duration.drawerEnter,
             ease: BotanicalNoirTheme.motion.easing.drawerEnter,
           }}
-          className="fixed inset-0 z-50 bg-botanical/95 backdrop-blur-sm flex flex-col overflow-hidden"
+          className="fixed inset-0 z-50 glass-corridor flex flex-col overflow-hidden"
         >
           {/* Drawer Top Bar */}
           <div className="h-14 border-b border-moss px-gutter-md md:px-gutter-lg flex items-center justify-between gap-gutter-sm shrink-0">

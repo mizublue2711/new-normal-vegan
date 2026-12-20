@@ -1,0 +1,29 @@
+{
+  "id": "motion.HorizontalSpotlightTrack",
+  "domain": "motion",
+  "category": "general",
+  "slug": "HorizontalSpotlightTrack",
+  "version": "1.0.0",
+  "tier": "tier-2-kinetic",
+  "motionEngine": "gsap",
+  "sandboxContract": "STRICT_CONTAINER_SCOPED",
+  "hasProgressProp": true,
+  "styling": {
+    "cssVariables": [
+      "--cap-bg-void",
+      "--cap-accent-primary",
+      "--cap-text-primary",
+      "--cap-text-secondary",
+      "--cap-border-hairline",
+      "--cap-font-mono"
+    ]
+  },
+  "capabilities": {
+    "zeroBrandIp": true,
+    "containerScoped": true,
+    "lifecycleCleanup": true,
+    "containerAnimation": true,
+    "cornerBracketsHud": true,
+    "remotionSeekReady": true
+  }
+}

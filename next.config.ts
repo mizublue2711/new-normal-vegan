@@ -23,6 +23,18 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'img.thuyvux.site',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
   output: 'standalone',

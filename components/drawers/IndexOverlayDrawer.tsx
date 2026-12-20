@@ -35,6 +35,20 @@ export function IndexOverlayDrawer() {
   const copy = UI_COPY[lang];
   const isOpen = openDrawer === 'index';
 
+  const categoryCounts = useMemo<Record<DishCategoryFilter, number>>(() => {
+    const counts: Record<DishCategoryFilter, number> = {
+      all: dishes.length,
+      bowls: 0,
+      noodles: 0,
+      platters: 0,
+      sweets: 0,
+    };
+    for (const dish of dishes) {
+      counts[dish.category] += 1;
+    }
+    return counts;
+  }, [dishes]);
+
   const filteredDishes = useMemo(() => {
     const query = indexSearch.trim().toLowerCase();
     return dishes.filter((dish) => {
@@ -79,7 +93,7 @@ export function IndexOverlayDrawer() {
             duration: BotanicalNoirTheme.motion.duration.drawerEnter,
             ease: BotanicalNoirTheme.motion.easing.drawerEnter,
           }}
-          className="fixed inset-0 z-50 bg-botanical/95 backdrop-blur-sm flex flex-col overflow-hidden"
+          className="fixed inset-0 z-50 glass-corridor flex flex-col overflow-hidden"
         >
           {/* Drawer Header */}
           <div className="h-14 border-b border-moss px-gutter-md md:px-gutter-lg flex items-center justify-between gap-gutter-sm shrink-0">
@@ -110,6 +124,7 @@ export function IndexOverlayDrawer() {
             >
               {FILTER_OPTIONS.map((filterKey) => {
                 const isSelected = indexFilter === filterKey;
+                const countLabel = String(categoryCounts[filterKey]).padStart(2, '0');
                 return (
                   <button
                     key={filterKey}
@@ -125,7 +140,7 @@ export function IndexOverlayDrawer() {
                         : 'border border-moss text-sage hover:text-cream hover:border-sage'
                     )}
                   >
-                    {`[ ${copy.categories[filterKey]} ]`}
+                    {`[ ${copy.categories[filterKey]} · ${countLabel} ]`}
                   </button>
                 );
               })}
