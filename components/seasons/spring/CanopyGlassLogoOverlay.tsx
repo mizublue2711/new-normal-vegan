@@ -120,11 +120,11 @@ export function CanopyGlassLogoOverlay({
     >
       <div
         ref={tiltRef}
-        className="w-[min(58vw,280px)] h-[min(58vw,280px)] sm:w-[300px] sm:h-[300px] flex items-center justify-center will-change-transform"
+        className="w-[min(82vw,360px)] h-[min(82vw,360px)] sm:w-[min(58vh,460px)] sm:h-[min(58vh,460px)] md:w-[min(60vh,500px)] md:h-[min(60vh,500px)] flex items-center justify-center will-change-transform"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/new-normal-logo.png"
+          src="/images/new-normal-logo.svg"
           alt="New Normal Vegan"
           draggable={false}
           className="block w-full h-full object-contain select-none drop-shadow-[0_18px_36px_rgba(4,10,7,0.85)]"

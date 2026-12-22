@@ -127,7 +127,7 @@
       "reexport_shim": "components/stages/CanopyGateIntro.tsx",
       "driver": "motion/react useScroll scoped strictly to introRef",
       "overlap": "negative outer bleed -left-[8vw] / -right-[8vw] on w-[96vw] sm:w-[92vw] md:w-[88vw], leftX 0% -> -66% -> -112%, rightX 0% -> +66% -> +112%",
-      "glass_logo_overlay": "components/seasons/spring/CanopyGlassLogoOverlay.tsx (z-[28], public/images/new-normal-logo.png w/ lightweight CSS 3D damped pointer tilt [zero WebGL overhead], fade/scale 0.00->0.65, unmounts >= 0.70, reduced-motion safe)",
+      "glass_logo_overlay": "components/seasons/spring/CanopyGlassLogoOverlay.tsx (z-[28], public/images/new-normal-logo.svg vector from assets/logo w/ lightweight CSS 3D damped pointer tilt [zero WebGL overhead], fade/scale 0.00->0.65, unmounts >= 0.70, reduced-motion safe)",
       "neutral_multipliers": {
         "introBowlScaleMultiplier": "0.78 -> 1.00 (locked at 1.00 after #canopy-intro)",
         "introBgZoomOffset": "0.00 -> 0.08 (eases back to 0.00 before #udon-finale so solvePedestalLanding stays exact)",
@@ -254,7 +254,7 @@
     "z-20": "Udon bowl AlphaSequenceCanvas + elliptical contact shadow + introBowlFilter veil",
     "z-[22]": "CanopyMistLayer (procedural SVG feTurbulence + CSS radial mist plumes)",
     "z-[25]": "CanopyGateIntro foreground foliage (_L / _R, negative outer bleed, pointer-events-none)",
-    "z-[28]": "CanopyGlassLogoOverlay (public/images/new-normal-logo.png w/ CSS 3D tilt, unmounts >= introProgress 0.70)",
+    "z-[28]": "CanopyGlassLogoOverlay (public/images/new-normal-logo.svg vector w/ CSS 3D tilt, unmounts >= introProgress 0.70)",
     "z-30": "ScrollPartingHeadline & editorial captions",
     "z-40_z-50": "HudHeader, FloatingIndexTrigger, IndexOverlayDrawer, RecipeQuickDrawer"
   },
