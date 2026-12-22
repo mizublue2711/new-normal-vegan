@@ -90,7 +90,7 @@ export const BotanicalNoirTheme = {
   },
   archive: {
     totalCatalogLabel: '1,000',
-    corridorTotal: 121,
+    corridorTotal: 92,
     defaultDishId: '014',
     defaultAngleIndex: 2,
   },

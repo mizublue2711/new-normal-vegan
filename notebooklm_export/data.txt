@@ -15631,10 +15631,336 @@ FILE: ./data/stories.sample.json
 ]
 
 ========================================
+FILE: ./data/summer-calibration.ts
+========================================
+
+/**
+ * Summer Botanical Bowl & Mossy Rock Island normalized coordinate calibration.
+ * Measured directly via Pillow/NumPy + visual UV grid overlay on:
+ * - public/frames/mossy_rock_island/frame_0001.webp (960×1708, RGBA — hero front-facing root arch)
+ * - public/frames/vegan_bowl_turntable/frame_0001..0063.webp (960×1708, RGBA)
+ * - public/frames/ingredients_dropping/frame_0001..0063.webp (960×1708, RGBA)
+ *
+ * QA sheet: assets/out/qa_sheets/qa_summer_island_grid.png
+ */
+
+export const SUMMER_CALIBRATION = {
+  hudHeaderHeightPx: 56,
+  minTopClearancePx: 14,
+  frame: {
+    width: 960,
+    height: 1708,
+  },
+  island: {
+    /** Hero front-facing frame (index 0 in source, last index when played reversed). */
+    heroFrame: 'frame_0001.webp',
+    /** Flat mossy plateau center inside the root arch on mossy_rock_island/frame_0001.webp. */
+    mossCenter: { u: 0.51, v: 0.578 },
+    /** Horizontal inner span of the root arch clearing (u=0.36..0.66). */
+    archInnerWidthRatio: 0.30,
+    /** Overall visible island bbox (used for viewport sizing). */
+    bbox: { uMin: 0.0615, uMax: 0.926, vMin: 0.2588, vMax: 0.832 },
+    /** Target screen-space Y position (fraction of viewport height) for islandMossCenter.
+     * Kept slightly lower in the viewport to leave generous headroom for ingredients_dropping. */
+    targetMossScreenYRatio: {
+      desktop: 0.67,
+      mobile: 0.68,
+    },
+    /** Desired rendered island width as fraction of viewport width (before headroom clamp). */
+    desiredWidthRatio: {
+      desktop: 0.56,
+      mobile: 0.96,
+    },
+    /** Maximum rendered island height fraction of viewport height. */
+    maxHeightRatio: {
+      desktop: 1.02,
+      mobile: 0.78,
+    },
+  },
+  turntable: {
+    frameCount: 63,
+    /** First frame (f01) bowl bottom and center. */
+    bowlBaseStart: { u: 0.4932, v: 0.9233 },
+    /** Last frame (f63) bowl bottom and center (source drifts upward linearly). */
+    bowlBaseEnd: { u: 0.4932, v: 0.8513 },
+    /** Median ceramic bowl solid horizontal span ratio. */
+    bowlWidthRatio: 0.7052,
+    /** Highest floating tortilla/lime crown in turntable (f63 top edge). */
+    topIngredientV: 0.0023,
+    /** Typical mid-sequence crown height (f01..f32). */
+    nominalTopV: 0.0679,
+  },
+  dropping: {
+    frameCount: 63,
+    /** First frame (f01) bowl base matches turntable f01 exactly. */
+    bowlBaseStart: { u: 0.4932, v: 0.9233 },
+    /** Last frame before shot cut (f41, index 40). */
+    bowlBasePreCut: { u: 0.4932, v: 0.8765 },
+    /** Shot cut index where ingredients_dropping resets slightly lower and right. */
+    shotCutIndex: 41,
+    /** First frame after shot cut (f42, index 41). */
+    bowlBasePostCut: { u: 0.513, v: 0.9075 },
+    /** Final frame (f63, index 62) true contiguous ceramic bowl bottom (excluding stray line at v=0.883). */
+    bowlBaseEnd: { u: 0.5144, v: 0.8308 },
+    /** Median ceramic bowl solid horizontal span ratio. */
+    bowlWidthRatio: 0.7021,
+    /** Highest floating ingredient crown across dropping sequence (f01..f16). */
+    topIngredientV: 0.0591,
+  },
+  /** Desired ceramic bowl width relative to the inner arch width clearing. */
+  bowlToArchWidthRatio: {
+    desktop: 0.82,
+    mobile: 0.86,
+  },
+} as const;
+
+export interface SummerBowlAnchor {
+  phase: 1 | 2;
+  phaseLabel: 'turntable' | 'dropping';
+  localIndex: number;
+  unifiedIndex: number;
+  islandIndex: number;
+  /** Normalized bowl base center (u, v) for the active frame. */
+  bowlU: number;
+  bowlV: number;
+  /** Normalized bowl width ratio for the active frame. */
+  bowlWidthRatio: number;
+  /** Normalized highest floating ingredient v for headroom checks. */
+  topV: number;
+}
+
+export interface SummerPedestalSolution {
+  progress: number;
+  anchor: SummerBowlAnchor;
+  /** Layer 1 (mossy_rock_island) pixel draw box centered inside viewport. */
+  islandDrawW: number;
+  islandDrawH: number;
+  islandTranslateX: number;
+  islandTranslateY: number;
+  /** Screen coordinates of islandMossCenter after Layer 1 transform. */
+  mossScreenX: number;
+  mossScreenY: number;
+  archInnerWidthPx: number;
+  /** Layer 2 (turntable + dropping) pixel draw box centered inside viewport. */
+  bowlDrawW: number;
+  bowlDrawH: number;
+  bowlScale: number;
+  bowlTranslateX: number;
+  bowlTranslateY: number;
+  bowlScreenW: number;
+  /** Verified post-transform bowlBottom screen coordinates (matches mossScreenX/Y). */
+  bowlBottomScreenX: number;
+  bowlBottomScreenY: number;
+  /** Residual alignment error in px (target: 0.00px). */
+  deltaPx: number;
+  /** Highest ingredient screen Y coordinate & clearance below HudHeader (56px). */
+  topIngredientScreenY: number;
+  headerClearancePx: number;
+  /** Contact shadow dimensions positioned directly beneath bowlBottom. */
+  shadowWidthPx: number;
+  shadowHeightPx: number;
+}
+
+function clamp01(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(1, Math.max(0, value));
+}
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+/**
+ * Resolves exact per-frame bowl anchor coordinates and piecewise drift compensation
+ * so the ceramic bowl base stays glued to islandMossCenter across:
+ * - Phase 1 (0.00 -> 0.50): mossy_rock_island reversed (0..62) + vegan_bowl_turntable (0..62)
+ * - Phase 2 (0.50 -> 1.00): mossy_rock_island held at 62 (frame_0001.webp) + ingredients_dropping (0..62)
+ */
+export function resolveSummerBowlAnchor(progress: number): SummerBowlAnchor {
+  const p = clamp01(progress);
+  const { turntable, dropping } = SUMMER_CALIBRATION;
+  const maxTurntableIdx = turntable.frameCount - 1; // 62
+  const maxDroppingIdx = dropping.frameCount - 1; // 62
+
+  if (p <= 0.46) {
+    const t = p / 0.46;
+    const localIndex = Math.round(t * maxTurntableIdx);
+    const norm = maxTurntableIdx > 0 ? localIndex / maxTurntableIdx : 0;
+    const bowlV = lerp(turntable.bowlBaseStart.v, turntable.bowlBaseEnd.v, norm);
+    const bowlU = lerp(turntable.bowlBaseStart.u, turntable.bowlBaseEnd.u, norm);
+    const topV = lerp(turntable.nominalTopV, turntable.topIngredientV, norm);
+
+    return {
+      phase: 1,
+      phaseLabel: 'turntable',
+      localIndex,
+      unifiedIndex: localIndex,
+      islandIndex: localIndex,
+      bowlU,
+      bowlV,
+      bowlWidthRatio: turntable.bowlWidthRatio,
+      topV,
+    };
+  }
+
+  // Phase 2 (0.46 -> 0.82): ingredients_dropping 0..62; Phase 3 (0.82 -> 1.00): hold final frame_0063.webp.
+  const dropT = clamp01((p - 0.46) / (0.82 - 0.46));
+  const localIndex = Math.round(dropT * maxDroppingIdx);
+  const unifiedIndex = turntable.frameCount + localIndex;
+
+  let bowlU: number;
+  let bowlV: number;
+
+  if (localIndex < dropping.shotCutIndex) {
+    const preMax = dropping.shotCutIndex - 1; // 40
+    const norm = preMax > 0 ? localIndex / preMax : 0;
+    bowlU = lerp(dropping.bowlBaseStart.u, dropping.bowlBasePreCut.u, norm);
+    bowlV = lerp(dropping.bowlBaseStart.v, dropping.bowlBasePreCut.v, norm);
+  } else {
+    const postSpan = maxDroppingIdx - dropping.shotCutIndex; // 21
+    const norm = postSpan > 0 ? (localIndex - dropping.shotCutIndex) / postSpan : 0;
+    bowlU = lerp(dropping.bowlBasePostCut.u, dropping.bowlBaseEnd.u, norm);
+    bowlV = lerp(dropping.bowlBasePostCut.v, dropping.bowlBaseEnd.v, norm);
+  }
+
+  // Approximate crown elevation for live debug readout (highest early in dropping).
+  const topV = lerp(dropping.topIngredientV, 0.3694, Math.pow(localIndex / maxDroppingIdx, 1.8));
+
+  return {
+    phase: 2,
+    phaseLabel: 'dropping',
+    localIndex,
+    unifiedIndex,
+    islandIndex: 62, // frozen on reversed final frame (frame_0001.webp)
+    bowlU,
+    bowlV,
+    bowlWidthRatio: dropping.bowlWidthRatio,
+    topV,
+  };
+}
+
+/**
+ * Closed-form viewport solver computing exact Layer 1 (island) and Layer 2 (bowl + dropping)
+ * CSS transform offsets so the bowl base sits flush on islandMossCenter while guaranteeing
+ * high flying ingredients clear HudHeader (56px) on both Desktop (1280×800) and Mobile (390×844).
+ */
+export function solveSummerPedestal(
+  viewportW: number,
+  viewportH: number,
+  progress = 0.5
+): SummerPedestalSolution {
+  const { frame, island, hudHeaderHeightPx, minTopClearancePx, bowlToArchWidthRatio } =
+    SUMMER_CALIBRATION;
+  const anchor = resolveSummerBowlAnchor(progress);
+  const isDesktop = viewportW >= 1024;
+  const isMobile = viewportW < 640;
+
+  const aspect = frame.width / frame.height; // 960 / 1708
+  const cx = viewportW * 0.5;
+  const cy = viewportH * 0.5;
+
+  // 1. Compute base island draw dimensions (contain-fitted frame box).
+  const targetIslandVisW = viewportW * (isDesktop ? island.desiredWidthRatio.desktop : island.desiredWidthRatio.mobile);
+  const islandVisSpanU = island.bbox.uMax - island.bbox.uMin;
+  const islandVisSpanV = island.bbox.vMax - island.bbox.vMin;
+  const rawIslandDrawW = targetIslandVisW / islandVisSpanU;
+  const maxIslandDrawH = (viewportH * (isDesktop ? island.maxHeightRatio.desktop : island.maxHeightRatio.mobile)) / islandVisSpanV;
+  const islandDrawH = Math.min(rawIslandDrawW / aspect, maxIslandDrawH);
+  const islandDrawW = islandDrawH * aspect;
+
+  // Base moss center inside the viewport-centered unshifted island frame.
+  const islandUnshiftedLeft = (viewportW - islandDrawW) * 0.5;
+  const islandUnshiftedTop = (viewportH - islandDrawH) * 0.5;
+  const mossBaseX = islandUnshiftedLeft + island.mossCenter.u * islandDrawW;
+  const mossBaseY = islandUnshiftedTop + island.mossCenter.v * islandDrawH;
+
+  // Target screen-space Y for islandMossCenter (slightly lower to leave dropping headroom).
+  const desiredMossY =
+    viewportH * (isMobile ? island.targetMossScreenYRatio.mobile : island.targetMossScreenYRatio.desktop);
+
+  // 2. Compute ideal bowl width from inner arch width.
+  const archInnerWidthPx = island.archInnerWidthRatio * islandDrawW;
+  const idealBowlRatio = isDesktop ? bowlToArchWidthRatio.desktop : bowlToArchWidthRatio.mobile;
+  let desiredBowlScreenW = archInnerWidthPx * idealBowlRatio;
+
+  // 3. Headroom guard: ensure highest ingredient crown in dropping (topIngredientV = 0.0591)
+  //    clears HudHeader (56px) + minTopClearancePx (14px) with generous breathing room.
+  const safeTopY = hudHeaderHeightPx + minTopClearancePx;
+  const worstCaseBaseV = SUMMER_CALIBRATION.dropping.bowlBaseStart.v; // 0.9233
+  const worstCaseTopV = SUMMER_CALIBRATION.dropping.topIngredientV; // 0.0591
+  const verticalSpanInFrame = worstCaseBaseV - worstCaseTopV; // 0.8642
+  const availableHeadroomPx = Math.max(120, desiredMossY - safeTopY);
+
+  const maxAllowedBowlDrawH = availableHeadroomPx / verticalSpanInFrame;
+  const maxAllowedBowlDrawW = maxAllowedBowlDrawH * aspect;
+  const maxAllowedBowlScreenW = maxAllowedBowlDrawW * SUMMER_CALIBRATION.dropping.bowlWidthRatio;
+
+  // If the crown would clip HudHeader, gently cap bowl width so it clears cleanly.
+  desiredBowlScreenW = Math.min(desiredBowlScreenW, maxAllowedBowlScreenW);
+
+  // Lock Layer 1 so islandMossCenter lands strictly at (cx, desiredMossY).
+  const mossScreenX = cx;
+  const mossScreenY = desiredMossY;
+  const islandTranslateX = mossScreenX - mossBaseX;
+  const islandTranslateY = mossScreenY - mossBaseY;
+
+  // 4. Compute Layer 2 draw dimensions & exact per-frame drift-compensated transform.
+  //    Use a constant reference frame size (dropping bowlWidthRatio) so scale NEVER jumps at p=0.50.
+  const refBowlScreenW = desiredBowlScreenW;
+  const bowlDrawW = refBowlScreenW / SUMMER_CALIBRATION.dropping.bowlWidthRatio;
+  const bowlDrawH = bowlDrawW / aspect;
+  const bowlScale = 1;
+
+  // Position Layer 2 so the active frame's (bowlU, bowlV) lands identically on (mossScreenX, mossScreenY).
+  const bowlUnshiftedLeft = (viewportW - bowlDrawW) * 0.5;
+  const bowlUnshiftedTop = (viewportH - bowlDrawH) * 0.5;
+  const bowlBaseX0 = bowlUnshiftedLeft + anchor.bowlU * bowlDrawW;
+  const bowlBaseY0 = bowlUnshiftedTop + anchor.bowlV * bowlDrawH;
+
+  const bowlTranslateX = mossScreenX - bowlBaseX0;
+  const bowlTranslateY = mossScreenY - bowlBaseY0;
+
+  const bowlBottomScreenX = cx + (bowlBaseX0 - cx) * bowlScale + bowlTranslateX;
+  const bowlBottomScreenY = cy + (bowlBaseY0 - cy) * bowlScale + bowlTranslateY;
+  const deltaPx = Math.hypot(bowlBottomScreenX - mossScreenX, bowlBottomScreenY - mossScreenY);
+
+  const topIngredientScreenY = bowlBottomScreenY - (anchor.bowlV - anchor.topV) * bowlDrawH;
+  const headerClearancePx = topIngredientScreenY - hudHeaderHeightPx;
+
+  const shadowWidthPx = refBowlScreenW * 0.72;
+  const shadowHeightPx = Math.max(16, refBowlScreenW * 0.14);
+
+  return {
+    progress: clamp01(progress),
+    anchor,
+    islandDrawW,
+    islandDrawH,
+    islandTranslateX,
+    islandTranslateY,
+    mossScreenX,
+    mossScreenY,
+    archInnerWidthPx,
+    bowlDrawW,
+    bowlDrawH,
+    bowlScale,
+    bowlTranslateX,
+    bowlTranslateY,
+    bowlScreenW: refBowlScreenW,
+    bowlBottomScreenX,
+    bowlBottomScreenY,
+    deltaPx,
+    topIngredientScreenY,
+    headerClearancePx,
+    shadowWidthPx,
+    shadowHeightPx,
+  };
+}
+
+========================================
 FILE: ./data/ui-copy.ts
 ========================================
 
-import type { DishCategoryFilter, Locale } from '@/types/editorial';
+import type { DishCategoryFilter, Locale, SeasonKey } from '@/types/editorial';
 
 export const HERO_INGREDIENT_IMAGE = '/frames/loop_360/frame_0001.webp';
 
@@ -15673,6 +15999,7 @@ export const UI_COPY: Record<
     liveShotLabel: string;
     corridorMasthead: string;
     corridorHint: string;
+    seasonStrips: Record<SeasonKey, { masthead: string; hint: string }>;
     viewRecipe: string;
     viewRecipeShort: string;
     activeLabel: string;
@@ -15714,11 +16041,11 @@ export const UI_COPY: Record<
     storiesChapterHeadline: 'Still water, living moss and warm steam',
     storiesChapterHeadlineItalic: 'living moss',
     storiesChapterCue: '[ DESCEND TO PEDESTAL ↓ ]',
-    finaleTelemetry: '[ ARCHIVE PRELUDE // 121 STUDIES AHEAD ↓ ]',
+    finaleTelemetry: '[ ARCHIVE PRELUDE // 88 STUDIES AHEAD ↓ ]',
     finaleTitle: 'Served hot, photographed in stillness',
     finaleTitleItalic: 'in stillness',
     finaleSub:
-      'Steam rises from the finished Vegetable Udon bowl before the dual-axis corridor opens into 121 plant-based studies.',
+      'Steam rises from the finished Vegetable Udon bowl before the dual-axis corridor opens into 88 plant-based studies.',
     finaleCta: '[ ENTER CORRIDOR ↓ ]',
     storiesMasthead: '[ FIELD NOTES // DAILY PLANT-BASED LIVING ]',
     storiesCount: '3 STORIES • WINTER ARCHIVE',
@@ -15727,11 +16054,29 @@ export const UI_COPY: Record<
     liveShotLabel: '[ LIVE SHOT ]',
     corridorMasthead: '[ STAGE 02 // DUAL-AXIS DISH CORRIDOR ]',
     corridorHint: 'SCROLL OR SELECT DISH TO INSPECT',
+    seasonStrips: {
+      spring: {
+        masthead: '[ SEASON 01 // SPRING DISH STRIP ]',
+        hint: 'SCROLL OR SELECT SPRING DISH',
+      },
+      summer: {
+        masthead: '[ SEASON 02 // SUMMER DISH STRIP ]',
+        hint: 'SCROLL OR SELECT SUMMER DISH',
+      },
+      autumn: {
+        masthead: '[ SEASON 03 // AUTUMN DISH STRIP ]',
+        hint: 'SCROLL OR SELECT AUTUMN DISH',
+      },
+      winter: {
+        masthead: '[ SEASON 04 // WINTER DISH STRIP ]',
+        hint: 'SCROLL OR SELECT WINTER DISH',
+      },
+    },
     viewRecipe: '[ VIEW RECIPE → ]',
     viewRecipeShort: '[ RECIPE → ]',
     activeLabel: 'ACTIVE',
     indexTriggerPrefix: 'INDEX',
-    indexDrawerTitle: '[ ARCHIVE INDEX // 121 PLANT-BASED STUDIES ]',
+    indexDrawerTitle: '[ ARCHIVE INDEX // 88 PLANT-BASED STUDIES ]',
     closeEsc: '[ CLOSE ESC ]',
     searchPlaceholder: 'SEARCH INGREDIENT OR CODE...',
     emptySearch: 'NO MATCHING STUDIES IN ARCHIVE',
@@ -15773,11 +16118,11 @@ export const UI_COPY: Record<
     storiesChapterHeadline: 'Nước lặng, rêu xanh và làn khói ấm',
     storiesChapterHeadlineItalic: 'rêu xanh',
     storiesChapterCue: '[ HẠ XUỐNG BỆ ĐÁ ↓ ]',
-    finaleTelemetry: '[ KHÚC DẠO ĐẦU // 121 NGHIÊN CỨU PHÍA TRƯỚC ↓ ]',
+    finaleTelemetry: '[ KHÚC DẠO ĐẦU // 88 NGHIÊN CỨU PHÍA TRƯỚC ↓ ]',
     finaleTitle: 'Dùng nóng, lưu giữ trong tĩnh lặng',
     finaleTitleItalic: 'tĩnh lặng',
     finaleSub:
-      'Làn khói mỏng bốc lên từ tô Mì Udon rau củ hoàn chỉnh trước khi mở ra hành lang 121 nghiên cứu ẩm thực thực vật.',
+      'Làn khói mỏng bốc lên từ tô Mì Udon rau củ hoàn chỉnh trước khi mở ra hành lang 88 nghiên cứu ẩm thực thực vật.',
     finaleCta: '[ VÀO HÀNH LANG ↓ ]',
     storiesMasthead: '[ GHI CHÉP // LỐI SỐNG THỰC VẬT HÀNG NGÀY ]',
     storiesCount: '3 BÀI VIẾT • LƯU TRỮ MÙA ĐÔNG',
@@ -15786,11 +16131,29 @@ export const UI_COPY: Record<
     liveShotLabel: '[ GHI HÌNH ]',
     corridorMasthead: '[ PHẦN 02 // HÀNH LANG MÓN ĂN ]',
     corridorHint: 'CHỌN MÓN HOẶC CUỘN ĐỂ XEM CHI TIẾT',
+    seasonStrips: {
+      spring: {
+        masthead: '[ MÙA 01 // DẢI MÓN MÙA XUÂN ]',
+        hint: 'CUỘN HOẶC CHỌN MÓN XUÂN',
+      },
+      summer: {
+        masthead: '[ MÙA 02 // DẢI MÓN MÙA HẠ ]',
+        hint: 'CUỘN HOẶC CHỌN MÓN HẠ',
+      },
+      autumn: {
+        masthead: '[ MÙA 03 // DẢI MÓN MÙA THU ]',
+        hint: 'CUỘN HOẶC CHỌN MÓN THU',
+      },
+      winter: {
+        masthead: '[ MÙA 04 // DẢI MÓN MÙA ĐÔNG ]',
+        hint: 'CUỘN HOẶC CHỌN MÓN ĐÔNG',
+      },
+    },
     viewRecipe: '[ XEM CÔNG THỨC → ]',
     viewRecipeShort: '[ CÔNG THỨC → ]',
     activeLabel: 'ĐANG XEM',
     indexTriggerPrefix: 'MỤC LỤC',
-    indexDrawerTitle: '[ MỤC LỤC // 121 NGHIÊN CỨU THỰC VẬT ]',
+    indexDrawerTitle: '[ MỤC LỤC // 88 NGHIÊN CỨU THỰC VẬT ]',
     closeEsc: '[ ĐÓNG ESC ]',
     searchPlaceholder: 'TÌM NGUYÊN LIỆU HOẶC MÃ MÓN...',
     emptySearch: 'KHÔNG TÌM THẤY MÓN PHÙ HỢP',
@@ -15832,11 +16195,11 @@ export const UI_COPY: Record<
     storiesChapterHeadline: '고요한 물결, 푸른 이끼와 따뜻한 김',
     storiesChapterHeadlineItalic: '푸른 이끼와',
     storiesChapterCue: '[ 석대 위로 안착 ↓ ]',
-    finaleTelemetry: '[ 아카이브 프렐류드 // 121개 연구 대기 중 ↓ ]',
+    finaleTelemetry: '[ 아카이브 프렐류드 // 88개 연구 대기 중 ↓ ]',
     finaleTitle: '따뜻한 김과 함께, 고요한 완성',
     finaleTitleItalic: '고요한 완성',
     finaleSub:
-      '완성된 채소 우동 위로 피어오르는 김이 121개 식물성 미식 아카이브로 이어집니다.',
+      '완성된 채소 우동 위로 피어오르는 김이 88개 식물성 미식 아카이브로 이어집니다.',
     finaleCta: '[ 코리도어 진입 ↓ ]',
     storiesMasthead: '[ 필드 노트 // 데일리 비건 라이프 ]',
     storiesCount: '3개 스토리 • 겨울 아카이브',
@@ -15845,11 +16208,29 @@ export const UI_COPY: Record<
     liveShotLabel: '[ 라이브 샷 ]',
     corridorMasthead: '[ 스테이지 02 // 디쉬 코리도어 ]',
     corridorHint: '스크롤하거나 요리를 선택해 확인하세요',
+    seasonStrips: {
+      spring: {
+        masthead: '[ 계절 01 // 봄 디시 스트립 ]',
+        hint: '스크롤하거나 봄 요리를 선택하세요',
+      },
+      summer: {
+        masthead: '[ 계절 02 // 여름 디시 스트립 ]',
+        hint: '스크롤하거나 여름 요리를 선택하세요',
+      },
+      autumn: {
+        masthead: '[ 계절 03 // 가을 디시 스트립 ]',
+        hint: '스크롤하거나 가을 요리를 선택하세요',
+      },
+      winter: {
+        masthead: '[ 계절 04 // 겨울 디시 스트립 ]',
+        hint: '스크롤하거나 겨울 요리를 선택하세요',
+      },
+    },
     viewRecipe: '[ 레시피 보기 → ]',
     viewRecipeShort: '[ 레시피 → ]',
     activeLabel: '선택됨',
     indexTriggerPrefix: '인덱스',
-    indexDrawerTitle: '[ 아카이브 인덱스 // 121개 식물성 연구 ]',
+    indexDrawerTitle: '[ 아카이브 인덱스 // 88개 식물성 연구 ]',
     closeEsc: '[ 닫기 ESC ]',
     searchPlaceholder: '재료 또는 코드 검색...',
     emptySearch: '검색 결과가 없습니다',
@@ -15871,3 +16252,384 @@ export const UI_COPY: Record<
     },
   },
 };
+
+========================================
+FILE: ./data/winter-calibration.ts
+========================================
+
+/**
+ * Winter Mulled Wine Pot & Linen Cloth normalized coordinate calibration.
+ * Measured directly via Python/Pillow + NumPy diff against:
+ * - public/images/mulled-wine.png (2720×1530, 16:9 RGBA reference composition)
+ * - public/images/winter-table/0..5-*.webp (1920×1080, exact 16:9 RGBA layers)
+ * - public/frames/wine_pouring_pot/frame_0001..0079.webp (960×1708, RGBA)
+ * - public/frames/ingredients_dropping_wine/frame_0001..0079.webp (960×1708, RGBA)
+ * - public/frames/cooking_pot_turntable/frame_0001..0079.webp (960×1708, RGBA)
+ */
+
+export const WINTER_CALIBRATION = {
+  hudHeaderHeightPx: 56,
+  minTopClearancePx: 14,
+  frame: {
+    width: 960,
+    height: 1708,
+  },
+  tableCanvas: {
+    width: 1920,
+    height: 1080,
+    aspect: 1920 / 1080, // 16:9
+  },
+  /** Target pot seating footprint on 1-linen-cloth.webp (exact 1:1 match to mulled-wine.png).
+   *  Measured via Python/Pillow + NCC using the FULL pot-with-handles bounding box on BOTH
+   *  mulled-wine.png (1920x1080: 472x314px at (659,340)->(1131,654)) and
+   *  cooking_pot_turntable/frame_0079.webp (960x1708: 685x455px at (188,921)->(872,1375)).
+   */
+  linenTarget: {
+    potCenterU: 0.4661,
+    potBottomV: 0.6056,
+    potBodyWidthRatio: 0.2458,
+    clothBbox: { uMin: 0.3279, uMax: 0.6066, vMin: 0.4235, vMax: 0.698 },
+  },
+  /** Best front-facing resting frame index inside cooking_pot_turntable (0..78). */
+  restingTurntableIndex: 78,
+  sequences: {
+    winePouring: {
+      frameCount: 79,
+      baseStart: { u: 0.5667, v: 0.8823 },
+      baseMid: { u: 0.5667, v: 0.8372 },
+      baseEnd: { u: 0.5635, v: 0.815 },
+      bodyWidthRatio: 0.4437,
+      topV: 0.15,
+    },
+    ingredientsDropping: {
+      frameCount: 79,
+      baseStart: { u: 0.5349, v: 0.9842 },
+      baseMid: { u: 0.5354, v: 0.9415 },
+      baseEnd: { u: 0.5437, v: 0.8952 },
+      bodyWidthRatio: 0.624,
+      topV: 0.02,
+    },
+    cookingTurntable: {
+      frameCount: 79,
+      baseStart: { u: 0.5245, v: 0.8829 },
+      baseMid: { u: 0.4948, v: 0.8355 },
+      baseEnd: { u: 0.5521, v: 0.805 },
+      bodyWidthRatio: 0.7833,
+      restingBodyWidthRatio: 0.7135,
+      rimV: 0.5544,
+    },
+  },
+} as const;
+
+export interface WinterPotAnchor {
+  act: 1 | 2 | 3;
+  sequence: 'wine_pouring_pot' | 'ingredients_dropping_wine' | 'cooking_pot_turntable';
+  localIndex: number;
+  unifiedIndex: number;
+  /** Normalized pot base center (u, v) in the 960×1708 frame. */
+  potU: number;
+  potV: number;
+  /** Normalized solid pot body width ratio in the 960×1708 frame. */
+  potBodyWidthRatio: number;
+  /** Normalized pot rim top v (for steam spawn coordinates). */
+  rimV: number;
+}
+
+export interface WinterTableRect {
+  drawW: number;
+  drawH: number;
+  offsetX: number;
+  offsetY: number;
+  mode: 'cover' | 'contain';
+}
+
+export interface WinterLandingSolution {
+  progress: number;
+  anchor: WinterPotAnchor;
+  table: WinterTableRect;
+  /** Exact screen-space landing point on 1-linen-cloth.webp. */
+  linenScreenX: number;
+  linenScreenY: number;
+  targetPotBodyScreenW: number;
+  /** Unscaled base frame draw box (960×1708) centered at viewport center. */
+  potDrawW: number;
+  potDrawH: number;
+  /** Exact landed transform (Act 2 end / Act 3) producing Δ = 0.00px. */
+  landScale: number;
+  landTx: number;
+  landTy: number;
+  /** Active blended transform (Act 1 solo hero -> Act 2 landing -> Act 3 locked). */
+  activeScale: number;
+  activeTx: number;
+  activeTy: number;
+  /** Residual alignment error in px when seated (target: 0.00px). */
+  deltaPx: number;
+  /** Elliptical contact shadow beneath the pot base on the linen cloth. */
+  shadowWidthPx: number;
+  shadowHeightPx: number;
+  /** Pot rim screen-space coordinates for Act 3 steam in WinterEmbersLayer. */
+  rimScreenX: number;
+  rimScreenY: number;
+  rimWidthPx: number;
+}
+
+function clamp01(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(1, Math.max(0, value));
+}
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = clamp01((x - edge0) / Math.max(0.0001, edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
+/** Piecewise linear interpolation across start (0), mid (0.5), end (1). */
+function lerp3(start: number, mid: number, end: number, t: number): number {
+  const ct = clamp01(t);
+  if (ct <= 0.5) return lerp(start, mid, ct * 2);
+  return lerp(mid, end, (ct - 0.5) * 2);
+}
+
+/**
+ * Computes the rendered 16:9 table layer box inside the viewport:
+ * - Desktop / landscape uses `object-cover` so the wooden table fills edge-to-edge cleanly.
+ * - Narrow mobile viewports use a gentle width-filling cover/contain blend centered on the
+ *   linen cloth & pot cluster so bottle, fruit, spices, and glasses stay readable.
+ */
+export function computeWinterTableRect(viewportW: number, viewportH: number): WinterTableRect {
+  const { aspect } = WINTER_CALIBRATION.tableCanvas;
+  const vpAspect = viewportW / Math.max(1, viewportH);
+
+  if (viewportW < 640) {
+    // Portrait mobile: keep the full table composition legible (~1.52× viewport width)
+    // centered cleanly over the fireplace/rain room without clipping the bottle or fruit.
+    const drawW = Math.max(viewportW * 1.48, viewportH * aspect * 0.62);
+    const drawH = drawW / aspect;
+    const offsetX = (viewportW - drawW) * 0.48;
+    const offsetY = viewportH * 0.52 - drawH * 0.55;
+    return { drawW, drawH, offsetX, offsetY, mode: 'contain' };
+  }
+
+  // Landscape / tablet / desktop: true object-cover matching the 16:9 reference canvas.
+  if (vpAspect >= aspect) {
+    const drawW = viewportW;
+    const drawH = drawW / aspect;
+    return { drawW, drawH, offsetX: 0, offsetY: (viewportH - drawH) * 0.5, mode: 'cover' };
+  }
+  const drawH = viewportH;
+  const drawW = drawH * aspect;
+  return { drawW, drawH, offsetX: (viewportW - drawW) * 0.5, offsetY: 0, mode: 'cover' };
+}
+
+/**
+ * Maps scroll progress p ∈ [0, 1] into the single unified 237-frame array:
+ * - Act 1 (0.00 -> 0.18): wine_pouring_pot (0..78)
+ * - Act 1 (0.18 -> 0.36): ingredients_dropping_wine (79..157)
+ * - Act 2 (0.36 -> 0.64): cooking_pot_turntable (158..236)
+ * - Act 3 (0.64 -> 1.00): locked on front-facing restingTurntableIndex (236)
+ */
+export function resolveWinterPotAnchor(progress: number): WinterPotAnchor {
+  const p = clamp01(progress);
+  const { winePouring, ingredientsDropping, cookingTurntable } = WINTER_CALIBRATION.sequences;
+  const pouringOffset = 0;
+  const droppingOffset = winePouring.frameCount; // 79
+  const turntableOffset = droppingOffset + ingredientsDropping.frameCount; // 158
+
+  if (p < 0.18) {
+    const t = p / 0.18;
+    const localIndex = Math.round(t * (winePouring.frameCount - 1));
+    const norm = localIndex / (winePouring.frameCount - 1);
+    return {
+      act: 1,
+      sequence: 'wine_pouring_pot',
+      localIndex,
+      unifiedIndex: pouringOffset + localIndex,
+      potU: lerp3(winePouring.baseStart.u, winePouring.baseMid.u, winePouring.baseEnd.u, norm),
+      potV: lerp3(winePouring.baseStart.v, winePouring.baseMid.v, winePouring.baseEnd.v, norm),
+      potBodyWidthRatio: winePouring.bodyWidthRatio,
+      rimV: 0.58,
+    };
+  }
+
+  if (p < 0.36) {
+    const t = (p - 0.18) / 0.18;
+    const localIndex = Math.round(t * (ingredientsDropping.frameCount - 1));
+    const norm = localIndex / (ingredientsDropping.frameCount - 1);
+    return {
+      act: 1,
+      sequence: 'ingredients_dropping_wine',
+      localIndex,
+      unifiedIndex: droppingOffset + localIndex,
+      potU: lerp3(
+        ingredientsDropping.baseStart.u,
+        ingredientsDropping.baseMid.u,
+        ingredientsDropping.baseEnd.u,
+        norm
+      ),
+      potV: lerp3(
+        ingredientsDropping.baseStart.v,
+        ingredientsDropping.baseMid.v,
+        ingredientsDropping.baseEnd.v,
+        norm
+      ),
+      potBodyWidthRatio: ingredientsDropping.bodyWidthRatio,
+      rimV: 0.59,
+    };
+  }
+
+  if (p < 0.64) {
+    const t = (p - 0.36) / 0.28;
+    const localIndex = Math.round(t * WINTER_CALIBRATION.restingTurntableIndex);
+    const norm = localIndex / (cookingTurntable.frameCount - 1);
+    return {
+      act: 2,
+      sequence: 'cooking_pot_turntable',
+      localIndex,
+      unifiedIndex: turntableOffset + localIndex,
+      potU: lerp3(
+        cookingTurntable.baseStart.u,
+        cookingTurntable.baseMid.u,
+        cookingTurntable.baseEnd.u,
+        norm
+      ),
+      potV: lerp3(
+        cookingTurntable.baseStart.v,
+        cookingTurntable.baseMid.v,
+        cookingTurntable.baseEnd.v,
+        norm
+      ),
+      potBodyWidthRatio: lerp(
+        cookingTurntable.bodyWidthRatio,
+        cookingTurntable.restingBodyWidthRatio,
+        norm
+      ),
+      rimV: lerp(0.62, cookingTurntable.rimV, norm),
+    };
+  }
+
+  // Act 3 (0.64 -> 1.00): hold settled front-facing turntable frame flush on the linen cloth.
+  const localIndex = WINTER_CALIBRATION.restingTurntableIndex;
+  return {
+    act: 3,
+    sequence: 'cooking_pot_turntable',
+    localIndex,
+    unifiedIndex: turntableOffset + localIndex,
+    potU: cookingTurntable.baseEnd.u,
+    potV: cookingTurntable.baseEnd.v,
+    potBodyWidthRatio: cookingTurntable.restingBodyWidthRatio,
+    rimV: cookingTurntable.rimV,
+  };
+}
+
+/**
+ * Closed-form viewport solver ensuring the rotating mulled-wine pot eases down from
+ * Act 1 solo Hero scale and lands flush (Δ = 0.00px) onto 1-linen-cloth.webp in Act 2–3.
+ */
+export function solveWinterLanding(
+  viewportW: number,
+  viewportH: number,
+  progress: number
+): WinterLandingSolution {
+  const p = clamp01(progress);
+  const { frame, linenTarget, hudHeaderHeightPx, minTopClearancePx } = WINTER_CALIBRATION;
+  const anchor = resolveWinterPotAnchor(p);
+  const table = computeWinterTableRect(viewportW, viewportH);
+  const isMobile = viewportW < 640;
+
+  const cx = viewportW * 0.5;
+  const cy = viewportH * 0.5;
+  const frameAspect = frame.width / frame.height; // 960 / 1708
+
+  // 1. Exact screen-space landing point on 1-linen-cloth.webp
+  const linenScreenX = table.offsetX + linenTarget.potCenterU * table.drawW;
+  const linenScreenY = table.offsetY + linenTarget.potBottomV * table.drawH;
+  const targetPotBodyScreenW = linenTarget.potBodyWidthRatio * table.drawW;
+
+  // 2. Reference unscaled frame box (960×1708) matching targetHero height comfortably
+  //    with generous headroom for the pouring wine bottle (Act 1).
+  const safeTop = hudHeaderHeightPx + minTopClearancePx;
+  const potDrawH = Math.max(360, Math.min(viewportH * (isMobile ? 0.84 : 0.94), viewportH - safeTop + 80));
+  const potDrawW = potDrawH * frameAspect;
+
+  // Base unshifted position of active frame's pot bottom (u, v) when centered at (cx, cy).
+  const baseLeft = cx - potDrawW * 0.5;
+  const baseTop = cy - potDrawH * 0.5;
+  const basePotX = baseLeft + anchor.potU * potDrawW;
+  const basePotY = baseTop + anchor.potV * potDrawH;
+
+  // 3. Exact landed scale & translate so pot bottom lands flush on (linenScreenX, linenScreenY)
+  //    with CSS transform: translate(-50%, -50%) translate3d(tx, ty, 0) scale(s)
+  //    where screenPos = center + (basePos - center) * s + (tx, ty)
+  const landScale = targetPotBodyScreenW / Math.max(1, anchor.potBodyWidthRatio * potDrawW);
+  const landTx = linenScreenX - (cx + (basePotX - cx) * landScale);
+  const landTy = linenScreenY - (cy + (basePotY - cy) * landScale);
+
+  // 4. Act 1 solo Hero scale & translate (centered cleanly, clear of HudHeader 56px + top telemetry & bottom copy)
+  // During Act 1a (0.00 -> 0.18), apply a subtle left bias + slight scale nudge so the tilted
+  // pouring bottle enters closer to the left framing edge (easing cleanly to 0 before 0.19).
+  const pourEdgeT = 1 - smoothstep(0.15, 0.19, p);
+  const heroPotScreenW = (isMobile
+    ? Math.min(viewportW * 0.52, 200)
+    : Math.min(viewportW * 0.25, 310)) * (1 + 0.06 * pourEdgeT);
+  const desiredSoloScale = heroPotScreenW / Math.max(1, anchor.potBodyWidthRatio * potDrawW);
+  const soloTopSafeY = hudHeaderHeightPx + (isMobile ? 44 : 46); // clears HudHeader + top telemetry row
+  const soloBaseTargetY = viewportH * (isMobile ? 0.69 : 0.74);
+  // Headroom clamp based on the full vertical span from tilted pouring bottle / highest falling spice down to pot base.
+  const soloSpanInFrame = Math.max(0.45, anchor.potV - 0.04);
+  const maxSoloScaleByHeight = Math.max(
+    0.35,
+    (soloBaseTargetY - soloTopSafeY) / Math.max(1, soloSpanInFrame * potDrawH)
+  );
+  const soloScale = Math.min(desiredSoloScale, maxSoloScaleByHeight);
+  const pourLeftBiasPx = pourEdgeT * (isMobile ? -viewportW * 0.045 : -viewportW * 0.032);
+  const soloTx = cx + pourLeftBiasPx - (cx + (basePotX - cx) * soloScale);
+  const soloTy = soloBaseTargetY - (cy + (basePotY - cy) * soloScale);
+
+  // 5. Smoothly blend Act 1 -> Act 2 landing across [0.36, 0.62]
+  const landBlend = smoothstep(0.36, 0.62, p);
+  const activeScale = lerp(soloScale, landScale, landBlend);
+  const activeTx = lerp(soloTx, landTx, landBlend);
+  const activeTy = lerp(soloTy, landTy, landBlend);
+
+  // Verify seated residual error (Δ = 0.00px when landBlend === 1)
+  const seatedX = cx + (basePotX - cx) * landScale + landTx;
+  const seatedY = cy + (basePotY - cy) * landScale + landTy;
+  const deltaPx = Math.hypot(seatedX - linenScreenX, seatedY - linenScreenY);
+
+  // Elliptical contact shadow directly beneath the pot base on the linen cloth
+  const shadowWidthPx = targetPotBodyScreenW * 1.06;
+  const shadowHeightPx = Math.max(14, targetPotBodyScreenW * 0.16);
+
+  // Pot rim screen coordinates for Act 3 rising steam
+  const baseRimY = baseTop + anchor.rimV * potDrawH;
+  const rimScreenX = cx + (basePotX - cx) * activeScale + activeTx;
+  const rimScreenY = cy + (baseRimY - cy) * activeScale + activeTy;
+  const rimWidthPx = targetPotBodyScreenW * 0.88;
+
+  return {
+    progress: p,
+    anchor,
+    table,
+    linenScreenX,
+    linenScreenY,
+    targetPotBodyScreenW,
+    potDrawW,
+    potDrawH,
+    landScale,
+    landTx,
+    landTy,
+    activeScale,
+    activeTx,
+    activeTy,
+    deltaPx,
+    shadowWidthPx,
+    shadowHeightPx,
+    rimScreenX,
+    rimScreenY,
+    rimWidthPx,
+  };
+}

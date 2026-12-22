@@ -14,38 +14,25 @@
 │   │   │   │   ├── 1.pack.gz
 │   │   │   │   ├── 2.pack.gz
 │   │   │   │   ├── 3.pack.gz
-│   │   │   │   ├── 4.pack.gz
-│   │   │   │   ├── 5.pack.gz
-│   │   │   │   ├── 6.pack.gz
-│   │   │   │   ├── 7.pack.gz
 │   │   │   │   ├── index.pack.gz
 │   │   │   │   └── index.pack.gz.old
+│   │   │   ├── client-development-fallback/
+│   │   │   │   ├── 0.pack.gz
+│   │   │   │   └── index.pack.gz
 │   │   │   ├── client-production/
 │   │   │   │   ├── 0.pack
-│   │   │   │   ├── 1.pack
-│   │   │   │   ├── 2.pack
-│   │   │   │   ├── 3.pack
-│   │   │   │   ├── 4.pack
-│   │   │   │   ├── index.pack
-│   │   │   │   └── index.pack.old
+│   │   │   │   └── index.pack
 │   │   │   ├── edge-server-production/
 │   │   │   │   ├── 0.pack
 │   │   │   │   └── index.pack
 │   │   │   ├── server-development/
 │   │   │   │   ├── 0.pack.gz
 │   │   │   │   ├── 1.pack.gz
-│   │   │   │   ├── 2.pack.gz
-│   │   │   │   ├── 3.pack.gz
-│   │   │   │   ├── 4.pack.gz
 │   │   │   │   ├── index.pack.gz
 │   │   │   │   └── index.pack.gz.old
 │   │   │   └── server-production/
 │   │   │       ├── 0.pack
-│   │   │       ├── 1.pack
-│   │   │       ├── 2.pack
-│   │   │       ├── 3.pack
-│   │   │       ├── index.pack
-│   │   │       └── index.pack.old
+│   │   │       └── index.pack
 │   │   ├── .previewinfo
 │   │   ├── .rscinfo
 │   │   ├── .tsbuildinfo
@@ -359,10 +346,15 @@
 │   │   │   ├── ff71da380fbe67dd-s.p.woff2
 │   │   │   └── fffa85415bc359ec-s.woff2
 │   │   └── webpack/
+│   │       ├── app/
+│   │       │   ├── layout.5d5a44a44e881ac0.hot-update.js
+│   │       │   └── layout.64d49b81bcba62f1.hot-update.js
+│   │       ├── 5d5a44a44e881ac0.webpack.hot-update.json
 │   │       ├── 633457081244afec._.hot-update.json
-│   │       ├── 71de66c54f2aab8a.webpack.hot-update.json
+│   │       ├── 64d49b81bcba62f1.webpack.hot-update.json
 │   │       ├── 8a4cde6c02a8cb98.webpack.hot-update.json
-│   │       ├── webpack.71de66c54f2aab8a.hot-update.js
+│   │       ├── webpack.5d5a44a44e881ac0.hot-update.js
+│   │       ├── webpack.64d49b81bcba62f1.hot-update.js
 │   │       └── webpack.8a4cde6c02a8cb98.hot-update.js
 │   ├── types/
 │   │   ├── app/
@@ -708,14 +700,37 @@
 │   │   │   └── frame_0159.webp
 │   │   └── frames_manifest.json
 │   ├── images/
+│   │   ├── black table/
+│   │   │   ├── d8e1bccc-ed9f-4caf-a570-b2b2e5abd82b.jpg
+│   │   │   └── d8e1bccc-ed9f-4caf-a570-b2b2e5abd82b.psd
+│   │   ├── table accesories/
+│   │   │   ├── da86401d-519e-4724-a50e-957682b3dfae.jpg
+│   │   │   └── da86401d-519e-4724-a50e-957682b3dfae.psd
+│   │   ├── autume meal.png
 │   │   ├── botanic garden.jpg
 │   │   ├── botanic_garden_BG.jpg
+│   │   ├── burlap-ribbon-roll-rustic-brown-fabric-texture.zip
+│   │   ├── cozy winter room-1.jpg
+│   │   ├── cozy winter room.jpg
 │   │   ├── DSCF3836.png
 │   │   ├── DSCF3836_1.jpg
 │   │   ├── DSCF3836_transparent motion.png
 │   │   ├── DSCF3836_transparent motion_1.jpg
 │   │   ├── DSCF3836_transparent motion_2.jpg
-│   │   └── lush-greenery-tropical-plants.png
+│   │   ├── DSCF5915.jpg
+│   │   ├── DSCF5915_1.jpg
+│   │   ├── full moon large.jpg
+│   │   ├── full table autume.jpg
+│   │   ├── Herbal garden.png
+│   │   ├── Herbal garden_L.png
+│   │   ├── Herbal garden_R.png
+│   │   ├── lush-greenery-tropical-plants.png
+│   │   ├── moon night.jpg
+│   │   ├── mossy_rock_island.jpg
+│   │   ├── persimmon.png
+│   │   ├── table.jpg
+│   │   ├── table.png
+│   │   └── Vegan_bowl_fly.jpg
 │   ├── instagram-new_normal_vegan_lala-2026-12-19-vdvVwGbK/
 │   │   ├── media/
 │   │   │   ├── archived_posts/
@@ -1635,7 +1650,8 @@
 │   │   │   │   │   ├── 17912219003753447.mp4
 │   │   │   │   │   ├── 18003771133704198.srt
 │   │   │   │   │   ├── 18016365583580420.mp4
-│   │   │   │   │   └── 18219557122214489.mp4
+│   │   │   │   │   ├── 18219557122214489.mp4
+│   │   │   │   │   └── mulled-wine.mp4
 │   │   │   │   ├── 202306/
 │   │   │   │   │   ├── 17876620220912882.mp4
 │   │   │   │   │   ├── 17956458230447617.srt
@@ -1879,14 +1895,30 @@
 │   │           ├── reels.json
 │   │           └── stories.json
 │   ├── scripts/
+│   │   ├── build_autumn_manifest.py
 │   │   ├── build_scroll_frames.py
+│   │   ├── build_summer_manifest.py
+│   │   ├── build_winter_manifest.py
+│   │   ├── filter_black_bg_dishes.py
+│   │   ├── generate_summer_callouts.py
 │   │   └── generate_udon_callouts.py
 │   └── videos/
 │       ├── 360 motion loop.mp4
+│       ├── Camera_orbiting_mossy_rock_island.mp4
+│       ├── Camera_pulling_back_from_herb_fd2c44e2_1080p.mp4
+│       ├── Cooking_pot_rotating_on_turntable_23c22fb0_1080p.mp4
 │       ├── falling motion.mp4
 │       ├── falling motion_1.mp4
 │       ├── Food_dropping_into_bowl.mp4
-│       └── motion_end.mov
+│       ├── Ingredients_dropping_into_ceramic_bow.mp4
+│       ├── Ingredients_dropping_into_wine_b221ae21_1080p.mp4
+│       ├── Ingredients_falling_into_ceramic…_da1ea1f1_1080p.mp4
+│       ├── motion_end.mov
+│       ├── Objects_settling_on_wooden_pedes…_865bc838_1080p.mp4
+│       ├── Rain_falling_and_fire_burning_0262372c.mp4
+│       ├── Vegan_bowl_turntable_rotation.mov
+│       ├── Vegan_bowl_turntable_rotation_long.mp4
+│       └── Wine_pouring_into_cooking_pot_6da1d72b_1080p.mp4
 ├── components/
 │   ├── capital/
 │   │   ├── AlphaSequenceCanvas.tsx
@@ -1901,8 +1933,27 @@
 │   │   ├── CornerBracketFrame.tsx
 │   │   ├── LocalizedTitle.tsx
 │   │   ├── ScrollPartingHeadline.tsx
+│   │   ├── SeasonalChamber.tsx
+│   │   ├── SeasonalDishStrip.tsx
 │   │   ├── TelemetryTag.tsx
 │   │   └── VignetteMedia.tsx
+│   ├── seasons/
+│   │   ├── autumn/
+│   │   │   ├── AutumnFireflies.tsx
+│   │   │   ├── AutumnMistLayer.tsx
+│   │   │   └── AutumnSeason.tsx
+│   │   ├── spring/
+│   │   │   ├── CanopyGateIntro.tsx
+│   │   │   ├── CanopyMistLayer.tsx
+│   │   │   └── SpringSeason.tsx
+│   │   ├── summer/
+│   │   │   ├── SummerBokehLayer.tsx
+│   │   │   ├── SummerCalloutOverlay.tsx
+│   │   │   ├── SummerPedestalDebugOverlay.tsx
+│   │   │   └── SummerSeason.tsx
+│   │   └── winter/
+│   │       ├── WinterEmbersLayer.tsx
+│   │       └── WinterSeason.tsx
 │   ├── stages/
 │   │   ├── BotanicParallaxBackdrop.tsx
 │   │   ├── CanopyGateIntro.tsx
@@ -1920,6 +1971,7 @@
 │   │   └── UdonScrollJourney.tsx
 │   └── BotanicalNoirApp.tsx
 ├── data/
+│   ├── black_bg_audit.json
 │   ├── dish_caption_mapping.json
 │   ├── dishes.json
 │   ├── dishes.r2-ready.json
@@ -1928,7 +1980,9 @@
 │   ├── r2-media-index.json
 │   ├── stories-media.r2-ready.json
 │   ├── stories.sample.json
-│   └── ui-copy.ts
+│   ├── summer-calibration.ts
+│   ├── ui-copy.ts
+│   └── winter-calibration.ts
 ├── design/
 │   ├── NEW_NORMAL_VEGAN___Botanical_Noir.html
 │   ├── NEW_NORMAL_VEGAN___Mobile.html
@@ -1936,6 +1990,7 @@
 ├── hooks/
 │   └── use-mobile.ts
 ├── lib/
+│   ├── season-resolver.ts
 │   └── utils.ts
 ├── notebooklm_export/
 │   ├── app.txt
@@ -1947,6 +2002,7 @@
 │   ├── components_debug.txt
 │   ├── components_drawers.txt
 │   ├── components_primitives.txt
+│   ├── components_seasons.txt
 │   ├── components_stages.txt
 │   ├── data.txt
 │   ├── hooks.txt
@@ -1955,12 +2011,100 @@
 │   ├── root.txt
 │   ├── schemas.txt
 │   ├── scripts.txt
+│   ├── src_components.txt
 │   ├── src_sub_assemblies.txt
 │   ├── store.txt
 │   ├── theme.txt
 │   └── types.txt
 ├── public/
 │   ├── frames/
+│   │   ├── cooking_pot_turntable/
+│   │   │   ├── frame_0001.webp
+│   │   │   ├── frame_0002.webp
+│   │   │   ├── frame_0003.webp
+│   │   │   ├── frame_0004.webp
+│   │   │   ├── frame_0005.webp
+│   │   │   ├── frame_0006.webp
+│   │   │   ├── frame_0007.webp
+│   │   │   ├── frame_0008.webp
+│   │   │   ├── frame_0009.webp
+│   │   │   ├── frame_0010.webp
+│   │   │   ├── frame_0011.webp
+│   │   │   ├── frame_0012.webp
+│   │   │   ├── frame_0013.webp
+│   │   │   ├── frame_0014.webp
+│   │   │   ├── frame_0015.webp
+│   │   │   ├── frame_0016.webp
+│   │   │   ├── frame_0017.webp
+│   │   │   ├── frame_0018.webp
+│   │   │   ├── frame_0019.webp
+│   │   │   ├── frame_0020.webp
+│   │   │   ├── frame_0021.webp
+│   │   │   ├── frame_0022.webp
+│   │   │   ├── frame_0023.webp
+│   │   │   ├── frame_0024.webp
+│   │   │   ├── frame_0025.webp
+│   │   │   ├── frame_0026.webp
+│   │   │   ├── frame_0027.webp
+│   │   │   ├── frame_0028.webp
+│   │   │   ├── frame_0029.webp
+│   │   │   ├── frame_0030.webp
+│   │   │   ├── frame_0031.webp
+│   │   │   ├── frame_0032.webp
+│   │   │   ├── frame_0033.webp
+│   │   │   ├── frame_0034.webp
+│   │   │   ├── frame_0035.webp
+│   │   │   ├── frame_0036.webp
+│   │   │   ├── frame_0037.webp
+│   │   │   ├── frame_0038.webp
+│   │   │   ├── frame_0039.webp
+│   │   │   ├── frame_0040.webp
+│   │   │   ├── frame_0041.webp
+│   │   │   ├── frame_0042.webp
+│   │   │   ├── frame_0043.webp
+│   │   │   ├── frame_0044.webp
+│   │   │   ├── frame_0045.webp
+│   │   │   ├── frame_0046.webp
+│   │   │   ├── frame_0047.webp
+│   │   │   ├── frame_0048.webp
+│   │   │   ├── frame_0049.webp
+│   │   │   ├── frame_0050.webp
+│   │   │   ├── frame_0051.webp
+│   │   │   ├── frame_0052.webp
+│   │   │   ├── frame_0053.webp
+│   │   │   ├── frame_0054.webp
+│   │   │   ├── frame_0055.af
+│   │   │   ├── frame_0055.webp
+│   │   │   ├── frame_0056.webp
+│   │   │   ├── frame_0057.webp
+│   │   │   ├── frame_0058.af
+│   │   │   ├── frame_0058.webp
+│   │   │   ├── frame_0059.af
+│   │   │   ├── frame_0059.webp
+│   │   │   ├── frame_0060.webp
+│   │   │   ├── frame_0061.af
+│   │   │   ├── frame_0061.webp
+│   │   │   ├── frame_0062.webp
+│   │   │   ├── frame_0063.webp
+│   │   │   ├── frame_0064.af
+│   │   │   ├── frame_0064.webp
+│   │   │   ├── frame_0065.webp
+│   │   │   ├── frame_0066.webp
+│   │   │   ├── frame_0067.af
+│   │   │   ├── frame_0067.webp
+│   │   │   ├── frame_0068.webp
+│   │   │   ├── frame_0069.webp
+│   │   │   ├── frame_0070.af
+│   │   │   ├── frame_0070.webp
+│   │   │   ├── frame_0071.webp
+│   │   │   ├── frame_0072.webp
+│   │   │   ├── frame_0073.webp
+│   │   │   ├── frame_0074.webp
+│   │   │   ├── frame_0075.webp
+│   │   │   ├── frame_0076.webp
+│   │   │   ├── frame_0077.webp
+│   │   │   ├── frame_0078.webp
+│   │   │   └── frame_0079.webp
 │   │   ├── falling/
 │   │   │   ├── frame_0001.webp
 │   │   │   ├── frame_0002.webp
@@ -2185,6 +2329,171 @@
 │   │   │   ├── frame_0061.webp
 │   │   │   ├── frame_0062.webp
 │   │   │   └── frame_0063.webp
+│   │   ├── ingredients_dropping/
+│   │   │   ├── frame_0001.webp
+│   │   │   ├── frame_0002.webp
+│   │   │   ├── frame_0003.webp
+│   │   │   ├── frame_0004.webp
+│   │   │   ├── frame_0005.webp
+│   │   │   ├── frame_0006.webp
+│   │   │   ├── frame_0007.webp
+│   │   │   ├── frame_0008.webp
+│   │   │   ├── frame_0009.webp
+│   │   │   ├── frame_0010.webp
+│   │   │   ├── frame_0011.webp
+│   │   │   ├── frame_0012.webp
+│   │   │   ├── frame_0013.webp
+│   │   │   ├── frame_0014.webp
+│   │   │   ├── frame_0015.webp
+│   │   │   ├── frame_0016.webp
+│   │   │   ├── frame_0017.webp
+│   │   │   ├── frame_0018.webp
+│   │   │   ├── frame_0019.webp
+│   │   │   ├── frame_0020.webp
+│   │   │   ├── frame_0021.webp
+│   │   │   ├── frame_0022.webp
+│   │   │   ├── frame_0023.webp
+│   │   │   ├── frame_0024.webp
+│   │   │   ├── frame_0025.webp
+│   │   │   ├── frame_0026.webp
+│   │   │   ├── frame_0027.webp
+│   │   │   ├── frame_0028.webp
+│   │   │   ├── frame_0029.webp
+│   │   │   ├── frame_0030.webp
+│   │   │   ├── frame_0031.webp
+│   │   │   ├── frame_0032.webp
+│   │   │   ├── frame_0033.webp
+│   │   │   ├── frame_0034.webp
+│   │   │   ├── frame_0035.webp
+│   │   │   ├── frame_0036.webp
+│   │   │   ├── frame_0037.webp
+│   │   │   ├── frame_0038.webp
+│   │   │   ├── frame_0039.webp
+│   │   │   ├── frame_0040.webp
+│   │   │   ├── frame_0041.af
+│   │   │   ├── frame_0041.webp
+│   │   │   ├── frame_0042.af
+│   │   │   ├── frame_0042.webp
+│   │   │   ├── frame_0043.webp
+│   │   │   ├── frame_0044.af
+│   │   │   ├── frame_0044.webp
+│   │   │   ├── frame_0045.af
+│   │   │   ├── frame_0045.webp
+│   │   │   ├── frame_0046.af
+│   │   │   ├── frame_0046.webp
+│   │   │   ├── frame_0047.af
+│   │   │   ├── frame_0047.webp
+│   │   │   ├── frame_0048.af
+│   │   │   ├── frame_0048.webp
+│   │   │   ├── frame_0049.webp
+│   │   │   ├── frame_0050.af
+│   │   │   ├── frame_0050.webp
+│   │   │   ├── frame_0051.af
+│   │   │   ├── frame_0051.webp
+│   │   │   ├── frame_0052.af
+│   │   │   ├── frame_0052.webp
+│   │   │   ├── frame_0053.af
+│   │   │   ├── frame_0053.webp
+│   │   │   ├── frame_0054.af
+│   │   │   ├── frame_0054.webp
+│   │   │   ├── frame_0055.af
+│   │   │   ├── frame_0055.webp
+│   │   │   ├── frame_0056.af
+│   │   │   ├── frame_0056.webp
+│   │   │   ├── frame_0057.af
+│   │   │   ├── frame_0057.webp
+│   │   │   ├── frame_0058.af
+│   │   │   ├── frame_0058.webp
+│   │   │   ├── frame_0059.af
+│   │   │   ├── frame_0059.webp
+│   │   │   ├── frame_0060.af
+│   │   │   ├── frame_0060.webp
+│   │   │   ├── frame_0061.af
+│   │   │   ├── frame_0061.webp
+│   │   │   ├── frame_0062.af
+│   │   │   ├── frame_0062.webp
+│   │   │   ├── frame_0063.af
+│   │   │   └── frame_0063.webp
+│   │   ├── ingredients_dropping_wine/
+│   │   │   ├── frame_0001.webp
+│   │   │   ├── frame_0002.webp
+│   │   │   ├── frame_0003.webp
+│   │   │   ├── frame_0004.webp
+│   │   │   ├── frame_0005.webp
+│   │   │   ├── frame_0006.webp
+│   │   │   ├── frame_0007.webp
+│   │   │   ├── frame_0008.webp
+│   │   │   ├── frame_0009.webp
+│   │   │   ├── frame_0010.webp
+│   │   │   ├── frame_0011.webp
+│   │   │   ├── frame_0012.webp
+│   │   │   ├── frame_0013.webp
+│   │   │   ├── frame_0014.webp
+│   │   │   ├── frame_0015.webp
+│   │   │   ├── frame_0016.webp
+│   │   │   ├── frame_0017.webp
+│   │   │   ├── frame_0018.webp
+│   │   │   ├── frame_0019.webp
+│   │   │   ├── frame_0020.webp
+│   │   │   ├── frame_0021.webp
+│   │   │   ├── frame_0022.webp
+│   │   │   ├── frame_0023.webp
+│   │   │   ├── frame_0024.webp
+│   │   │   ├── frame_0025.webp
+│   │   │   ├── frame_0026.webp
+│   │   │   ├── frame_0027.webp
+│   │   │   ├── frame_0028.webp
+│   │   │   ├── frame_0029.webp
+│   │   │   ├── frame_0030.webp
+│   │   │   ├── frame_0031.webp
+│   │   │   ├── frame_0032.webp
+│   │   │   ├── frame_0033.webp
+│   │   │   ├── frame_0034.webp
+│   │   │   ├── frame_0035.webp
+│   │   │   ├── frame_0036.webp
+│   │   │   ├── frame_0037.webp
+│   │   │   ├── frame_0038.webp
+│   │   │   ├── frame_0039.webp
+│   │   │   ├── frame_0040.webp
+│   │   │   ├── frame_0041.webp
+│   │   │   ├── frame_0042.webp
+│   │   │   ├── frame_0043.webp
+│   │   │   ├── frame_0044.webp
+│   │   │   ├── frame_0045.webp
+│   │   │   ├── frame_0046.webp
+│   │   │   ├── frame_0047.webp
+│   │   │   ├── frame_0048.webp
+│   │   │   ├── frame_0049.webp
+│   │   │   ├── frame_0050.webp
+│   │   │   ├── frame_0051.webp
+│   │   │   ├── frame_0052.webp
+│   │   │   ├── frame_0053.webp
+│   │   │   ├── frame_0054.webp
+│   │   │   ├── frame_0055.webp
+│   │   │   ├── frame_0056.webp
+│   │   │   ├── frame_0057.webp
+│   │   │   ├── frame_0058.webp
+│   │   │   ├── frame_0059.webp
+│   │   │   ├── frame_0060.webp
+│   │   │   ├── frame_0061.webp
+│   │   │   ├── frame_0062.webp
+│   │   │   ├── frame_0063.webp
+│   │   │   ├── frame_0064.webp
+│   │   │   ├── frame_0065.webp
+│   │   │   ├── frame_0066.webp
+│   │   │   ├── frame_0067.webp
+│   │   │   ├── frame_0068.webp
+│   │   │   ├── frame_0069.webp
+│   │   │   ├── frame_0070.webp
+│   │   │   ├── frame_0071.webp
+│   │   │   ├── frame_0072.webp
+│   │   │   ├── frame_0073.webp
+│   │   │   ├── frame_0074.webp
+│   │   │   ├── frame_0075.webp
+│   │   │   ├── frame_0076.webp
+│   │   │   ├── frame_0077.webp
+│   │   │   ├── frame_0078.webp
+│   │   │   └── frame_0079.webp
 │   │   ├── loop_360/
 │   │   │   ├── frame_0001.webp
 │   │   │   ├── frame_0002.webp
@@ -2345,6 +2654,70 @@
 │   │   │   ├── frame_0157.webp
 │   │   │   ├── frame_0158.webp
 │   │   │   └── frame_0159.webp
+│   │   ├── mossy_rock_island/
+│   │   │   ├── frame_0001.webp
+│   │   │   ├── frame_0002.webp
+│   │   │   ├── frame_0003.webp
+│   │   │   ├── frame_0004.webp
+│   │   │   ├── frame_0005.webp
+│   │   │   ├── frame_0006.webp
+│   │   │   ├── frame_0007.webp
+│   │   │   ├── frame_0008.webp
+│   │   │   ├── frame_0009.webp
+│   │   │   ├── frame_0010.webp
+│   │   │   ├── frame_0011.webp
+│   │   │   ├── frame_0012.webp
+│   │   │   ├── frame_0013.webp
+│   │   │   ├── frame_0014.webp
+│   │   │   ├── frame_0015.webp
+│   │   │   ├── frame_0016.webp
+│   │   │   ├── frame_0017.webp
+│   │   │   ├── frame_0018.webp
+│   │   │   ├── frame_0019.webp
+│   │   │   ├── frame_0020.webp
+│   │   │   ├── frame_0021.webp
+│   │   │   ├── frame_0022.webp
+│   │   │   ├── frame_0023.webp
+│   │   │   ├── frame_0024.webp
+│   │   │   ├── frame_0025.webp
+│   │   │   ├── frame_0026.webp
+│   │   │   ├── frame_0027.webp
+│   │   │   ├── frame_0028.webp
+│   │   │   ├── frame_0029.webp
+│   │   │   ├── frame_0030.webp
+│   │   │   ├── frame_0031.webp
+│   │   │   ├── frame_0032.webp
+│   │   │   ├── frame_0033.webp
+│   │   │   ├── frame_0034.webp
+│   │   │   ├── frame_0035.webp
+│   │   │   ├── frame_0036.webp
+│   │   │   ├── frame_0037.webp
+│   │   │   ├── frame_0038.webp
+│   │   │   ├── frame_0039.webp
+│   │   │   ├── frame_0040.webp
+│   │   │   ├── frame_0041.webp
+│   │   │   ├── frame_0042.webp
+│   │   │   ├── frame_0043.webp
+│   │   │   ├── frame_0044.webp
+│   │   │   ├── frame_0045.webp
+│   │   │   ├── frame_0046.webp
+│   │   │   ├── frame_0047.webp
+│   │   │   ├── frame_0048.webp
+│   │   │   ├── frame_0049.webp
+│   │   │   ├── frame_0050.webp
+│   │   │   ├── frame_0051.webp
+│   │   │   ├── frame_0052.webp
+│   │   │   ├── frame_0053.webp
+│   │   │   ├── frame_0054.webp
+│   │   │   ├── frame_0055.webp
+│   │   │   ├── frame_0056.webp
+│   │   │   ├── frame_0057.webp
+│   │   │   ├── frame_0058.webp
+│   │   │   ├── frame_0059.webp
+│   │   │   ├── frame_0060.webp
+│   │   │   ├── frame_0061.webp
+│   │   │   ├── frame_0062.webp
+│   │   │   └── frame_0063.webp
 │   │   ├── motion_end/
 │   │   │   ├── frame_0001.webp
 │   │   │   ├── frame_0002.webp
@@ -2434,14 +2807,288 @@
 │   │   │   ├── frame_0086.webp
 │   │   │   ├── frame_0087.webp
 │   │   │   └── frame_0088.webp
+│   │   ├── vegan_bowl_turntable/
+│   │   │   ├── frame_0001.webp
+│   │   │   ├── frame_0002.webp
+│   │   │   ├── frame_0003.webp
+│   │   │   ├── frame_0004.webp
+│   │   │   ├── frame_0005.webp
+│   │   │   ├── frame_0006.webp
+│   │   │   ├── frame_0007.webp
+│   │   │   ├── frame_0008.webp
+│   │   │   ├── frame_0009.webp
+│   │   │   ├── frame_0010.webp
+│   │   │   ├── frame_0011.webp
+│   │   │   ├── frame_0012.webp
+│   │   │   ├── frame_0013.webp
+│   │   │   ├── frame_0014.webp
+│   │   │   ├── frame_0015.webp
+│   │   │   ├── frame_0016.webp
+│   │   │   ├── frame_0017.webp
+│   │   │   ├── frame_0018.webp
+│   │   │   ├── frame_0019.webp
+│   │   │   ├── frame_0020.webp
+│   │   │   ├── frame_0021.webp
+│   │   │   ├── frame_0022.webp
+│   │   │   ├── frame_0023.webp
+│   │   │   ├── frame_0024.webp
+│   │   │   ├── frame_0025.webp
+│   │   │   ├── frame_0026.webp
+│   │   │   ├── frame_0027.webp
+│   │   │   ├── frame_0028.webp
+│   │   │   ├── frame_0029.webp
+│   │   │   ├── frame_0030.webp
+│   │   │   ├── frame_0031.webp
+│   │   │   ├── frame_0032.webp
+│   │   │   ├── frame_0033.webp
+│   │   │   ├── frame_0034.webp
+│   │   │   ├── frame_0035.webp
+│   │   │   ├── frame_0036.webp
+│   │   │   ├── frame_0037.webp
+│   │   │   ├── frame_0038.webp
+│   │   │   ├── frame_0039.webp
+│   │   │   ├── frame_0040.webp
+│   │   │   ├── frame_0041.webp
+│   │   │   ├── frame_0042.webp
+│   │   │   ├── frame_0043.webp
+│   │   │   ├── frame_0044.webp
+│   │   │   ├── frame_0045.webp
+│   │   │   ├── frame_0046.webp
+│   │   │   ├── frame_0047.webp
+│   │   │   ├── frame_0048.webp
+│   │   │   ├── frame_0049.webp
+│   │   │   ├── frame_0050.webp
+│   │   │   ├── frame_0051.webp
+│   │   │   ├── frame_0052.webp
+│   │   │   ├── frame_0053.webp
+│   │   │   ├── frame_0054.webp
+│   │   │   ├── frame_0055.webp
+│   │   │   ├── frame_0056.webp
+│   │   │   ├── frame_0057.webp
+│   │   │   ├── frame_0058.webp
+│   │   │   ├── frame_0059.webp
+│   │   │   ├── frame_0060.webp
+│   │   │   ├── frame_0061.webp
+│   │   │   ├── frame_0062.webp
+│   │   │   └── frame_0063.webp
+│   │   ├── wine_pouring_pot/
+│   │   │   ├── frame_0001.webp
+│   │   │   ├── frame_0002.webp
+│   │   │   ├── frame_0003.webp
+│   │   │   ├── frame_0004.webp
+│   │   │   ├── frame_0005.webp
+│   │   │   ├── frame_0006.webp
+│   │   │   ├── frame_0007.webp
+│   │   │   ├── frame_0008.webp
+│   │   │   ├── frame_0009.webp
+│   │   │   ├── frame_0010.webp
+│   │   │   ├── frame_0011.webp
+│   │   │   ├── frame_0012.webp
+│   │   │   ├── frame_0013.webp
+│   │   │   ├── frame_0014.webp
+│   │   │   ├── frame_0015.webp
+│   │   │   ├── frame_0016.webp
+│   │   │   ├── frame_0017.webp
+│   │   │   ├── frame_0018.webp
+│   │   │   ├── frame_0019.webp
+│   │   │   ├── frame_0020.webp
+│   │   │   ├── frame_0021.webp
+│   │   │   ├── frame_0022.webp
+│   │   │   ├── frame_0023.webp
+│   │   │   ├── frame_0024.webp
+│   │   │   ├── frame_0025.webp
+│   │   │   ├── frame_0026.webp
+│   │   │   ├── frame_0027.webp
+│   │   │   ├── frame_0028.webp
+│   │   │   ├── frame_0029.webp
+│   │   │   ├── frame_0030.webp
+│   │   │   ├── frame_0031.webp
+│   │   │   ├── frame_0032.webp
+│   │   │   ├── frame_0033.webp
+│   │   │   ├── frame_0034.webp
+│   │   │   ├── frame_0035.webp
+│   │   │   ├── frame_0036.webp
+│   │   │   ├── frame_0037.webp
+│   │   │   ├── frame_0038.webp
+│   │   │   ├── frame_0039.webp
+│   │   │   ├── frame_0040.webp
+│   │   │   ├── frame_0041.webp
+│   │   │   ├── frame_0042.webp
+│   │   │   ├── frame_0043.webp
+│   │   │   ├── frame_0044.webp
+│   │   │   ├── frame_0045.webp
+│   │   │   ├── frame_0046.webp
+│   │   │   ├── frame_0047.webp
+│   │   │   ├── frame_0048.webp
+│   │   │   ├── frame_0049.webp
+│   │   │   ├── frame_0050.webp
+│   │   │   ├── frame_0051.webp
+│   │   │   ├── frame_0052.webp
+│   │   │   ├── frame_0053.webp
+│   │   │   ├── frame_0054.webp
+│   │   │   ├── frame_0055.webp
+│   │   │   ├── frame_0056.webp
+│   │   │   ├── frame_0057.webp
+│   │   │   ├── frame_0058.webp
+│   │   │   ├── frame_0059.webp
+│   │   │   ├── frame_0060.webp
+│   │   │   ├── frame_0061.webp
+│   │   │   ├── frame_0062.webp
+│   │   │   ├── frame_0063.webp
+│   │   │   ├── frame_0064.webp
+│   │   │   ├── frame_0065.webp
+│   │   │   ├── frame_0066.webp
+│   │   │   ├── frame_0067.webp
+│   │   │   ├── frame_0068.webp
+│   │   │   ├── frame_0069.webp
+│   │   │   ├── frame_0070.webp
+│   │   │   ├── frame_0071.webp
+│   │   │   ├── frame_0072.webp
+│   │   │   ├── frame_0073.webp
+│   │   │   ├── frame_0074.webp
+│   │   │   ├── frame_0075.webp
+│   │   │   ├── frame_0076.webp
+│   │   │   ├── frame_0077.webp
+│   │   │   ├── frame_0078.webp
+│   │   │   └── frame_0079.webp
+│   │   ├── wooden_pedestal/
+│   │   │   ├── frame_0001.webp
+│   │   │   ├── frame_0002.webp
+│   │   │   ├── frame_0003.webp
+│   │   │   ├── frame_0004.webp
+│   │   │   ├── frame_0005.webp
+│   │   │   ├── frame_0006.webp
+│   │   │   ├── frame_0007.webp
+│   │   │   ├── frame_0008.webp
+│   │   │   ├── frame_0009.webp
+│   │   │   ├── frame_0010.webp
+│   │   │   ├── frame_0011.webp
+│   │   │   ├── frame_0012.webp
+│   │   │   ├── frame_0013.webp
+│   │   │   ├── frame_0014.webp
+│   │   │   ├── frame_0015.webp
+│   │   │   ├── frame_0016.webp
+│   │   │   ├── frame_0017.webp
+│   │   │   ├── frame_0018.webp
+│   │   │   ├── frame_0019.webp
+│   │   │   ├── frame_0020.webp
+│   │   │   ├── frame_0021.webp
+│   │   │   ├── frame_0022.webp
+│   │   │   ├── frame_0023.webp
+│   │   │   ├── frame_0024.webp
+│   │   │   ├── frame_0025.webp
+│   │   │   ├── frame_0026.webp
+│   │   │   ├── frame_0027.webp
+│   │   │   ├── frame_0028.webp
+│   │   │   ├── frame_0029.webp
+│   │   │   ├── frame_0030.webp
+│   │   │   ├── frame_0031.webp
+│   │   │   ├── frame_0032.webp
+│   │   │   ├── frame_0033.webp
+│   │   │   ├── frame_0034.webp
+│   │   │   ├── frame_0035.webp
+│   │   │   ├── frame_0036.webp
+│   │   │   ├── frame_0037.webp
+│   │   │   ├── frame_0038.webp
+│   │   │   ├── frame_0039.webp
+│   │   │   ├── frame_0040.webp
+│   │   │   ├── frame_0041.webp
+│   │   │   ├── frame_0042.webp
+│   │   │   ├── frame_0043.webp
+│   │   │   ├── frame_0044.webp
+│   │   │   ├── frame_0045.webp
+│   │   │   ├── frame_0046.webp
+│   │   │   ├── frame_0047.webp
+│   │   │   ├── frame_0048.webp
+│   │   │   ├── frame_0049.webp
+│   │   │   ├── frame_0050.webp
+│   │   │   ├── frame_0051.webp
+│   │   │   ├── frame_0052.webp
+│   │   │   ├── frame_0053.webp
+│   │   │   ├── frame_0054.webp
+│   │   │   ├── frame_0055.webp
+│   │   │   ├── frame_0056.webp
+│   │   │   ├── frame_0057.webp
+│   │   │   ├── frame_0058.webp
+│   │   │   ├── frame_0059.webp
+│   │   │   ├── frame_0060.webp
+│   │   │   ├── frame_0061.webp
+│   │   │   ├── frame_0062.webp
+│   │   │   └── frame_0063.webp
+│   │   ├── autumn_manifest.json
 │   │   ├── frames_manifest.json
-│   │   └── udon_callouts.json
+│   │   ├── summer_callouts.json
+│   │   ├── summer_manifest.json
+│   │   ├── udon_callouts.json
+│   │   └── winter_manifest.json
 │   ├── images/
+│   │   ├── autume list/
+│   │   │   ├── beetroot spaghetti/
+│   │   │   │   ├── 17956892840539689.jpg
+│   │   │   │   ├── 17986736747029498.jpg
+│   │   │   │   ├── 18174768676285889.jpg
+│   │   │   │   └── 18190310182265690.jpg
+│   │   │   ├── butterfly pea flower noodles with vegetable broth/
+│   │   │   │   ├── 17867854625993291.jpg
+│   │   │   │   ├── 17984516261242447.jpg
+│   │   │   │   ├── 17996244410224842.jpg
+│   │   │   │   └── 18385180261039201.jpg
+│   │   │   └── persimmon salad/
+│   │   │       ├── 17912711807854625.jpg
+│   │   │       ├── 18004323455219340.jpg
+│   │   │       ├── 18009398441498749.jpg
+│   │   │       ├── 18024673216852796.jpg
+│   │   │       ├── 18025163449855025.jpg
+│   │   │       └── 18062438095486966.jpg
+│   │   ├── winter table/
+│   │   │   ├── 0-winter_empty_table.png
+│   │   │   ├── 1-coarse-woven linen cloth.png
+│   │   │   ├── 2-red-wine-bottle.png
+│   │   │   ├── 3-fruit.png
+│   │   │   ├── 4-spices.png
+│   │   │   └── 5-wine glass.png
+│   │   ├── winter-table/
+│   │   │   ├── 0-empty-table.webp
+│   │   │   ├── 1-linen-cloth.webp
+│   │   │   ├── 2-red-wine-bottle.webp
+│   │   │   ├── 3-fruit.webp
+│   │   │   ├── 4-spices.webp
+│   │   │   └── 5-wine-glass.webp
+│   │   ├── autume meal.png
 │   │   ├── botanic_garden_BG.webp
+│   │   ├── full table autume.png
+│   │   ├── full-table-autumn.webp
+│   │   ├── Herbal garden.png
+│   │   ├── Herbal garden_L.png
+│   │   ├── Herbal garden_R.png
+│   │   ├── herbal-garden-l.webp
+│   │   ├── herbal-garden-r.webp
 │   │   ├── lush-greenery-tropical-plants_L.png
 │   │   ├── lush-greenery-tropical-plants_L.webp
 │   │   ├── lush-greenery-tropical-plants_R.png
-│   │   └── lush-greenery-tropical-plants_R.webp
+│   │   ├── lush-greenery-tropical-plants_R.webp
+│   │   ├── moon night.jpg
+│   │   ├── mulled-wine.png
+│   │   ├── persimmon.png
+│   │   ├── persimmon.webp
+│   │   ├── table-winter.png
+│   │   ├── tree-font-ground-summer.png
+│   │   ├── tree-foreground-summer.webp
+│   │   └── waterfall.jpg
+│   ├── video/
+│   │   ├── blog video/
+│   │   │   ├── bún chân nấm kho chay.mp4
+│   │   │   ├── matcha.MOV
+│   │   │   └── mulled-wine.mp4
+│   │   ├── full moon night.mov
+│   │   ├── full-moon-night.mp4
+│   │   ├── full-moon-night.webm
+│   │   ├── rain-falling-fire-burning-1.mp4.mov
+│   │   ├── rain-falling-fire-burning.mp4
+│   │   ├── rain-falling-fire-burning.webm
+│   │   ├── water-flowing-black-cliff.mp4
+│   │   ├── water-flowing-black-cliff.webm
+│   │   └── Water_flowing_down_black_cliff.mp4
 │   └── index.html
 ├── schemas/
 │   ├── dish.schema.json
@@ -2451,6 +3098,11 @@
 │   ├── build_scroll_frames.py
 │   └── generate_repo_tree.py
 ├── src/
+│   ├── components/
+│   │   └── 3d/
+│   │       └── capital/
+│   │           ├── VeganGlassLogo3D.meta.json
+│   │           └── VeganGlassLogo3D.tsx
 │   └── sub_assemblies/
 │       └── motion/
 │           ├── AlphaSequenceCanvas.meta.json

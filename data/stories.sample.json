@@ -3,111 +3,117 @@
     "id": "042",
     "publishedDate": "2026-12-16",
     "readMinutes": 3,
-    "tags": ["morning", "kombu", "steam"],
+    "tags": ["vermicelli", "shiitake", "braise"],
     "title": {
-      "en": "Morning Steam Over Kombu & Wild Chives",
-      "vi": "Làn Khói Sớm Trên Nước Phổ Tai & Hẹ Rừng",
-      "ko": "다시마와 야생 부추 위의 아침 수증기"
+      "en": "Bún Chân Nấm Kho Chay",
+      "vi": "Bún Chân Nấm Kho Chay",
+      "ko": "버섯 조림 비건 분 국수"
     },
     "blocks": {
       "context": {
-        "en": "At dawn, the kitchen stays dark save for a single overhead tungsten lamp. We begin with dried kelp, toasted daikon peels, and scored shiitake caps that release their umami slowly without boiling.",
-        "vi": "Lúc rạng sáng, gian bếp chìm trong tĩnh lặng chỉ với một ngọn đèn vàng treo cao. Mọi thứ khởi đầu từ phổ tai khô, vỏ củ cải trắng nướng và nấm đông cô khía hoa tỏa vị ngọt thanh chậm rãi.",
-        "ko": "새벽의 부엌은 천장의 텅스텐 조명 하나만을 켠 채 어둠 속에 머뭅니다. 말린 다시마와 구운 무 껍질, 칼집 낸 표고버섯이 끓지 않는 온도에서 천천히 감칠맛을 풀어냅니다."
+        "en": "Before the kitchen lights turn on, dried shiitake stems soften slowly in warm water until their woody aroma fills the room. Braised over low embers with caramelized shallot, mushroom soy, and cracked black pepper, they develop a tender, savory bite.",
+        "vi": "Khi gian bếp còn tĩnh lặng, chân nấm đông cô khô ngâm nước ấm cho nở mềm rồi kho liu riu cùng hành tím phi, nước tương nấm và tiêu đen giã dập đến khi thấm đượm sắc nâu hổ phách.",
+        "ko": "조용한 새벽 부엌, 말린 표고버섯 밑동을 따뜻한 물에 불려 은은한 불에서 구운 샬롯, 버섯 간장, 통후추와 함께 천천히 졸여 깊은 감칠맛을 이끌어냅니다."
       },
       "ingredientFocus": {
-        "en": "Rather than masking vegetables beneath heavy sauces, our daily bowls rely on temperature contrast: scalding clear broth poured directly over chilled mung bean sprouts and hand-snipped garden chives.",
-        "vi": "Thay vì che lấp rau củ dưới lớp sốt đặc, những tô ăn hàng ngày dựa vào độ tương phản nhiệt độ: nước dùng trong nóng rẫy chan trực tiếp lên giá đỗ ướp lạnh và hẹ vườn cắt tay.",
-        "ko": "무거운 소스로 채소의 결을 가리는 대신 온도 대비에 집중합니다. 차갑게 식힌 숙주와 손으로 다듬은 정원 부추 위로 뜨거운 맑은 육수를 바로 붓습니다."
+        "en": "Tangled strands of cool rice vermicelli catch the glossy mahogany braise, layered with crisp herbs, cucumber ribbons, and bright lime to balance the deep umami of the mushrooms.",
+        "vi": "Từng sợi bún gạo tươi mát ôm lấy lớp sốt kho sánh óng, điểm rau thơm vườn, dưa leo giòn và chút chanh tươi để cân bằng vị đậm đà của nấm.",
+        "ko": "시원한 쌀국수 면발 위에 윤기 흐르는 진한 버섯 조림을 얹고 신선한 허브와 아삭한 오이, 라임즙을 더해 깊은 감칠맛의 균형을 맞춥니다."
       },
       "dailyPractice": {
-        "en": "The ritual takes twenty unhurried minutes—proof that plant-based nourishment feels richest when treated with patience rather than urgency.",
-        "vi": "Nghi thức buổi sáng ấy chỉ tốn hai mươi phút thư thả—minh chứng rằng ẩm thực thực vật trọn vẹn nhất khi được chăm chút bằng sự kiên nhẫn.",
-        "ko": "이 고요한 의식은 단 20분이면 충분합니다. 서두름 대신 기다림으로 대할 때 식물성 한 끼가 가장 깊어진다는 작은 증명입니다."
+        "en": "A humble pantry dish elevated by unhurried simmering—comforting, fragrant, and entirely plant-based from stem to broth.",
+        "vi": "Một tô bún mộc mạc được nâng niu bằng thời gian kho chậm—ấm áp, thơm nồng và thuần thực vật trọn vẹn từ nguyên liệu giản dị nhất.",
+        "ko": "서두르지 않는 조림의 시간이 완성하는 소박하고 향긋한 한 그릇, 온전히 식물성으로 채운 일상입니다."
       }
     },
     "media": {
-      "posterUrl": "https://lh3.googleusercontent.com/aida/ALJJyrDo_QslPNkKoVYWpqqC1-8kO9tmTvMF0SZxMZw1bKJgkfgwZ96RuQfmH-rmJPnpelJ5B0JEY9_kq9-RT-OS8maa9Vl9fGZzeL3okhUCjkB49c08wx9tg-T4cfLGjZ1ZjZvvPG6bMTHzkCGae00in4b7HFuqYu3I9rQebxWPyuOXUaEWYHetoVzbO2elRwe30qeMA6efdmSR7jU_GjeoAaFxLTQYkex6Jbl1yYa3ZTyLOxgoFHfriJl5yDB_",
+      "posterUrl": "/video/blog/bun-chan-nam-kho-chay-poster.webp",
+      "videoWebmUrl": "/video/blog/bun-chan-nam-kho-chay.webm",
+      "videoMp4Url": "/video/blog/bun-chan-nam-kho-chay.mp4",
       "alt": {
-        "en": "Low-angle steam rising from a ceramic bowl of botanical rice noodles, chives, and scored shiitake",
-        "vi": "Góc thấp làn khói bốc lên từ tô gốm bún gạo thảo mộc, lá hẹ và nấm đông cô khía hoa",
-        "ko": "세라믹 볼의 쌀국수와 부추, 칼집 낸 표고버섯 위로 피어오르는 수증기"
+        "en": "Vertical live video of braised shiitake stem rice vermicelli (Bún Chân Nấm Kho Chay) with fresh herbs",
+        "vi": "Video dọc món Bún Chân Nấm Kho Chay sánh đậm cùng rau thơm tươi",
+        "ko": "신선한 허브를 곁들인 버섯 조림 비건 분 국수 세로 영상"
       },
       "isLiveShot": true
     }
   },
   {
     "id": "043",
-    "publishedDate": "2026-12-17",
-    "readMinutes": 4,
-    "tags": ["fermentation", "kimchi", "cast-iron"],
+    "publishedDate": "2026-12-18",
+    "readMinutes": 3,
+    "tags": ["winter", "mulled-wine", "spices"],
     "title": {
-      "en": "Fermentation as Quiet Architecture",
-      "vi": "Lên Men Như Một Kiến Trúc Tĩnh Lặng",
-      "ko": "고요한 건축으로서의 발효"
+      "en": "Spiced Mulled Wine",
+      "vi": "Rượu Vang Nóng Gia Vị",
+      "ko": "스파이스드 멀드 와인"
     },
     "blocks": {
       "context": {
-        "en": "Three-week aged vegan kimchi brings bright acidity to buckwheat noodles without a drop of fish sauce.",
-        "vi": "Kim chi thuần chay ủ ba tuần mang lại độ chua thanh sắc nét cho sợi mì kiều mạch mà không cần một giọt nước mắm nào.",
-        "ko": "젓갈 한 방울 없이 3주간 숙성한 비건 김치가 메밀국수에 맑고 선명한 산미를 더해줍니다."
+        "en": "When December rain settles against the glass, we warm a pot of ruby red wine just beneath a simmer. Charred cinnamon bark, whole star anise, and cloves awaken in the dark liquid without ever boiling away its perfume.",
+        "vi": "Khi cơn mưa cuối năm gõ nhẹ bên khung cửa, nồi rượu vang đỏ được làm ấm vừa dưới điểm sôi. Quế thanh nướng xém, hoa hồi và đinh hương lặng lẽ tỏa hương nồng ấm.",
+        "ko": "12월의 빗소리가 창가에 머물 때, 루비빛 레드 와인을 끓지 않는 온도에서 천천히 데웁니다. 그을린 시나몬 스틱과 통팔각, 정향이 깊은 향을 피워 올립니다."
       },
       "ingredientFocus": {
-        "en": "Pressed enoki mushrooms are seared dry in cast iron until their edges crisp like lace, balancing the cool crunch of soybean sprouts.",
-        "vi": "Nấm kim châm ép chặt áp chảo gang khô cho rìa giòn như lớp ren mỏng, cân bằng độ giòn mát của giá đậu nành.",
-        "ko": "무쇠팬에 눌러 구운 팽이버섯의 가장자리가 레이스처럼 바삭하게 익으며 차가운 콩나물의 아삭함과 균형을 이룹니다."
+        "en": "Thick slices of sweet orange and crisp autumn apple float beside the spices, softening into natural sweetness and citrus oil that linger long after the last sip.",
+        "vi": "Lát cam vàng mọng và táo giòn nổi trên mặt nồi, hòa vị ngọt tự nhiên cùng tinh dầu vỏ cam thanh dịu vương vấn mãi sau ngụm cuối.",
+        "ko": "도톰하게 썬 달콤한 오렌지와 가을 사과가 향신료 사이로 천천히 우려지며 은은한 과실의 단맛과 시트러스 오일을 남깁니다."
       },
       "dailyPractice": {
-        "en": "Every element sits on matte black stoneware so the natural ochre and crimson pigments speak without distraction.",
-        "vi": "Từng thành phần đặt trên gốm đen mờ để sắc vàng đất và đỏ thẫm tự nhiên tự cất tiếng nói không bị phân tâm.",
-        "ko": "모든 재료는 무광 흑유 그릇 위에 놓여 자연스러운 황토빛과 붉은빛이 오롯이 드러납니다."
+        "en": "Poured warm beside the hearth, it turns an ordinary evening into a quiet winter pause meant to be shared slowly.",
+        "vi": "Rót nóng bên ánh lửa nhỏ, ly vang gia vị biến buổi tối bình thường thành khoảng lặng mùa đông trọn vẹn để nhâm nhi chậm rãi.",
+        "ko": "따뜻한 불빛 곁에서 천천히 따라 마시는 한 잔이 평범한 저녁을 고요한 겨울의 쉼표로 바꿉니다."
       }
     },
     "media": {
-      "posterUrl": "https://lh3.googleusercontent.com/aida/ALJJyrCcPuGyFAdQbA2yD59MHAP6S4iVDPWERb0KzO6OAuzTYx1iNhDyHNpatTpTr1qUA_B50f3qST31uR284bQN7OJza1dYPHm-opD8y03dUoFphnsfoMuBId7S1cJneM_tF-PCHW1aZH5uUs7pmCBvqT3LY_J2F7WlpKy5CS-zKIRADJEsqR0S4Rp5VOlxE1I26BaMC3dwRWDFsrK3az7L6mA6_uzMhen5evjCLYuYB52JwtxPyVbGDuLu9MM",
+      "posterUrl": "/video/blog/mulled-wine-blog-poster.webp",
+      "videoWebmUrl": "/video/blog/mulled-wine-blog.webm",
+      "videoMp4Url": "/video/blog/mulled-wine-blog.mp4",
       "alt": {
-        "en": "Low-angle spicy fermented cabbage noodles with roasted enoki clusters and golden tofu",
-        "vi": "Góc thấp mì kim chi cải thảo lên men cùng nấm kim châm nướng và đậu hũ vàng",
-        "ko": "구운 팽이버섯과 노릇한 두부를 곁들인 숙성 김치 메밀국수"
+        "en": "Vertical live video of simmering spiced mulled wine with cinnamon, star anise, orange, and apple slices",
+        "vi": "Video dọc nồi rượu vang nóng gia vị với quế, hoa hồi, cam và táo",
+        "ko": "시나몬, 팔각, 오렌지, 사과를 넣어 데우는 멀드 와인 세로 영상"
       },
-      "isLiveShot": false
+      "isLiveShot": true
     }
   },
   {
     "id": "044",
-    "publishedDate": "2026-12-18",
+    "publishedDate": "2026-12-20",
     "readMinutes": 2,
-    "tags": ["afternoon", "sourdough", "raw"],
+    "tags": ["matcha", "almond-milk", "ritual"],
     "title": {
-      "en": "Three Tartines for an Unhurried Afternoon",
-      "vi": "Ba Lát Tartine Cho Buổi Chiều Thư Thả",
-      "ko": "느긋한 오후를 위한 세 가지 타르틴"
+      "en": "Matcha Almond Milk",
+      "vi": "Trà Matcha Sữa Hạnh Nhân",
+      "ko": "말차 아몬드 밀크"
     },
     "blocks": {
       "context": {
-        "en": "Sourdough toasted in olive oil forms the base for whipped avocado, lime zest, and fresh garden parsley.",
-        "vi": "Bánh mì men tự nhiên nướng dầu ô liu làm nền cho bơ đánh bông, vỏ chanh xanh và ngò tây vườn tươi.",
-        "ko": "올리브유에 구운 사워도우가 휘핑 아보카도, 라임 제스트, 신선한 파슬리의 바탕이 됩니다."
+        "en": "Stone-milled ceremonial matcha is sifted fine and whisked briskly with warm water until a jade microfoam crowns the bowl. The motion is small, rhythmic, and clears the morning air.",
+        "vi": "Bột matcha nghiền cối đá được rây mịn rồi đánh tay cùng nước ấm đến khi lớp bọt xanh ngọc phủ đều mặt chén. Nhịp chasen nhỏ gọn giúp tâm trí tĩnh lại đầu ngày.",
+        "ko": "맷돌로 곱게 간 세레모니얼 말차를 체에 내려 따뜻한 물과 함께 차선으로 저어 비취빛 거품을 올립니다. 작고 리듬감 있는 움직임이 아침 공기를 맑게 깨웁니다."
       },
       "ingredientFocus": {
-        "en": "Button mushrooms are sliced thick and caramelized with lemon thyme, while halved heirloom cherry tomatoes add burst sweetness alongside paper-thin radish.",
-        "vi": "Nấm mỡ thái dày áp chảo cùng lá xạ hương chanh, còn cà chua bi cổ bổ đôi mang vị ngọt mọng cạnh lát củ cải mỏng như giấy.",
-        "ko": "두툼하게 썬 양송이버섯은 레몬 타임과 함께 캐러멜라이징하고, 반으로 자른 에어룸 방울토마토와 얇은 래디쉬가 상큼한 단맛을 보탭니다."
+        "en": "Poured slowly over chilled, house-pressed almond milk and clear ice, the vivid chlorophyll streaks downward in marbled ribbons—earthy, silky, and gently sweet without dairy.",
+        "vi": "Rót chậm lên ly sữa hạnh nhân ép tươi ướp lạnh và đá trong, dòng matcha xanh mướt loang thành từng vân đá cẩm thạch mượt mà, thanh béo tự nhiên.",
+        "ko": "차갑게 식힌 수제 아몬드 밀크와 투명한 얼음 위로 붓는 순간, 짙은 초록빛 말차가 대리석 무늬처럼 스며들며 부드럽고 고소한 여운을 남깁니다."
       },
       "dailyPractice": {
-        "en": "Designed to be eaten by hand, these open-faced studies celebrate raw texture and minimal pantry intervention.",
-        "vi": "Được thiết kế để thưởng thức bằng tay, những lát bánh mở này tôn vinh kết cấu mộc mạc và sự tối giản trong gian bếp.",
-        "ko": "손으로 가볍게 집어 먹도록 구성된 이 오픈 샌드위치는 원물의 질감과 최소한의 조리를 기념합니다."
+        "en": "Three ingredients, two minutes of attention—our everyday bridge between forest botanical calm and focused energy.",
+        "vi": "Ba nguyên liệu, hai phút tĩnh tâm—cầu nối dịu nhẹ mỗi ngày giữa sự an yên thảo mộc và nguồn năng lượng tỉnh táo.",
+        "ko": "단 세 가지 재료와 2분의 집중으로 완성하는 매일의 의식, 숲의 고요함과 맑은 에너지를 이어주는 한 잔입니다."
       }
     },
     "media": {
-      "posterUrl": "https://lh3.googleusercontent.com/aida/ALJJyrDB3I6y_eSYqlmrPY_-pV-tSOwyEmlXdZuqVKUvDhlztkyXn_rdehFQBU7I9tR5pZn696u8IHin8RhBwOWQT3QaCJ-80-9DB45rGzCAP2B4_LyA6cQZ-IUwR2gG96rdAlVQG9MAjRHcmxXhAvSH8S-K5IbAfgqqO38owvMdJp1OyrQ0YmprwyhQ6wi8jzmFXyIq4XRbqV44hdJtpi6nGa-RYjfMLPnrdN9aLdFP6k0uHQdXBf_wslpuU4XP",
+      "posterUrl": "/video/blog/matcha-almond-milk-poster.webp",
+      "videoWebmUrl": "/video/blog/matcha-almond-milk.webm",
+      "videoMp4Url": "/video/blog/matcha-almond-milk.mp4",
       "alt": {
-        "en": "Overhead trio of smashed avocado, thyme-seared button mushrooms, and heirloom cherry tomatoes on toasted bread",
-        "vi": "Góc từ trên bộ ba bánh mì nướng phủ bơ nghiền, nấm mỡ xào xạ hương và cà chua bi cổ",
-        "ko": "아보카도, 타임 양송이버섯, 에어룸 토마토를 얹은 세 가지 타르틴"
+        "en": "Vertical live video of whisked ceremonial matcha cascading over chilled almond milk and ice",
+        "vi": "Video dọc ly trà Matcha sữa hạnh nhân rót chậm trên đá lạnh",
+        "ko": "차가운 아몬드 밀크와 얼음 위로 말차를 붓는 세로 영상"
       },
-      "isLiveShot": false
+      "isLiveShot": true
     }
   }
 ]

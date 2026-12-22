@@ -1,4 +1,4 @@
-import type { DishCategoryFilter, Locale } from '@/types/editorial';
+import type { DishCategoryFilter, Locale, SeasonKey } from '@/types/editorial';
 
 export const HERO_INGREDIENT_IMAGE = '/frames/loop_360/frame_0001.webp';
 
@@ -37,6 +37,7 @@ export const UI_COPY: Record<
     liveShotLabel: string;
     corridorMasthead: string;
     corridorHint: string;
+    seasonStrips: Record<SeasonKey, { masthead: string; hint: string }>;
     viewRecipe: string;
     viewRecipeShort: string;
     activeLabel: string;
@@ -78,11 +79,11 @@ export const UI_COPY: Record<
     storiesChapterHeadline: 'Still water, living moss and warm steam',
     storiesChapterHeadlineItalic: 'living moss',
     storiesChapterCue: '[ DESCEND TO PEDESTAL ↓ ]',
-    finaleTelemetry: '[ ARCHIVE PRELUDE // 121 STUDIES AHEAD ↓ ]',
+    finaleTelemetry: '[ ARCHIVE PRELUDE // 92 STUDIES AHEAD ↓ ]',
     finaleTitle: 'Served hot, photographed in stillness',
     finaleTitleItalic: 'in stillness',
     finaleSub:
-      'Steam rises from the finished Vegetable Udon bowl before the dual-axis corridor opens into 121 plant-based studies.',
+      'Steam rises from the finished Vegetable Udon bowl before the dual-axis corridor opens into 92 plant-based studies.',
     finaleCta: '[ ENTER CORRIDOR ↓ ]',
     storiesMasthead: '[ FIELD NOTES // DAILY PLANT-BASED LIVING ]',
     storiesCount: '3 STORIES • WINTER ARCHIVE',
@@ -91,11 +92,29 @@ export const UI_COPY: Record<
     liveShotLabel: '[ LIVE SHOT ]',
     corridorMasthead: '[ STAGE 02 // DUAL-AXIS DISH CORRIDOR ]',
     corridorHint: 'SCROLL OR SELECT DISH TO INSPECT',
+    seasonStrips: {
+      spring: {
+        masthead: '[ SEASON 01 // SPRING DISH STRIP ]',
+        hint: 'SCROLL OR SELECT SPRING DISH',
+      },
+      summer: {
+        masthead: '[ SEASON 02 // SUMMER DISH STRIP ]',
+        hint: 'SCROLL OR SELECT SUMMER DISH',
+      },
+      autumn: {
+        masthead: '[ SEASON 03 // AUTUMN DISH STRIP ]',
+        hint: 'SCROLL OR SELECT AUTUMN DISH',
+      },
+      winter: {
+        masthead: '[ SEASON 04 // WINTER DISH STRIP ]',
+        hint: 'SCROLL OR SELECT WINTER DISH',
+      },
+    },
     viewRecipe: '[ VIEW RECIPE → ]',
     viewRecipeShort: '[ RECIPE → ]',
     activeLabel: 'ACTIVE',
     indexTriggerPrefix: 'INDEX',
-    indexDrawerTitle: '[ ARCHIVE INDEX // 121 PLANT-BASED STUDIES ]',
+    indexDrawerTitle: '[ ARCHIVE INDEX // 92 PLANT-BASED STUDIES ]',
     closeEsc: '[ CLOSE ESC ]',
     searchPlaceholder: 'SEARCH INGREDIENT OR CODE...',
     emptySearch: 'NO MATCHING STUDIES IN ARCHIVE',
@@ -137,11 +156,11 @@ export const UI_COPY: Record<
     storiesChapterHeadline: 'Nước lặng, rêu xanh và làn khói ấm',
     storiesChapterHeadlineItalic: 'rêu xanh',
     storiesChapterCue: '[ HẠ XUỐNG BỆ ĐÁ ↓ ]',
-    finaleTelemetry: '[ KHÚC DẠO ĐẦU // 121 NGHIÊN CỨU PHÍA TRƯỚC ↓ ]',
+    finaleTelemetry: '[ KHÚC DẠO ĐẦU // 92 NGHIÊN CỨU PHÍA TRƯỚC ↓ ]',
     finaleTitle: 'Dùng nóng, lưu giữ trong tĩnh lặng',
     finaleTitleItalic: 'tĩnh lặng',
     finaleSub:
-      'Làn khói mỏng bốc lên từ tô Mì Udon rau củ hoàn chỉnh trước khi mở ra hành lang 121 nghiên cứu ẩm thực thực vật.',
+      'Làn khói mỏng bốc lên từ tô Mì Udon rau củ hoàn chỉnh trước khi mở ra hành lang 92 nghiên cứu ẩm thực thực vật.',
     finaleCta: '[ VÀO HÀNH LANG ↓ ]',
     storiesMasthead: '[ GHI CHÉP // LỐI SỐNG THỰC VẬT HÀNG NGÀY ]',
     storiesCount: '3 BÀI VIẾT • LƯU TRỮ MÙA ĐÔNG',
@@ -150,11 +169,29 @@ export const UI_COPY: Record<
     liveShotLabel: '[ GHI HÌNH ]',
     corridorMasthead: '[ PHẦN 02 // HÀNH LANG MÓN ĂN ]',
     corridorHint: 'CHỌN MÓN HOẶC CUỘN ĐỂ XEM CHI TIẾT',
+    seasonStrips: {
+      spring: {
+        masthead: '[ MÙA 01 // DẢI MÓN MÙA XUÂN ]',
+        hint: 'CUỘN HOẶC CHỌN MÓN XUÂN',
+      },
+      summer: {
+        masthead: '[ MÙA 02 // DẢI MÓN MÙA HẠ ]',
+        hint: 'CUỘN HOẶC CHỌN MÓN HẠ',
+      },
+      autumn: {
+        masthead: '[ MÙA 03 // DẢI MÓN MÙA THU ]',
+        hint: 'CUỘN HOẶC CHỌN MÓN THU',
+      },
+      winter: {
+        masthead: '[ MÙA 04 // DẢI MÓN MÙA ĐÔNG ]',
+        hint: 'CUỘN HOẶC CHỌN MÓN ĐÔNG',
+      },
+    },
     viewRecipe: '[ XEM CÔNG THỨC → ]',
     viewRecipeShort: '[ CÔNG THỨC → ]',
     activeLabel: 'ĐANG XEM',
     indexTriggerPrefix: 'MỤC LỤC',
-    indexDrawerTitle: '[ MỤC LỤC // 121 NGHIÊN CỨU THỰC VẬT ]',
+    indexDrawerTitle: '[ MỤC LỤC // 92 NGHIÊN CỨU THỰC VẬT ]',
     closeEsc: '[ ĐÓNG ESC ]',
     searchPlaceholder: 'TÌM NGUYÊN LIỆU HOẶC MÃ MÓN...',
     emptySearch: 'KHÔNG TÌM THẤY MÓN PHÙ HỢP',
@@ -196,11 +233,11 @@ export const UI_COPY: Record<
     storiesChapterHeadline: '고요한 물결, 푸른 이끼와 따뜻한 김',
     storiesChapterHeadlineItalic: '푸른 이끼와',
     storiesChapterCue: '[ 석대 위로 안착 ↓ ]',
-    finaleTelemetry: '[ 아카이브 프렐류드 // 121개 연구 대기 중 ↓ ]',
+    finaleTelemetry: '[ 아카이브 프렐류드 // 92개 연구 대기 중 ↓ ]',
     finaleTitle: '따뜻한 김과 함께, 고요한 완성',
     finaleTitleItalic: '고요한 완성',
     finaleSub:
-      '완성된 채소 우동 위로 피어오르는 김이 121개 식물성 미식 아카이브로 이어집니다.',
+      '완성된 채소 우동 위로 피어오르는 김이 92개 식물성 미식 아카이브로 이어집니다.',
     finaleCta: '[ 코리도어 진입 ↓ ]',
     storiesMasthead: '[ 필드 노트 // 데일리 비건 라이프 ]',
     storiesCount: '3개 스토리 • 겨울 아카이브',
@@ -209,11 +246,29 @@ export const UI_COPY: Record<
     liveShotLabel: '[ 라이브 샷 ]',
     corridorMasthead: '[ 스테이지 02 // 디쉬 코리도어 ]',
     corridorHint: '스크롤하거나 요리를 선택해 확인하세요',
+    seasonStrips: {
+      spring: {
+        masthead: '[ 계절 01 // 봄 디시 스트립 ]',
+        hint: '스크롤하거나 봄 요리를 선택하세요',
+      },
+      summer: {
+        masthead: '[ 계절 02 // 여름 디시 스트립 ]',
+        hint: '스크롤하거나 여름 요리를 선택하세요',
+      },
+      autumn: {
+        masthead: '[ 계절 03 // 가을 디시 스트립 ]',
+        hint: '스크롤하거나 가을 요리를 선택하세요',
+      },
+      winter: {
+        masthead: '[ 계절 04 // 겨울 디시 스트립 ]',
+        hint: '스크롤하거나 겨울 요리를 선택하세요',
+      },
+    },
     viewRecipe: '[ 레시피 보기 → ]',
     viewRecipeShort: '[ 레시피 → ]',
     activeLabel: '선택됨',
     indexTriggerPrefix: '인덱스',
-    indexDrawerTitle: '[ 아카이브 인덱스 // 121개 식물성 연구 ]',
+    indexDrawerTitle: '[ 아카이브 인덱스 // 92개 식물성 연구 ]',
     closeEsc: '[ 닫기 ESC ]',
     searchPlaceholder: '재료 또는 코드 검색...',
     emptySearch: '검색 결과가 없습니다',

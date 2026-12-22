@@ -59,7 +59,7 @@ export function UdonFinale() {
         </div>
 
         <a
-          href="#dish-corridor"
+          href="#season-spring-strip"
           className="whitespace-nowrap shrink-0 self-start md:self-auto bg-abyss/70 backdrop-blur-sm border border-moss/70 px-gutter-md py-gutter-xs hover:border-chlorophyll transition-colors duration-150 focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
         >
           <TelemetryTag

@@ -1,0 +1,3038 @@
+
+========================================
+FILE: ./components/seasons/autumn/AutumnFireflies.tsx
+========================================
+
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'motion/react';
+
+interface FireflySeed {
+  baseX: number;
+  baseY: number;
+  driftX: number;
+  driftY: number;
+  speedX: number;
+  speedY: number;
+  phase: number;
+  pulseSpeed: number;
+  pulsePhase: number;
+  radius: number;
+  color: string;
+}
+
+const FIREFLY_COUNT = 24;
+
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a += 0x6d2b79f5;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function createFireflies(): FireflySeed[] {
+  const rand = mulberry32(20260921);
+  const flies: FireflySeed[] = [];
+
+  for (let i = 0; i < FIREFLY_COUNT; i++) {
+    const isLeft = i % 2 === 0;
+    const isUpperSky = i >= FIREFLY_COUNT - 4;
+    const isAmber = i % 3 !== 0;
+
+    // Bias strongly to left/right herbal meadow flanks, avoiding center noodle bowl & caption text.
+    const baseX = isLeft
+      ? 0.05 + rand() * 0.33
+      : 0.62 + rand() * 0.33;
+    const baseY = isUpperSky
+      ? 0.22 + rand() * 0.22
+      : 0.42 + rand() * 0.4;
+
+    flies.push({
+      baseX,
+      baseY,
+      driftX: 0.014 + rand() * 0.022,
+      driftY: 0.012 + rand() * 0.02,
+      speedX: 0.22 + rand() * 0.26,
+      speedY: 0.18 + rand() * 0.24,
+      phase: rand() * Math.PI * 2,
+      pulseSpeed: 0.75 + rand() * 1.15,
+      pulsePhase: rand() * Math.PI * 2,
+      radius: 1.5 + rand() * 1.8,
+      color: isAmber ? '232, 197, 110' : '158, 209, 123', // #E8C56E / #9ED17B
+    });
+  }
+
+  return flies;
+}
+
+const FIREFLIES = createFireflies();
+
+/**
+ * Lightweight, code-driven <canvas> firefly layer isolated inside #autumn-motion-stage:
+ * - Zero image/video assets; 24 deterministic warm-amber (#E8C56E) & pale-botanical (#9ED17B) glows.
+ * - Concentrated around the herbal meadow and table flanks (avoiding center caption text).
+ * - Cleans up rAF & ResizeObserver automatically when SeasonalChamber unmounts Autumn.
+ * - Freezes cleanly into a calm static frame under prefers-reduced-motion: reduce.
+ */
+export function AutumnFireflies() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = (elapsedSec: number) => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (let i = 0; i < FIREFLIES.length; i++) {
+        const f = FIREFLIES[i];
+        const xNorm =
+          f.baseX +
+          Math.sin(elapsedSec * f.speedX + f.phase) * f.driftX +
+          Math.cos(elapsedSec * f.speedX * 0.5 + f.phase * 1.3) * (f.driftX * 0.45);
+        const yNorm =
+          f.baseY +
+          Math.cos(elapsedSec * f.speedY + f.phase * 0.8) * f.driftY +
+          Math.sin(elapsedSec * f.speedY * 0.6 + f.phase) * (f.driftY * 0.35);
+
+        const x = xNorm * width;
+        const y = yNorm * height;
+
+        const twinkle = reducedMotion
+          ? 0.55
+          : 0.22 + 0.78 * Math.pow(0.5 + 0.5 * Math.sin(elapsedSec * f.pulseSpeed + f.pulsePhase), 1.8);
+
+        const haloRadius = f.radius * (6.5 + twinkle * 2.5);
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, haloRadius);
+        grad.addColorStop(0, `rgba(${f.color}, ${(0.88 * twinkle).toFixed(3)})`);
+        grad.addColorStop(0.28, `rgba(${f.color}, ${(0.36 * twinkle).toFixed(3)})`);
+        grad.addColorStop(0.62, `rgba(${f.color}, ${(0.1 * twinkle).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${f.color}, 0)`);
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, haloRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp inner core spark
+        ctx.fillStyle = `rgba(255, 248, 224, ${(0.92 * twinkle).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, f.radius * 0.62, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+    };
+
+    resize();
+    drawFrame(0);
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            resize();
+            if (reducedMotion) {
+              drawFrame(0);
+            }
+          })
+        : null;
+    resizeObserver?.observe(canvas);
+
+    if (!reducedMotion) {
+      const tick = (now: number) => {
+        drawFrame((now - startTime) / 1000);
+        rafId = window.requestAnimationFrame(tick);
+      };
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    return () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+      resizeObserver?.disconnect();
+    };
+  }, [reducedMotion]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      data-slot="autumn-fireflies"
+      className="pointer-events-none select-none absolute inset-0 z-[23] h-full w-full"
+    />
+  );
+}
+
+========================================
+FILE: ./components/seasons/autumn/AutumnMistLayer.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { motion, useReducedMotion, useTransform, type MotionValue } from 'motion/react';
+
+interface AutumnMistLayerProps {
+  /** Scroll progress scoped strictly to #autumn-motion-stage (0.00 -> 1.00). */
+  scrollYProgress: MotionValue<number>;
+}
+
+/**
+ * Lightweight, procedural side-flank mist layer at z-[22]:
+ * - Mirrors Spring's CanopyMistLayer technique (zero video/image assets).
+ * - Uses dual radial masks anchored strictly to the left & right lower flanks beside the table/pedestal,
+ *   keeping the center tabletop, purple noodle bowl, and full moon crisp and unobstructed.
+ * - Reuses global .canopy-mist-drift-left / .canopy-mist-drift-right GPU keyframes (respects reduced motion).
+ */
+export function AutumnMistLayer({ scrollYProgress }: AutumnMistLayerProps) {
+  const reducedMotion = Boolean(useReducedMotion());
+  const mistOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    reducedMotion ? [0.68, 0.68, 0.68] : [0.62, 0.82, 0.88]
+  );
+  const leftPlumeX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['0%', '0%'] : ['0%', '-10%']
+  );
+  const rightPlumeX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['0%', '0%'] : ['0%', '10%']
+  );
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      data-slot="autumn-side-mist"
+      style={{ opacity: mistOpacity }}
+      className="pointer-events-none select-none absolute inset-0 z-[22] overflow-hidden"
+    >
+      {/* Inline SVG fractal-noise haze masked exclusively to the left & right lower table flanks */}
+      <svg
+        className="absolute inset-0 h-full w-full opacity-[0.26] mix-blend-screen"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        viewBox="0 0 800 600"
+      >
+        <defs>
+          <filter id="nnv-autumn-mist-noise" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.009 0.022"
+              numOctaves="3"
+              seed="19"
+              result="noise"
+            />
+            <feColorMatrix
+              type="matrix"
+              values="
+                0 0 0 0 0.52
+                0 0 0 0 0.64
+                0 0 0 0 0.58
+                0 0 0 0.62 0"
+            />
+          </filter>
+          <radialGradient id="nnv-autumn-mist-left-mask" cx="16%" cy="72%" r="28%">
+            <stop offset="0%" stopColor="white" stopOpacity="0.95" />
+            <stop offset="55%" stopColor="white" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="nnv-autumn-mist-right-mask" cx="84%" cy="72%" r="28%">
+            <stop offset="0%" stopColor="white" stopOpacity="0.95" />
+            <stop offset="55%" stopColor="white" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask id="nnv-autumn-mist-flanks-mask">
+            <rect width="800" height="600" fill="black" />
+            <rect width="800" height="600" fill="url(#nnv-autumn-mist-left-mask)" />
+            <rect width="800" height="600" fill="url(#nnv-autumn-mist-right-mask)" />
+          </mask>
+        </defs>
+        <rect
+          width="800"
+          height="600"
+          filter="url(#nnv-autumn-mist-noise)"
+          mask="url(#nnv-autumn-mist-flanks-mask)"
+        />
+      </svg>
+
+      {/* Left lower flank drifting mist plume */}
+      <motion.div
+        style={{ x: leftPlumeX }}
+        className="absolute bottom-[4vh] -left-[12vw] h-[54vh] w-[52vw] will-change-transform canopy-mist-drift-left"
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 66% 52% at 50% 62%, rgba(164, 186, 172, 0.34) 0%, rgba(36, 56, 46, 0.32) 42%, transparent 74%)',
+          }}
+        />
+      </motion.div>
+
+      {/* Right lower flank drifting mist plume */}
+      <motion.div
+        style={{ x: rightPlumeX }}
+        className="absolute bottom-[4vh] -right-[12vw] h-[54vh] w-[52vw] will-change-transform canopy-mist-drift-right"
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 66% 52% at 50% 62%, rgba(164, 186, 172, 0.32) 0%, rgba(32, 50, 42, 0.34) 44%, transparent 74%)',
+          }}
+        />
+      </motion.div>
+    </motion.div>
+  );
+}
+
+========================================
+FILE: ./components/seasons/autumn/AutumnSeason.tsx
+========================================
+
+'use client';
+
+import React, { useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
+import { SeasonalChamber } from '@/components/primitives/SeasonalChamber';
+import { SeasonalDishStrip } from '@/components/primitives/SeasonalDishStrip';
+import { ScrollPartingHeadline } from '@/components/primitives/ScrollPartingHeadline';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { UI_COPY } from '@/data/ui-copy';
+import { SEASON_STRIP_IDS } from '@/lib/season-resolver';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import { AutumnFireflies } from './AutumnFireflies';
+import { AutumnMistLayer } from './AutumnMistLayer';
+
+function clamp01(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(1, Math.max(0, value));
+}
+
+const AUTUMN_COPY = {
+  en: {
+    seasonTag: '[ SEASON 03 // AUTUMN ]',
+    phase1Tag: '[ 01 // PERSIMMON CANOPY ]',
+    phase2Tag: '[ 02 // MOONLIT MEADOW ]',
+    phase3Tag: '[ 03 // MEADOW HEARTH ]',
+    title: 'Under the autumn moon',
+    italicKeyword: 'autumn',
+    subtitle:
+      'Charred cedar pedestal, ripe persimmons, and fragrant wild herbs beneath the full moon.',
+  },
+  vi: {
+    seasonTag: '[ MÙA 03 // THU ]',
+    phase1Tag: '[ 01 // TÁN HỒNG ĐÊM TRĂNG ]',
+    phase2Tag: '[ 02 // ĐỒNG CỎ ÁNH TRĂNG ]',
+    phase3Tag: '[ 03 // BÀN TIỆC ĐỒNG CỎ ]',
+    title: 'Bàn tiệc mùa thu',
+    italicKeyword: 'mùa thu',
+    subtitle:
+      'Đế gỗ trầm, hồng chín mọng và vườn thảo mộc tỏa hương dưới ánh trăng rằm.',
+  },
+  ko: {
+    seasonTag: '[ 계절 03 // 가을 ]',
+    phase1Tag: '[ 01 // 감나무 하늘 ]',
+    phase2Tag: '[ 02 // 달빛 들판 ]',
+    phase3Tag: '[ 03 // 달빛 들판 식탁 ]',
+    title: '달빛 아래 가을 식탁',
+    italicKeyword: '가을',
+    subtitle:
+      '그을린 나무 받침과 잘 익은 감, 향긋한 야생 허브가 보름달 아래 어우러집니다.',
+  },
+} as const;
+
+const TABLE_SRC = '/images/full-table-autumn.webp';
+const TABLE_CRISP_MASK =
+  'linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 56%, rgba(0, 0, 0, 0.45) 66%, rgba(0, 0, 0, 0) 74%)';
+const TABLE_BLUR_FOOT_MASK =
+  'linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.9) 60%, rgba(0, 0, 0, 0.6) 69%, rgba(0, 0, 0, 0) 80%)';
+
+function AutumnSeasonContent() {
+  const { dishesBySeason, lang } = useEditorialStore();
+  const copy = AUTUMN_COPY[lang];
+  const stageRef = useRef<HTMLElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ['start start', 'end end'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    setScrollProgress(clamp01(latest));
+  });
+
+  // Coordinated shared ground-contact zoom around meadow floor anchor (50% 76%):
+  // Video backdrop (1.00 -> 1.14) and static table (0.84 -> 1.08) advance in lockstep
+  // with zero upward lift so the table stays firmly planted on the herbal meadow.
+  const videoScale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? [1, 1] : [1, 1.14]
+  );
+  // Compute dim deterministically from clamped scrollProgress so backdrop holds at 0.72 over #season-autumn-strip
+  const videoOpacity =
+    scrollProgress <= 0.8 ? 1 : 1 - clamp01((scrollProgress - 0.8) / 0.2) * 0.28;
+
+  const tableScale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? [1, 1] : [0.84, 1.08]
+  );
+
+  // Layer 3 (z-[25]): Deeper botanical curtain lower herbs — taller/larger inward at p=0,
+  // growing larger while translating strongly outward faster than scale expansion + bokeh.
+  const herbLeftX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['0%', '0%'] : ['0%', '-72%']
+  );
+  const herbRightX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['0%', '0%'] : ['0%', '72%']
+  );
+  const herbY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['0%', '0%'] : ['0%', '8%']
+  );
+  const herbScale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? [1, 1] : [0.84, 1.4]
+  );
+  const herbFilter = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['blur(0px)', 'blur(0px)'] : ['blur(0px)', 'blur(6.5px)']
+  );
+
+  // Layer 4 (z-[26]): Deeper upper-left persimmon curtain — larger & closer inward at p=0,
+  // growing larger while sweeping strongly up-left faster than scale expansion + soft blur peek at p=1.
+  const persimmonX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['0%', '0%'] : ['0%', '-72%']
+  );
+  const persimmonY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['0%', '0%'] : ['0%', '-70%']
+  );
+  const persimmonScale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? [1, 1] : [0.84, 1.42]
+  );
+  const persimmonFilter = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reducedMotion ? ['blur(0px)', 'blur(0px)'] : ['blur(0px)', 'blur(4.5px)']
+  );
+
+  // Layer 5 (z-30): Lower safe-area telemetry & editorial headline
+  const phaseBarScaleX = useTransform(scrollYProgress, [0, 1], [0.02, 1]);
+  const captionOpacity = useTransform(scrollYProgress, [0, 0.08, 0.92, 1], [0.9, 1, 1, 0.82]);
+  const activePhaseTag =
+    scrollProgress >= 0.68
+      ? copy.phase3Tag
+      : scrollProgress >= 0.34
+        ? copy.phase2Tag
+        : copy.phase1Tag;
+
+  return (
+    <div className="relative w-full overflow-x-clip bg-abyss">
+      {/* SHARED AUTUMN MOONLIT BACKDROP (z-0): fixed-frame 16:9 landscape video spanning stage + dish strip */}
+      <div
+        aria-hidden="true"
+        data-slot="autumn-shared-moon-backdrop"
+        className="sticky top-0 z-0 h-screen w-full overflow-hidden pointer-events-none bg-abyss"
+      >
+        <motion.div
+          style={{
+            scale: videoScale,
+            opacity: videoOpacity,
+            transformOrigin: '50% 76%',
+          }}
+          className="h-full w-full will-change-[transform,opacity]"
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover object-[55%_50%] sm:object-center bg-abyss"
+          >
+            <source src="/video/full-moon-night.webm" type="video/webm" />
+            <source src="/video/full-moon-night.mp4" type="video/mp4" />
+          </video>
+        </motion.div>
+
+        {/* Soft bottom meadow scrim (#040A07) + subtle top vignette for HudHeader legibility */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(4, 10, 7, 0.44) 0%, rgba(4, 10, 7, 0) 18%, rgba(4, 10, 7, 0.06) 54%, rgba(4, 10, 7, 0.62) 78%, rgba(4, 10, 7, 0.96) 100%)',
+          }}
+        />
+      </div>
+
+      {/* Pull #autumn-motion-stage flush up over the shared sticky z-0 backdrop (0px gap) */}
+      <section
+        ref={stageRef}
+        id="autumn-motion-stage"
+        aria-label="Autumn moonlit meadow scroll showcase"
+        className="relative z-10 -mt-[100vh] min-h-[280vh] md:min-h-[300vh] w-full overflow-x-clip bg-transparent border-b border-moss/80"
+      >
+        <div className="sticky top-0 h-screen w-full overflow-hidden">
+          {/* LAYER 2 (z-20): Static Autumn Table anchored to the herbal meadow with lockstep focal zoom */}
+          <motion.div
+            data-slot="autumn-table-layer"
+            style={{
+              scale: tableScale,
+              transformOrigin: '50% 76%',
+            }}
+            className="pointer-events-none absolute inset-0 z-20 flex items-start justify-center will-change-transform"
+          >
+            <div className="relative self-start top-[41vh] sm:top-[36vh] w-[88vw] sm:w-auto sm:h-[50vh] sm:max-h-[460px] max-w-[540px] aspect-[1727/1534] shrink-0">
+              {/* Soft blurred lower pedestal leg overlay blending smoothly into the herbal meadow */}
+              <img
+                src={TABLE_SRC}
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                style={{
+                  filter: reducedMotion ? 'none' : 'blur(8px)',
+                  maskImage: TABLE_BLUR_FOOT_MASK,
+                  WebkitMaskImage: TABLE_BLUR_FOOT_MASK,
+                }}
+                className="pointer-events-none select-none absolute inset-0 h-full w-full object-contain opacity-75"
+              />
+              {/* Crisp primary tabletop, bowl, persimmons & herbs with smooth bottom foot fade */}
+              <img
+                src={TABLE_SRC}
+                alt="Charred cedar autumn table set with purple noodle bowl, ripe persimmons, star anise, cinnamon, and tied herbs"
+                decoding="async"
+                style={{
+                  maskImage: TABLE_CRISP_MASK,
+                  WebkitMaskImage: TABLE_CRISP_MASK,
+                }}
+                className="pointer-events-none select-none relative h-full w-full object-contain"
+              />
+            </div>
+          </motion.div>
+
+          {/* LAYER 2.2 (z-[22]): Procedural side-flank mist / smoke (center bowl & moon stay crisp) */}
+          <AutumnMistLayer scrollYProgress={scrollYProgress} />
+
+          {/* LAYER 2.3 (z-[23]): Code-driven drifting fireflies biased to the herbal meadow flanks */}
+          <AutumnFireflies />
+
+          {/* LAYER 3 (z-[25]): Lower Foreground Herbal Garden Curtain (L & R) parting outward with bokeh */}
+          <motion.img
+            src="/images/herbal-garden-l.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            data-slot="autumn-herbal-left"
+            style={{
+              x: herbLeftX,
+              y: herbY,
+              scale: herbScale,
+              filter: herbFilter,
+            }}
+            className="pointer-events-none select-none absolute -bottom-[8vh] -left-[2vw] z-[25] w-[72vw] sm:w-[54vw] md:w-[52vw] max-w-[680px] h-auto origin-bottom-left will-change-transform"
+          />
+
+          <motion.img
+            src="/images/herbal-garden-r.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            data-slot="autumn-herbal-right"
+            style={{
+              x: herbRightX,
+              y: herbY,
+              scale: herbScale,
+              filter: herbFilter,
+            }}
+            className="pointer-events-none select-none absolute -bottom-[8vh] -right-[2vw] z-[25] w-[74vw] sm:w-[56vw] md:w-[54vw] max-w-[700px] h-auto origin-bottom-right will-change-transform"
+          />
+
+          {/* LAYER 4 (z-[26]): Upper-Left Persimmon Curtain — negative off-screen anchor hides cut edges & clears moon */}
+          <motion.img
+            src="/images/persimmon.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            data-slot="autumn-persimmon-branch"
+            style={{
+              x: persimmonX,
+              y: persimmonY,
+              scale: persimmonScale,
+              filter: persimmonFilter,
+            }}
+            className="pointer-events-none select-none absolute -left-[12vw] -top-[4vh] sm:-left-[10vw] sm:-top-[4vh] z-[26] w-[108vw] sm:w-[86vw] md:w-[82vw] max-w-[1060px] h-auto origin-top-left will-change-transform"
+          />
+
+          {/* LAYER 5 (z-30): Clean Lower Safe-Area Telemetry, Headline & Progress Bar */}
+          <motion.div
+            style={{ opacity: captionOpacity }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-1 sm:gap-gutter-xs px-gutter-md md:px-gutter-lg pt-10 pb-16 sm:pb-10 md:pb-5"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(4, 10, 7, 0.98) 0%, rgba(4, 10, 7, 0.82) 56%, rgba(4, 10, 7, 0) 100%)',
+              }}
+            />
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <TelemetryTag tone="chlorophyll">{copy.seasonTag}</TelemetryTag>
+              <TelemetryTag tone="sage">{activePhaseTag}</TelemetryTag>
+            </div>
+            <ScrollPartingHeadline
+              title={copy.title}
+              italicKeyword={copy.italicKeyword}
+              targetRef={stageRef}
+              maxPushPx={20}
+              className="text-[clamp(1.4rem,3vw,2.75rem)] drop-shadow-[0_2px_18px_rgba(4,10,7,0.95)]"
+            />
+            <p className="type-body-narrative text-cream/90 text-center max-w-xl text-[12px] sm:text-[13px] leading-snug drop-shadow-[0_2px_14px_rgba(4,10,7,0.95)]">
+              {copy.subtitle}
+            </p>
+            <div className="w-full max-w-md pt-0.5">
+              <div className="w-full h-px bg-moss/80 overflow-x-clip">
+                <motion.div
+                  style={{
+                    scaleX: phaseBarScaleX,
+                    transformOrigin: '0% 50%',
+                  }}
+                  className="h-full w-full bg-chlorophyll"
+                />
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Frosted glass Autumn dish strip (z-10, .glass-corridor) glides over the dimmed (0.72) moonlit meadow backdrop */}
+      <div className="relative z-10 w-full overflow-x-clip">
+        <SeasonalDishStrip
+          season="autumn"
+          stripId={SEASON_STRIP_IDS.autumn}
+          dishes={dishesBySeason.autumn}
+          mastheadLabel={UI_COPY[lang].seasonStrips.autumn.masthead}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function AutumnSeason() {
+  return (
+    <SeasonalChamber
+      id="season-autumn"
+      ariaLabel="Season 03: Autumn"
+      defaultMinHeight="540vh"
+      rootMargin="120% 0px"
+    >
+      <AutumnSeasonContent />
+    </SeasonalChamber>
+  );
+}
+
+========================================
+FILE: ./components/seasons/spring/CanopyGateIntro.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { motion, useTransform, type MotionValue } from 'motion/react';
+
+interface CanopyGateIntroProps {
+  /** Isolated scroll progress scoped strictly to #canopy-intro (0.00 -> 1.00). */
+  introProgress: MotionValue<number>;
+  /** Isolated scroll progress of the main stage track (0.00 -> 1.00) used only to exit the remaining ~1/5 edge strips past Hero. */
+  stageProgress: MotionValue<number>;
+  /** Normalized breakpoint marking the end of #hero-scrollytelling / start of #plating-stage. */
+  heroEndBreakpoint: number;
+}
+
+/**
+ * Foreground tropical foliage gate rendered at z-[25]:
+ * - Above the procedural CanopyMistLayer (z-[22]) and Udon bowl canvas (z-20).
+ * - Below z-30 headlines and z-40 HudHeader so EN / VI / KR switching works immediately at scrollY = 0.
+ *
+ * Choreography:
+ * - introProgress 0.00: _L and _R overlap generously across the center seam (+6% / -6% on 80vw wings), blur(0px), opacity: 1.
+ * - introProgress 0.00 -> 0.72: part outward retaining ~1/5 (20%) viewport width per side,
+ *   ramping filter blur(0px -> 8px) and opacity(1 -> 0.80).
+ * - stageProgress 0 -> heroEndBreakpoint * 0.65: smoothly slide remaining 1/5 edge strips out
+ *   and fade opacity 0.80 -> 0 so they never overlap parted headlines in Section 2+.
+ */
+export function CanopyGateIntro({
+  introProgress,
+  stageProgress,
+  heroEndBreakpoint,
+}: CanopyGateIntroProps) {
+  const exitEnd = Math.max(0.08, heroEndBreakpoint * 0.65);
+
+  const leftX = useTransform(
+    [introProgress, stageProgress],
+    ([intro, stage]: number[]) => {
+      const i = Math.min(1, Math.max(0, intro ?? 0));
+      const s = Math.min(1, Math.max(0, stage ?? 0));
+      if (i < 0.72) {
+        const t = i / 0.72;
+        const eased = t * t * (3 - 2 * t);
+        return `${(6 - 56 * eased).toFixed(2)}%`;
+      }
+      if (s <= 0.001) return '-50%';
+      const exitT = Math.min(1, s / exitEnd);
+      const exitEase = exitT * exitT * (3 - 2 * exitT);
+      return `${(-50 - 58 * exitEase).toFixed(2)}%`;
+    }
+  );
+
+  const rightX = useTransform(
+    [introProgress, stageProgress],
+    ([intro, stage]: number[]) => {
+      const i = Math.min(1, Math.max(0, intro ?? 0));
+      const s = Math.min(1, Math.max(0, stage ?? 0));
+      if (i < 0.72) {
+        const t = i / 0.72;
+        const eased = t * t * (3 - 2 * t);
+        return `${(-6 + 56 * eased).toFixed(2)}%`;
+      }
+      if (s <= 0.001) return '50%';
+      const exitT = Math.min(1, s / exitEnd);
+      const exitEase = exitT * exitT * (3 - 2 * exitT);
+      return `${(50 + 58 * exitEase).toFixed(2)}%`;
+    }
+  );
+
+  const leafOpacity = useTransform(
+    [introProgress, stageProgress],
+    ([intro, stage]: number[]) => {
+      const i = Math.min(1, Math.max(0, intro ?? 0));
+      const s = Math.min(1, Math.max(0, stage ?? 0));
+      if (i < 0.72) {
+        const t = i / 0.72;
+        return 1 - 0.2 * t;
+      }
+      if (s <= 0.001) return 0.8;
+      const exitT = Math.min(1, s / exitEnd);
+      return Math.max(0, 0.8 * (1 - exitT));
+    }
+  );
+
+  const leafFilter = useTransform(introProgress, (intro) => {
+    const i = Math.min(1, Math.max(0, intro));
+    const px = i >= 0.72 ? 8 : (i / 0.72) * 8;
+    return `blur(${px.toFixed(1)}px)`;
+  });
+
+  return (
+    <div
+      aria-hidden="true"
+      data-slot="canopy-gate-foreground"
+      className="fixed inset-0 z-[25] pointer-events-none overflow-x-clip select-none"
+    >
+      {/* Left canopy wing — generous overlap seals center seam at scrollY = 0 */}
+      <motion.div
+        style={{
+          x: leftX,
+          opacity: leafOpacity,
+          filter: leafFilter,
+        }}
+        className="absolute inset-y-0 left-0 w-[88vw] sm:w-[84vw] md:w-[80vw] will-change-transform"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/lush-greenery-tropical-plants_L.webp"
+          alt=""
+          draggable={false}
+          className="block h-full w-full object-cover object-left select-none"
+        />
+      </motion.div>
+
+      {/* Right canopy wing — generous overlap seals center seam at scrollY = 0 */}
+      <motion.div
+        style={{
+          x: rightX,
+          opacity: leafOpacity,
+          filter: leafFilter,
+        }}
+        className="absolute inset-y-0 right-0 w-[88vw] sm:w-[84vw] md:w-[80vw] will-change-transform"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/lush-greenery-tropical-plants_R.webp"
+          alt=""
+          draggable={false}
+          className="block h-full w-full object-cover object-right select-none"
+        />
+      </motion.div>
+    </div>
+  );
+}
+
+========================================
+FILE: ./components/seasons/spring/CanopyMistLayer.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { motion, useTransform, type MotionValue } from 'motion/react';
+
+interface CanopyMistLayerProps {
+  /** Isolated scroll progress scoped strictly to #canopy-intro (0.00 -> 1.00). */
+  introProgress: MotionValue<number>;
+}
+
+/**
+ * Lightweight, procedural atmospheric mist veil at z-[22]:
+ * - Sits between the Udon bowl canvas (z-20) and the foreground canopy wings (z-[25]).
+ * - Zero video or raster image assets: pure CSS radial gradients + inline SVG feTurbulence haze.
+ * - At introProgress 0.00: dense botanical mist veils the center seam (opacity: 0.85).
+ * - Across 0.00 -> 0.80: mist plumes drift outward and dissolve smoothly (opacity -> 0).
+ */
+export function CanopyMistLayer({ introProgress }: CanopyMistLayerProps) {
+  const veilOpacity = useTransform(introProgress, [0, 0.18, 0.8, 1], [0.85, 0.82, 0, 0]);
+  const leftPlumeX = useTransform(introProgress, [0, 0.8], ['0%', '-26%']);
+  const rightPlumeX = useTransform(introProgress, [0, 0.8], ['0%', '26%']);
+  const plumeScale = useTransform(introProgress, [0, 0.8], [1, 1.18]);
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      data-slot="canopy-mist-layer"
+      style={{ opacity: veilOpacity }}
+      className="fixed inset-0 z-[22] pointer-events-none overflow-x-clip select-none"
+    >
+      {/* Inline SVG fractal-noise atmospheric haze */}
+      <svg
+        className="absolute inset-0 h-full w-full opacity-[0.22] mix-blend-screen"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        viewBox="0 0 800 600"
+      >
+        <defs>
+          <filter id="nnv-canopy-mist-noise" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.008 0.018"
+              numOctaves="3"
+              seed="7"
+              result="noise"
+            />
+            <feColorMatrix
+              type="matrix"
+              values="
+                0 0 0 0 0.56
+                0 0 0 0 0.67
+                0 0 0 0 0.58
+                0 0 0 0.58 0"
+            />
+          </filter>
+          <radialGradient id="nnv-mist-seam-mask" cx="50%" cy="52%" r="54%">
+            <stop offset="0%" stopColor="white" stopOpacity="1" />
+            <stop offset="55%" stopColor="white" stopOpacity="0.68" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask id="nnv-mist-fade-mask">
+            <rect width="800" height="600" fill="url(#nnv-mist-seam-mask)" />
+          </mask>
+        </defs>
+        <rect
+          width="800"
+          height="600"
+          filter="url(#nnv-canopy-mist-noise)"
+          mask="url(#nnv-mist-fade-mask)"
+        />
+      </svg>
+
+      {/* Center seam dense botanical abyss veil */}
+      <motion.div
+        style={{ scale: plumeScale }}
+        className="absolute inset-0 will-change-transform"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 48% 62% at 50% 50%, rgba(14, 24, 19, 0.88) 0%, rgba(4, 10, 7, 0.62) 48%, transparent 82%)',
+          }}
+        />
+      </motion.div>
+
+      {/* Left drifting mist plume */}
+      <motion.div
+        style={{ x: leftPlumeX, scale: plumeScale }}
+        className="absolute inset-y-[-10%] -left-[12%] w-[78vw] will-change-transform canopy-mist-drift-left"
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 58% at 62% 48%, rgba(140, 162, 146, 0.34) 0%, rgba(28, 42, 34, 0.42) 38%, transparent 74%)',
+          }}
+        />
+      </motion.div>
+
+      {/* Right drifting mist plume */}
+      <motion.div
+        style={{ x: rightPlumeX, scale: plumeScale }}
+        className="absolute inset-y-[-10%] -right-[12%] w-[78vw] will-change-transform canopy-mist-drift-right"
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 58% at 38% 56%, rgba(140, 162, 146, 0.30) 0%, rgba(22, 36, 28, 0.44) 40%, transparent 76%)',
+          }}
+        />
+      </motion.div>
+    </motion.div>
+  );
+}
+
+========================================
+FILE: ./components/seasons/spring/SpringSeason.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import { SeasonalChamber } from '@/components/primitives/SeasonalChamber';
+import { SeasonalDishStrip } from '@/components/primitives/SeasonalDishStrip';
+import { UdonScrollJourney } from '@/components/stages/UdonScrollJourney';
+import { HeroScrollytelling } from '@/components/stages/HeroScrollytelling';
+import { PlatingStage } from '@/components/stages/PlatingStage';
+import { LifestyleStories } from '@/components/stages/LifestyleStories';
+import { UdonFinale } from '@/components/stages/UdonFinale';
+import { UI_COPY } from '@/data/ui-copy';
+import { SEASON_STRIP_IDS } from '@/lib/season-resolver';
+import { useEditorialStore } from '@/store/useEditorialStore';
+
+/**
+ * Season 01 — Spring (Isolated Module)
+ * Encapsulates CanopyGateIntro, CanopyMistLayer, UdonScrollJourney (222 frames),
+ * HeroScrollytelling, PlatingStage, LifestyleStories, UdonFinale (pedestal Δ: 0.00px),
+ * and the Spring SeasonalDishStrip (15 dishes from months 03, 04, 05).
+ * Unmounts cleanly via SeasonalChamber when scrolled far past into Summer/Autumn.
+ */
+function SpringSeasonContent() {
+  const { dishesBySeason, lang } = useEditorialStore();
+  return (
+    <>
+      <UdonScrollJourney>
+        <HeroScrollytelling />
+        <PlatingStage />
+        <LifestyleStories />
+        <UdonFinale />
+      </UdonScrollJourney>
+      <SeasonalDishStrip
+        season="spring"
+        stripId={SEASON_STRIP_IDS.spring}
+        dishes={dishesBySeason.spring}
+        mastheadLabel={UI_COPY[lang].seasonStrips.spring.masthead}
+      />
+    </>
+  );
+}
+
+export function SpringSeason() {
+  return (
+    <SeasonalChamber
+      id="season-spring"
+      ariaLabel="Season 01: Spring"
+      defaultMinHeight="1150vh"
+      rootMargin="120% 0px"
+      initiallyMounted
+    >
+      <SpringSeasonContent />
+    </SeasonalChamber>
+  );
+}
+
+========================================
+FILE: ./components/seasons/summer/SummerBokehLayer.tsx
+========================================
+
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'motion/react';
+
+interface BokehOrbSeed {
+  baseX: number;
+  baseY: number;
+  driftX: number;
+  driftY: number;
+  speedX: number;
+  speedY: number;
+  phase: number;
+  shimmerSpeed: number;
+  shimmerPhase: number;
+  radiusPx: number;
+  baseAlpha: number;
+  color: string;
+}
+
+const ORB_COUNT = 26;
+
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a += 0x6d2b79f5;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function createBokehOrbs(): BokehOrbSeed[] {
+  const rand = mulberry32(20260621);
+  const orbs: BokehOrbSeed[] = [];
+
+  for (let i = 0; i < ORB_COUNT; i++) {
+    // 10 orbs filtering through the upper-right sunlit canopy;
+    // 8 on the left flank; 8 on the right mid/lower flank (keeping center bowl & bottom caption calm).
+    let baseX: number;
+    let baseY: number;
+    let isWarmSun: boolean;
+
+    if (i < 10) {
+      baseX = 0.62 + rand() * 0.34;
+      baseY = 0.06 + rand() * 0.38;
+      isWarmSun = rand() < 0.72;
+    } else if (i < 18) {
+      baseX = 0.04 + rand() * 0.28;
+      baseY = 0.16 + rand() * 0.56;
+      isWarmSun = rand() < 0.38;
+    } else {
+      baseX = 0.70 + rand() * 0.26;
+      baseY = 0.38 + rand() * 0.38;
+      isWarmSun = rand() < 0.48;
+    }
+
+    const colorPoolWarm = [
+      '242, 201, 125', // #F2C97D sunlit amber
+      '232, 184, 90', // #E8B85A warm gold
+    ];
+    const colorPoolMist = [
+      '221, 233, 223', // #DDE9DF misty cool-white
+      '158, 209, 123', // #9ED17B botanical sage
+    ];
+    const palette = isWarmSun ? colorPoolWarm : colorPoolMist;
+    const color = palette[Math.floor(rand() * palette.length)];
+
+    const depth = rand(); // 0 = far/small, 1 = close/large soft bokeh
+    const radiusPx = 14 + depth * 46;
+    const baseAlpha = isWarmSun ? 0.075 + (1 - depth) * 0.085 : 0.06 + (1 - depth) * 0.07;
+
+    orbs.push({
+      baseX,
+      baseY,
+      driftX: 0.012 + rand() * 0.022,
+      driftY: 0.018 + rand() * 0.032,
+      speedX: 0.14 + rand() * 0.18,
+      speedY: 0.16 + rand() * 0.22,
+      phase: rand() * Math.PI * 2,
+      shimmerSpeed: 0.45 + rand() * 0.65,
+      shimmerPhase: rand() * Math.PI * 2,
+      radiusPx,
+      baseAlpha,
+      color,
+    });
+  }
+
+  return orbs;
+}
+
+const BOKEH_ORBS = createBokehOrbs();
+
+/**
+ * Lightweight, pure-code <canvas> warm-sunlit mist bokeh layer isolated inside #summer-motion-stage:
+ * - Zero image/video assets; 26 deterministic translucent radial orbs blending misty cool-white /
+ *   botanical sage (#DDE9DF, #9ED17B) with warm summer sunlight accents (#F2C97D, #E8B85A).
+ * - Biased gently toward the upper-right sunlit canopy and left/right flanks so center callouts
+ *   and lower caption text remain effortless to read.
+ * - Cleans up rAF & ResizeObserver automatically on SeasonalChamber unmount.
+ * - Freezes cleanly into a calm static frame under prefers-reduced-motion: reduce.
+ */
+export function SummerBokehLayer() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = (elapsedSec: number) => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'screen';
+      const vpScale = width < 640 ? 0.68 : 1;
+
+      for (let i = 0; i < BOKEH_ORBS.length; i++) {
+        const orb = BOKEH_ORBS[i];
+        const xNorm =
+          orb.baseX +
+          Math.sin(elapsedSec * orb.speedX + orb.phase) * orb.driftX +
+          Math.cos(elapsedSec * orb.speedX * 0.55 + orb.phase * 1.4) * (orb.driftX * 0.35);
+        // Gentle upward/diagonal float with smooth harmonic return
+        const yNorm =
+          orb.baseY -
+          Math.sin(elapsedSec * orb.speedY + orb.phase * 0.9) * orb.driftY +
+          Math.cos(elapsedSec * orb.speedY * 0.45 + orb.phase) * (orb.driftY * 0.3);
+
+        const x = xNorm * width;
+        const y = yNorm * height;
+
+        const shimmer = reducedMotion
+          ? 0.72
+          : 0.48 + 0.52 * (0.5 + 0.5 * Math.sin(elapsedSec * orb.shimmerSpeed + orb.shimmerPhase));
+
+        const r = orb.radiusPx * vpScale * (0.94 + shimmer * 0.12);
+        const alpha = orb.baseAlpha * shimmer;
+
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+        grad.addColorStop(0, `rgba(${orb.color}, ${(alpha * 1.25).toFixed(3)})`);
+        grad.addColorStop(0.45, `rgba(${orb.color}, ${(alpha * 0.68).toFixed(3)})`);
+        grad.addColorStop(0.78, `rgba(${orb.color}, ${(alpha * 0.22).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${orb.color}, 0)`);
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+    };
+
+    resize();
+    drawFrame(0);
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            resize();
+            if (reducedMotion) {
+              drawFrame(0);
+            }
+          })
+        : null;
+    resizeObserver?.observe(canvas);
+
+    if (!reducedMotion) {
+      const tick = (now: number) => {
+        drawFrame((now - startTime) / 1000);
+        rafId = window.requestAnimationFrame(tick);
+      };
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    return () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+      resizeObserver?.disconnect();
+    };
+  }, [reducedMotion]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      data-slot="summer-bokeh-layer"
+      className="pointer-events-none select-none absolute inset-0 z-[23] h-full w-full"
+    />
+  );
+}
+
+========================================
+FILE: ./components/seasons/summer/SummerCalloutOverlay.tsx
+========================================
+
+'use client';
+
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import summerCalloutsData from '@/public/frames/summer_callouts.json';
+import { useEditorialStore } from '@/store/useEditorialStore';
+import type { Locale } from '@/types/editorial';
+
+interface CalloutIngredient {
+  id: string;
+  labels: Record<Locale, string>;
+  color: string;
+}
+
+interface CalloutDataset {
+  width: number;
+  height: number;
+  frameCount: number;
+  ingredients: CalloutIngredient[];
+  tracks: Record<string, [number, number, number][]>;
+}
+
+const CALLOUTS = summerCalloutsData as unknown as CalloutDataset;
+
+const CALLOUT_ORDER: Record<string, string> = {
+  tortilla: '01',
+  lime: '02',
+  mango: '03',
+  tomato: '04',
+  hummus: '05',
+  kale: '06',
+};
+
+const SIDE_PREFERENCE: Record<string, 'left' | 'right'> = {
+  tortilla: 'right',
+  lime: 'left',
+  mango: 'right',
+  tomato: 'left',
+  hummus: 'right',
+  kale: 'left',
+};
+
+const TURNTABLE_FRAME_END = CALLOUTS.frameCount - 1; // 62
+const FADE_OUT_START_P = 0.34;
+const FADE_OUT_END_P = 0.44;
+
+export interface SummerCalloutOverlayProps {
+  frameIndex: number;
+  progress: number;
+  bowlDrawW: number;
+  bowlDrawH: number;
+  bowlTx: number;
+  bowlTy: number;
+  bowlScale: number;
+}
+
+interface ResolvedCallout {
+  id: string;
+  indexCode: string;
+  label: string;
+  color: string;
+  px: number;
+  py: number;
+  vis: number;
+  side: 'left' | 'right';
+  labelY: number;
+}
+
+function clamp(val: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, val));
+}
+
+export function SummerCalloutOverlay({
+  frameIndex,
+  progress,
+  bowlDrawW,
+  bowlDrawH,
+  bowlTx,
+  bowlTy,
+  bowlScale,
+}: SummerCalloutOverlayProps) {
+  const { lang } = useEditorialStore();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      setSize({ width: el.offsetWidth, height: el.offsetHeight });
+      setIsMobile(window.innerWidth < 640);
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(el);
+    }
+
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, []);
+
+  // Visible strictly during Phase 1 (0.00 -> 0.48), fading out cleanly before Phase 2.
+  const phaseOpacity = useMemo(() => {
+    if (frameIndex < 0 || frameIndex > TURNTABLE_FRAME_END || progress >= FADE_OUT_END_P) {
+      return 0;
+    }
+    if (progress <= FADE_OUT_START_P) return 1;
+    const t = (progress - FADE_OUT_START_P) / Math.max(0.001, FADE_OUT_END_P - FADE_OUT_START_P);
+    return clamp(1 - t, 0, 1);
+  }, [frameIndex, progress]);
+
+  const callouts = useMemo<ResolvedCallout[]>(() => {
+    if (
+      phaseOpacity <= 0.01 ||
+      size.width <= 0 ||
+      size.height <= 0 ||
+      bowlDrawW <= 0 ||
+      bowlDrawH <= 0
+    ) {
+      return [];
+    }
+
+    const safeFrame = clamp(Math.round(frameIndex), 0, TURNTABLE_FRAME_END);
+
+    // Map normalized [u, v] directly into full-viewport screen coordinates matching
+    // summer-bowl-layer's CSS transform (left: 50%, top: 50%, translate(-50%,-50%) translate3d(tx,ty,0) scale(s)).
+    const scaledW = bowlDrawW * bowlScale;
+    const scaledH = bowlDrawH * bowlScale;
+    const bowlCenterX = size.width * 0.5 + bowlTx;
+    const bowlCenterY = size.height * 0.5 + bowlTy;
+    const bowlLeft = bowlCenterX - scaledW * 0.5;
+    const bowlTop = bowlCenterY - scaledH * 0.5;
+
+    const items: ResolvedCallout[] = [];
+    for (const ing of CALLOUTS.ingredients) {
+      const track = CALLOUTS.tracks[ing.id];
+      const point = track?.[safeFrame];
+      if (!point) continue;
+
+      const [u, v, rawVis] = point;
+      const px = bowlLeft + u * scaledW;
+      const py = bowlTop + v * scaledH;
+      const side: 'left' | 'right' = SIDE_PREFERENCE[ing.id] ?? (u >= 0.5 ? 'right' : 'left');
+
+      items.push({
+        id: ing.id,
+        indexCode: CALLOUT_ORDER[ing.id] ?? '00',
+        label: ing.labels[lang] ?? ing.labels.en,
+        color: ing.color,
+        px,
+        py,
+        vis: clamp(rawVis, 0, 1),
+        side,
+        labelY: py,
+      });
+    }
+
+    // Cap mobile (< 640px) simultaneous labels to 3 to prevent crowding at 390×844.
+    let activeItems = items;
+    if (isMobile) {
+      activeItems = [...items]
+        .sort((a, b) => b.vis - a.vis)
+        .slice(0, 3);
+    }
+
+    // Resolve same-side vertical collisions with viewport-aware bounds (clearing HudHeader 56px & bottom caption).
+    const minGap = isMobile ? 44 : 48;
+    const topBound = 84;
+    const bottomBound = Math.max(topBound + minGap, size.height - (isMobile ? 168 : 156));
+
+    (['left', 'right'] as const).forEach((sideKey) => {
+      const group = activeItems
+        .filter((item) => item.side === sideKey)
+        .sort((a, b) => a.py - b.py);
+
+      for (let i = 0; i < group.length; i += 1) {
+        if (i === 0) {
+          group[i].labelY = clamp(group[i].py, topBound, bottomBound);
+        } else {
+          const prevY = group[i - 1].labelY;
+          group[i].labelY = clamp(
+            Math.max(group[i].py, prevY + minGap),
+            topBound,
+            bottomBound
+          );
+        }
+      }
+
+      for (let i = group.length - 2; i >= 0; i -= 1) {
+        if (group[i + 1].labelY - group[i].labelY < minGap) {
+          group[i].labelY = Math.max(topBound, group[i + 1].labelY - minGap);
+        }
+      }
+    });
+
+    return activeItems;
+  }, [
+    bowlDrawH,
+    bowlDrawW,
+    bowlScale,
+    bowlTx,
+    bowlTy,
+    frameIndex,
+    isMobile,
+    lang,
+    phaseOpacity,
+    size.height,
+    size.width,
+  ]);
+
+  if (phaseOpacity <= 0.01) {
+    return (
+      <div
+        ref={containerRef}
+        className="pointer-events-none absolute inset-0 z-[25]"
+        aria-hidden="true"
+      />
+    );
+  }
+
+  const leaderLen = isMobile ? 22 : 76;
+  const maxBoxWidth = isMobile ? 132 : 210;
+  const safeMargin = isMobile ? 8 : 20;
+
+  return (
+    <div
+      ref={containerRef}
+      data-slot="summer-callout-overlay"
+      aria-hidden="true"
+      style={{ opacity: phaseOpacity }}
+      className="pointer-events-none absolute inset-0 z-[25] transition-opacity duration-150"
+    >
+      {/* Crisp 1px SVG leader lines */}
+      <svg
+        width={size.width || 1}
+        height={size.height || 1}
+        className="absolute inset-0 overflow-visible"
+      >
+        {callouts.map((c) => {
+          const dir = c.side === 'right' ? 1 : -1;
+          const elbowX = clamp(
+            c.px + dir * (leaderLen * 0.52),
+            safeMargin,
+            Math.max(safeMargin, size.width - safeMargin)
+          );
+          const rawEndX = c.px + dir * leaderLen;
+          const endX = isRightClampedEndX(c.side, rawEndX, size.width, maxBoxWidth, safeMargin);
+          const lineOpacity = clamp(c.vis * 0.92, 0.35, 0.95);
+
+          return (
+            <g key={c.id} opacity={lineOpacity}>
+              <polyline
+                points={`${c.px},${c.py} ${elbowX},${c.labelY} ${endX},${c.labelY}`}
+                fill="none"
+                stroke="#68A357"
+                strokeWidth="1"
+              />
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Square 4x4px 0px-radius anchor dots + unclipped JetBrains Mono telemetry tags */}
+      {callouts.map((c) => {
+        const dir = c.side === 'right' ? 1 : -1;
+        const isRight = c.side === 'right';
+        const rawEndX = c.px + dir * leaderLen;
+        const endX = isRightClampedEndX(c.side, rawEndX, size.width, maxBoxWidth, safeMargin);
+
+        const rightBoxLeft = clamp(
+          endX + 6,
+          safeMargin,
+          Math.max(safeMargin, size.width - maxBoxWidth - safeMargin)
+        );
+        const leftBoxRight = clamp(
+          size.width - endX + 6,
+          safeMargin,
+          Math.max(safeMargin, size.width - maxBoxWidth - safeMargin)
+        );
+
+        return (
+          <React.Fragment key={c.id}>
+            <div
+              style={{
+                left: `${c.px}px`,
+                top: `${c.py}px`,
+                opacity: clamp(c.vis, 0.35, 1),
+                transform: 'translate(-50%, -50%)',
+              }}
+              className="absolute w-1 h-1 bg-chlorophyll"
+            />
+            <div
+              style={{
+                left: isRight ? `${rightBoxLeft}px` : undefined,
+                right: !isRight ? `${leftBoxRight}px` : undefined,
+                top: `${c.labelY}px`,
+                maxWidth: `${maxBoxWidth}px`,
+                opacity: clamp(c.vis, 0.3, 1),
+                transform: 'translateY(-50%)',
+              }}
+              className={`absolute bg-botanical/92 border border-moss px-2 py-1 whitespace-nowrap ${
+                isRight ? 'text-left' : 'text-right'
+              }`}
+            >
+              <div className="font-mono text-[8px] sm:text-[9px] leading-none tracking-[0.1em] uppercase text-chlorophyll">
+                {`[ ${c.indexCode} // ${c.id.toUpperCase()} ]`}
+              </div>
+              <div className="font-mono text-[9px] sm:text-[10px] leading-tight tracking-[0.02em] text-cream mt-0.5">
+                {c.label}
+              </div>
+            </div>
+          </React.Fragment>
+        );
+      })}
+    </div>
+  );
+}
+
+function isRightClampedEndX(
+  side: 'left' | 'right',
+  rawEndX: number,
+  viewportW: number,
+  maxBoxWidth: number,
+  safeMargin: number
+): number {
+  if (side === 'right') {
+    const maxEnd = Math.max(safeMargin, viewportW - maxBoxWidth - safeMargin - 6);
+    return clamp(rawEndX, safeMargin, maxEnd);
+  }
+  const minEnd = Math.min(viewportW - safeMargin, maxBoxWidth + safeMargin + 6);
+  return clamp(rawEndX, minEnd, Math.max(minEnd, viewportW - safeMargin));
+}
+
+========================================
+FILE: ./components/seasons/summer/SummerPedestalDebugOverlay.tsx
+========================================
+
+'use client';
+
+import React from 'react';
+import type { SummerPedestalSolution } from '@/data/summer-calibration';
+import { SUMMER_CALIBRATION } from '@/data/summer-calibration';
+
+interface SummerPedestalDebugOverlayProps {
+  progress: number;
+  onProgressChange: (value: number) => void;
+  showCrosshairs: boolean;
+  onToggleCrosshairs: () => void;
+  viewport: { w: number; h: number };
+  solution: SummerPedestalSolution;
+  islandOpacity?: number;
+  pedestalBlend?: number;
+  activeBowlScale?: number;
+}
+
+const PRESET_STOPS = [
+  { label: '0.25', value: 0.25 },
+  { label: '0.65', value: 0.65 },
+  { label: '0.82', value: 0.82 },
+  { label: '1.00', value: 1 },
+] as const;
+
+export function SummerPedestalDebugOverlay({
+  progress,
+  onProgressChange,
+  showCrosshairs,
+  onToggleCrosshairs,
+  viewport,
+  solution,
+  islandOpacity = 1,
+  pedestalBlend = 1,
+  activeBowlScale = 1,
+}: SummerPedestalDebugOverlayProps) {
+  const { anchor } = solution;
+  const clearanceOk = solution.headerClearancePx >= 0;
+  const deltaOk = solution.deltaPx < 1;
+
+  return (
+    <>
+      {/* Full-viewport crosshairs & clearance guides */}
+      {showCrosshairs ? (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-[45] pointer-events-none"
+        >
+          {/* HudHeader bottom line (56px) */}
+          <div
+            style={{ top: `${SUMMER_CALIBRATION.hudHeaderHeightPx}px` }}
+            className="absolute inset-x-0 border-t border-dashed border-amber-400/75"
+          >
+            <span className="absolute right-2 top-0.5 bg-black/80 px-1 font-mono text-[9px] text-amber-300 tabular-nums">
+              {`HudHeader ${SUMMER_CALIBRATION.hudHeaderHeightPx}px`}
+            </span>
+          </div>
+
+          {/* Top-most floating ingredient crown guide */}
+          <div
+            style={{ top: `${solution.topIngredientScreenY}px` }}
+            className={`absolute inset-x-0 border-t border-dotted ${
+              clearanceOk ? 'border-emerald-400/75' : 'border-red-500'
+            }`}
+          >
+            <span
+              className={`absolute left-2 -top-4 bg-black/80 px-1 font-mono text-[9px] tabular-nums ${
+                clearanceOk ? 'text-emerald-300' : 'text-red-400'
+              }`}
+            >
+              {`topIngredient y=${solution.topIngredientScreenY.toFixed(0)}px (clr=${solution.headerClearancePx.toFixed(0)}px)`}
+            </span>
+          </div>
+
+          {/* Inner arch width bracket at moss plateau height */}
+          <div
+            style={{
+              left: `${solution.mossScreenX - solution.archInnerWidthPx * 0.5}px`,
+              top: `${solution.mossScreenY - 10}px`,
+              width: `${solution.archInnerWidthPx}px`,
+              height: '20px',
+            }}
+            className="absolute border-x border-emerald-400/80"
+          />
+
+          {/* islandMossCenter crosshair (emerald) */}
+          <div
+            style={{
+              left: `${solution.mossScreenX}px`,
+              top: `${solution.mossScreenY}px`,
+            }}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+          >
+            <div className="w-10 h-px bg-emerald-400" />
+            <div className="h-10 w-px bg-emerald-400 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
+            <span className="absolute left-4 top-2 whitespace-nowrap bg-black/85 px-1 font-mono text-[9px] text-emerald-300 tabular-nums">
+              {`moss (${solution.mossScreenX.toFixed(0)}, ${solution.mossScreenY.toFixed(0)})`}
+            </span>
+          </div>
+
+          {/* bowlBottom crosshair (red) */}
+          <div
+            style={{
+              left: `${solution.bowlBottomScreenX}px`,
+              top: `${solution.bowlBottomScreenY}px`,
+            }}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+          >
+            <div className="w-6 h-px bg-red-500" />
+            <div className="h-6 w-px bg-red-500 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
+          </div>
+        </div>
+      ) : null}
+
+      {/* Floating scrubber & telemetry HUD */}
+      <div
+        data-slot="summer-pedestal-debug-hud"
+        className="fixed bottom-16 sm:bottom-4 left-4 z-50 w-[300px] sm:w-[340px] bg-black/90 backdrop-blur-md border border-emerald-500/80 p-3 font-mono text-[10px] leading-snug text-neutral-100 pointer-events-auto"
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-emerald-500/40 pb-2 mb-2">
+          <span className="text-emerald-400 tracking-wider uppercase font-medium">
+            [ DEBUG // SUMMER-PEDESTAL ]
+          </span>
+          <button
+            type="button"
+            onClick={onToggleCrosshairs}
+            className="px-1.5 py-0.5 border border-emerald-500/60 text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+          >
+            {showCrosshairs ? 'MARKS: ON' : 'MARKS: OFF'}
+          </button>
+        </div>
+
+        <label className="block mb-2">
+          <div className="flex items-center justify-between text-[10px] mb-1">
+            <span className="text-neutral-400">
+              {`P${anchor.phase} // ${anchor.phaseLabel}`}
+            </span>
+            <span className="text-emerald-300 tabular-nums">
+              {`p=${progress.toFixed(2)}  i=${String(anchor.islandIndex + 1).padStart(2, '0')}  b=${String(anchor.localIndex + 1).padStart(2, '0')}/63`}
+            </span>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.01}
+            value={progress}
+            onChange={(e) => onProgressChange(parseFloat(e.target.value))}
+            className="w-full accent-emerald-500 cursor-pointer"
+          />
+        </label>
+
+        <div className="flex items-center gap-1 mb-2">
+          {PRESET_STOPS.map((stop) => (
+            <button
+              key={stop.label}
+              type="button"
+              onClick={() => onProgressChange(stop.value)}
+              className={`flex-1 py-0.5 border text-[9px] tabular-nums cursor-pointer ${
+                Math.abs(progress - stop.value) < 0.015
+                  ? 'border-emerald-400 bg-emerald-500/25 text-emerald-200'
+                  : 'border-neutral-600 text-neutral-300 hover:border-emerald-400'
+              }`}
+            >
+              {stop.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[9px] text-neutral-300 tabular-nums border-t border-neutral-800 pt-2">
+          <span>{`vp: ${viewport.w}×${viewport.h}`}</span>
+          <span>{`island α: ${islandOpacity.toFixed(2)}`}</span>
+          <span>{`blend: ${pedestalBlend.toFixed(2)}`}</span>
+          <span>{`scale: ${activeBowlScale.toFixed(2)}×`}</span>
+          <span>{`moss: (${solution.mossScreenX.toFixed(0)}, ${solution.mossScreenY.toFixed(0)})`}</span>
+          <span>{`anchor: (${anchor.bowlU.toFixed(3)}, ${anchor.bowlV.toFixed(3)})`}</span>
+          <span className={clearanceOk ? 'text-emerald-400' : 'text-red-400'}>
+            {`hdrClr: ${solution.headerClearancePx.toFixed(0)}px`}
+          </span>
+          <span className={deltaOk ? 'text-emerald-400' : 'text-red-400'}>
+            {`Δ: ${solution.deltaPx.toFixed(2)}px`}
+          </span>
+        </div>
+      </div>
+    </>
+  );
+}
+
+========================================
+FILE: ./components/seasons/summer/SummerSeason.tsx
+========================================
+
+'use client';
+
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
+import summerManifest from '@/public/frames/summer_manifest.json';
+import { AlphaSequenceCanvas } from '@/components/capital';
+import { SeasonalChamber } from '@/components/primitives/SeasonalChamber';
+import { SeasonalDishStrip } from '@/components/primitives/SeasonalDishStrip';
+import { ScrollPartingHeadline } from '@/components/primitives/ScrollPartingHeadline';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { SummerBokehLayer } from '@/components/seasons/summer/SummerBokehLayer';
+import { SummerCalloutOverlay } from '@/components/seasons/summer/SummerCalloutOverlay';
+import { SummerPedestalDebugOverlay } from '@/components/seasons/summer/SummerPedestalDebugOverlay';
+import { solveSummerPedestal } from '@/data/summer-calibration';
+import { UI_COPY } from '@/data/ui-copy';
+import { SEASON_STRIP_IDS } from '@/lib/season-resolver';
+import { useEditorialStore } from '@/store/useEditorialStore';
+
+const HERO_ISLAND_FRAMES = ['/frames/mossy_rock_island/frame_0001.webp'];
+const TURNTABLE_FRAMES = summerManifest.sequences.vegan_bowl_turntable.frames; // 63
+const DROPPING_FRAMES = summerManifest.sequences.ingredients_dropping.frames; // 63
+const FOREGROUND_BRANCH_SRC = '/images/tree-foreground-summer.webp';
+const FOREGROUND_BRANCH_LEFT_FEATHER_MASK =
+  'linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.72) 6%, rgba(0, 0, 0, 1) 11%, rgba(0, 0, 0, 1) 100%)';
+
+const TURNTABLE_COUNT = TURNTABLE_FRAMES.length; // 63
+const DROPPING_COUNT = DROPPING_FRAMES.length; // 63
+const UNIFIED_BOWL_COUNT = TURNTABLE_COUNT + DROPPING_COUNT; // 126
+
+function clamp01(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(1, Math.max(0, value));
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = clamp01((x - edge0) / Math.max(0.0001, edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
+const SUMMER_COPY = {
+  en: {
+    seasonTag: '[ SEASON 02 // SUMMER ]',
+    phase1Tag: '[ 01 // SOLO ORBIT ]',
+    phase2Tag: '[ 02 // ISLAND LANDING ]',
+    phase3Tag: '[ 03 // FINAL ASCENT ]',
+    title: 'Summer botanical bowl',
+    italicKeyword: 'botanical',
+    subtitle:
+      'Golden mango, creamy hummus, red & white beans, purple & green kale, cherry tomatoes, crisp tortilla & lime descending onto a mossy stone island.',
+    ingredientsTelemetry: 'MANGO · HUMMUS · BEANS · KALE · TOMATO · TORTILLA · LIME',
+  },
+  vi: {
+    seasonTag: '[ MÙA 02 // HẠ ]',
+    phase1Tag: '[ 01 // QUỸ ĐẠO ĐƠN ]',
+    phase2Tag: '[ 02 // ĐÁP ĐẢO RÊU ]',
+    phase3Tag: '[ 03 // NÂNG BÁT HOÀN THIỆN ]',
+    title: 'Bát thảo mộc mùa hạ',
+    italicKeyword: 'thảo mộc',
+    subtitle:
+      'Xoài vàng, hummus mịn, đậu đỏ & trắng, cải xoăn tím & xanh, cà chua bi, bánh tortilla giòn và chanh tươi hạ cánh xuống đảo đá rêu.',
+    ingredientsTelemetry: 'XOÀI · HUMMUS · ĐẬU · KALE · CÀ CHUA · TORTILLA · CHANH',
+  },
+  ko: {
+    seasonTag: '[ 계절 02 // 여름 ]',
+    phase1Tag: '[ 01 // 솔로 오빗 ]',
+    phase2Tag: '[ 02 // 이끼 섬 착륙 ]',
+    phase3Tag: '[ 03 // 파이널 리프트 ]',
+    title: '여름 보태니컬 보울',
+    italicKeyword: '보태니컬',
+    subtitle:
+      '황금 망고, 크리미 후무스, 강낭콩·흰콩, 보라·초록 케일, 방울토마토, 바삭한 토르티야와 라임이 이끼 낀 바위 섬 위로 내려앉습니다.',
+    ingredientsTelemetry: '망고 · 후무스 · 콩 · 케일 · 토마토 · 토르티야 · 라임',
+  },
+} as const;
+
+function SummerSeasonContent() {
+  const { dishesBySeason, lang } = useEditorialStore();
+  const copy = SUMMER_COPY[lang];
+  const stageRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [viewport, setViewport] = useState({ w: 1280, h: 800 });
+
+  // Query-gated ?debug=summer-pedestal sandbox (SSR/static-safe via useEffect).
+  const [debugMode, setDebugMode] = useState(false);
+  const [debugProgress, setDebugProgress] = useState(0.25);
+  const [debugShowMarks, setDebugShowMarks] = useState(true);
+
+  // Layer 2: one unified array ([...vegan_bowl_turntable, ...ingredients_dropping])
+  // so Phase 1 -> Phase 2 has zero cache reset or blank flash.
+  const unifiedBowlFrames = useMemo<string[]>(() => {
+    const turntableUrls = TURNTABLE_FRAMES.map((name) => `/frames/vegan_bowl_turntable/${name}`);
+    const droppingUrls = DROPPING_FRAMES.map((name) => `/frames/ingredients_dropping/${name}`);
+    return [...turntableUrls, ...droppingUrls];
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('debug') === 'summer-pedestal') {
+      setDebugMode(true);
+      const rawP = params.get('p');
+      if (rawP !== null) {
+        const parsed = parseFloat(rawP);
+        if (Number.isFinite(parsed)) {
+          setDebugProgress(clamp01(parsed));
+        }
+      }
+    }
+
+    const updateVp = () => {
+      setViewport({
+        w: window.innerWidth || 1280,
+        h: window.innerHeight || 800,
+      });
+    };
+    updateVp();
+    window.addEventListener('resize', updateVp);
+    return () => window.removeEventListener('resize', updateVp);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ['start start', 'end end'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (!debugMode) {
+      setScrollProgress(clamp01(latest));
+    }
+  });
+
+  const activeProgress = debugMode ? debugProgress : scrollProgress;
+
+  // Sync waterfall video playback with prefers-reduced-motion.
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (reducedMotion) {
+      vid.pause();
+    } else {
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Autoplay may be blocked by browser policy; silent fallback to first frame.
+        });
+      }
+    }
+  }, [reducedMotion]);
+
+  // 2-phase dark frosted scrim over waterfall video (z-0 -> z-[5]):
+  // Phase 1 (0.00 -> 0.42): veil 0.48 & video blur 1.5px for sharp bowl + callouts.
+  // Phase 2 (0.42 -> 0.82): veil 0.26 & crisp 0px water behind rising mossy island.
+  // Phase 3 (0.82 -> 1.00) & #season-summer-strip: veil 0.46 & blur 1.5px.
+  const easeToPhase2 = smoothstep(0.36, 0.54, activeProgress);
+  const easeToPhase3 = smoothstep(0.78, 0.94, activeProgress);
+  const scrimAlpha = 0.48 - 0.22 * easeToPhase2 + 0.2 * easeToPhase3;
+  const videoBlurPx = reducedMotion ? 0 : 1.5 - 1.5 * easeToPhase2 + 1.5 * easeToPhase3;
+
+  // 9:16 Waterfall vertical pan (0.00 -> 0.68, locked permanently at base for Phase 3 & #season-summer-strip):
+  // - Desktop (1280×800): h-[180vh], y: 0% -> -40% glides crest -> cascade -> pool base (watermark cropped).
+  // - Mobile  (390×844):  h-[180vh], y: 0% -> -32% keeps pool base behind island & watermark below viewport.
+  const waterfallPanT = reducedMotion ? 1 : smoothstep(0.0, 0.68, activeProgress);
+  const waterfallMaxPanPct = viewport.w < 640 ? -32 : -40;
+  const waterfallPanY = `${(waterfallPanT * waterfallMaxPanPct).toFixed(3)}%`;
+
+  // Phase 2 pedestal solution (exact Δ = 0.00px on islandMossCenter 0.51, 0.525).
+  const solution = useMemo(
+    () => solveSummerPedestal(viewport.w, viewport.h, activeProgress),
+    [viewport.w, viewport.h, activeProgress]
+  );
+
+  const bowlUnifiedProgress =
+    UNIFIED_BOWL_COUNT > 1 ? solution.anchor.unifiedIndex / (UNIFIED_BOWL_COUNT - 1) : 0;
+
+  // Phase 2 island physical upward rise (+42vh -> 0px across 0.34 -> 0.56);
+  // Phase 3 (0.82 -> 1.00): pinned completely stationary at z-0, softly dimming 1.0 -> 0.72 as strip approaches.
+  const islandReveal = smoothstep(0.32, 0.48, activeProgress);
+  const islandRiseT = smoothstep(0.34, 0.56, activeProgress);
+  const islandRiseOffsetPx = (1 - islandRiseT) * Math.round(viewport.h * 0.42);
+  const liftT = smoothstep(0.82, 1, activeProgress);
+  const islandOpacity = islandReveal * (1 - 0.28 * liftT);
+
+  // Contact shadow fades in as the bowl lands (0.48 -> 0.62), then fades out as the bowl lifts (0.82 -> 0.96).
+  const shadowFadeIn = smoothstep(0.48, 0.62, activeProgress);
+  const shadowFadeOut = 1 - smoothstep(0.82, 0.96, activeProgress);
+  const shadowOpacity = shadowFadeIn * shadowFadeOut * 0.65;
+
+  // Phase 1 -> Phase 2: ease bowl from solo orbit into solveSummerPedestal (0.36 -> 0.56)
+  // so it lands flush on lowered mossCenter (0.51, 0.578) before the main cascade completes at p=0.82.
+  const pedestalBlend = smoothstep(0.36, 0.56, activeProgress);
+  const isMobile = viewport.w < 640;
+  const maxSoloScaleByHeight = Math.max(
+    1,
+    ((viewport.h - 220) / Math.max(1, solution.bowlDrawH * 0.92))
+  );
+  const soloHeroScale = Math.min(isMobile ? 1.25 : 1.32, maxSoloScaleByHeight);
+  const soloTranslateX = 0;
+  const soloTranslateY = isMobile ? -44 : -56;
+
+  const baseBowlScale = soloHeroScale + (solution.bowlScale - soloHeroScale) * pedestalBlend;
+  const baseBowlTx =
+    soloTranslateX + (solution.bowlTranslateX - soloTranslateX) * pedestalBlend;
+  const baseBowlTy =
+    soloTranslateY + (solution.bowlTranslateY - soloTranslateY) * pedestalBlend;
+
+  // Phase 3 (0.82 -> 1.00): pin island & smoothly scale up + lift the completed bowl (frame_0063.webp) upward.
+  const liftTargetScale = isMobile ? 1.25 : 1.3;
+  const liftTargetYOffset = Math.round(viewport.h * (isMobile ? -0.16 : -0.18));
+  const activeBowlScale = baseBowlScale + (liftTargetScale - baseBowlScale) * liftT;
+  const activeBowlTx = baseBowlTx;
+  const activeBowlTy = baseBowlTy + liftTargetYOffset * liftT;
+
+  // Parting mossy-branch curtain (p = 0.00 -> 0.58):
+  // Crisp smaller inward arch (0.82x, 0px blur) -> larger (1.32x) retreating strongly top-right (+X, -Y)
+  // with bokeh blur (5px), leaving a soft blurred fern & vine peek at top-right across 0.58 -> 1.00.
+  const branchT = smoothstep(0, 0.58, activeProgress);
+  const branchScale = reducedMotion ? 1 : 0.82 + 0.5 * branchT;
+  const branchTxPct = reducedMotion ? 22 : (isMobile ? 38 : 34) * branchT;
+  const branchTyPct = reducedMotion ? -18 : (isMobile ? -26 : -30) * branchT;
+  const branchBlurPx = reducedMotion ? 2 : 5 * branchT;
+
+  const phaseBarScaleX = useTransform(scrollYProgress, [0, 1], [0.02, 1]);
+  const captionOpacity = debugMode ? 0.92 : undefined;
+  const captionScrollOpacity = useTransform(scrollYProgress, [0, 0.08, 0.92, 1], [0.85, 1, 1, 0.72]);
+  const activePhaseTag =
+    activeProgress >= 0.82
+      ? copy.phase3Tag
+      : activeProgress > 0.46
+        ? copy.phase2Tag
+        : copy.phase1Tag;
+
+  return (
+    <div className="relative w-full overflow-x-clip bg-abyss">
+      {/* SHARED SUMMER BACKDROP (z-0): spans BOTH #summer-motion-stage AND <SeasonalDishStrip season="summer" /> */}
+      <div
+        aria-hidden="true"
+        data-slot="summer-shared-island-backdrop"
+        className={
+          debugMode
+            ? 'fixed inset-0 z-0 h-screen w-full overflow-x-clip pointer-events-none bg-abyss'
+            : 'sticky top-0 z-0 h-screen w-full overflow-x-clip pointer-events-none bg-abyss'
+        }
+      >
+        {/* Waterfall video layer (z-0): 9:16 vertical pan crest -> cascade -> locked pool base */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-abyss">
+          <motion.div
+            data-slot="summer-waterfall-pan"
+            style={{
+              transform: `translate3d(0, ${waterfallPanY}, 0)`,
+              willChange: 'transform',
+            }}
+            className="relative h-[180vh] w-full bg-abyss"
+          >
+            <video
+              ref={videoRef}
+              autoPlay={!reducedMotion}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              style={{
+                transform: 'scale(1.03)',
+                filter: `blur(${videoBlurPx.toFixed(2)}px)`,
+                willChange: 'filter',
+              }}
+              className="h-full w-full object-cover object-center bg-abyss"
+            >
+              <source src="/video/water-flowing-black-cliff.webm" type="video/webm" />
+              <source src="/video/water-flowing-black-cliff.mp4" type="video/mp4" />
+            </video>
+          </motion.div>
+        </div>
+
+        {/* 2-phase dark scrim (z-[5]): strictly between <video> and summer-island-layer */}
+        <div
+          aria-hidden="true"
+          data-slot="summer-frosted-scrim"
+          className="pointer-events-none absolute inset-0 z-[5]"
+          style={{
+            backgroundColor: `rgba(4, 10, 7, ${scrimAlpha.toFixed(3)})`,
+            backdropFilter: 'none',
+            WebkitBackdropFilter: 'none',
+          }}
+        />
+
+        {/* Ambient botanical abyss vignette */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[6]"
+          style={{
+            background:
+              'radial-gradient(ellipse 68% 54% at 50% 58%, rgba(104, 163, 87, 0.09) 0%, rgba(4, 10, 7, 0.25) 48%, rgba(4, 10, 7, 0.68) 100%)',
+          }}
+        />
+
+        {/* LAYER 1 (z-0): Front-facing Mossy Rock Island (rises from below, locks pinned underneath strip) */}
+        <div
+          data-slot="summer-island-layer"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-10"
+          style={{
+            width: `${solution.islandDrawW}px`,
+            height: `${solution.islandDrawH}px`,
+            opacity: islandOpacity,
+            transform: `translate(-50%, -50%) translate3d(${solution.islandTranslateX}px, ${
+              solution.islandTranslateY + islandRiseOffsetPx
+            }px, 0)`,
+            willChange: 'transform, opacity',
+          }}
+        >
+          <AlphaSequenceCanvas
+            frames={HERO_ISLAND_FRAMES}
+            progress={1}
+            useImageBitmap={false}
+            priorityCount={1}
+            objectFit="contain"
+            className="w-full h-full"
+          />
+        </div>
+      </div>
+
+      {/* Pull #summer-motion-stage flush up over the shared sticky z-0 backdrop (0px top gap) */}
+      <section
+        ref={stageRef}
+        id="summer-motion-stage"
+        aria-label="Summer Botanical Bowl 3-phase scroll showcase"
+        className="relative z-10 -mt-[100vh] min-h-[380vh] md:min-h-[420vh] w-full overflow-x-clip bg-transparent border-b border-moss/80"
+      >
+        <div
+          className={
+            debugMode
+              ? 'fixed inset-0 z-30 w-full h-screen overflow-x-clip bg-transparent'
+              : 'sticky top-0 h-screen w-full overflow-x-clip'
+          }
+        >
+
+          {/* CONTACT SHADOW (z-[15]): Fades in beneath bowl base inside the root arch */}
+          <div
+            aria-hidden="true"
+            data-slot="summer-bowl-shadow"
+            className="pointer-events-none absolute z-[15]"
+            style={{
+              left: `${solution.mossScreenX}px`,
+              top: `${solution.mossScreenY}px`,
+              width: `${solution.shadowWidthPx}px`,
+              height: `${solution.shadowHeightPx}px`,
+              transform: 'translate(-50%, -48%)',
+              opacity: shadowOpacity,
+              background:
+                'radial-gradient(ellipse at center, #040A07 0%, rgba(4, 10, 7, 0.72) 48%, rgba(4, 10, 7, 0) 78%)',
+            }}
+          />
+
+          {/* LAYER 2 (z-20): Solo Bowl Orbit (P1) -> Smooth ease into Island Drop (P2) */}
+          <div
+            data-slot="summer-bowl-layer"
+            className="pointer-events-none absolute left-1/2 top-1/2 z-20"
+            style={{
+              width: `${solution.bowlDrawW}px`,
+              height: `${solution.bowlDrawH}px`,
+              transform: `translate(-50%, -50%) translate3d(${activeBowlTx}px, ${activeBowlTy}px, 0) scale(${activeBowlScale})`,
+              clipPath: 'inset(0 0 2.5% 0)',
+              willChange: 'transform',
+            }}
+          >
+            <AlphaSequenceCanvas
+              frames={unifiedBowlFrames}
+              progress={bowlUnifiedProgress}
+              useImageBitmap={false}
+              priorityCount={24}
+              objectFit="contain"
+              className="w-full h-full"
+            />
+          </div>
+
+          {/* WARM SUNLIT MIST BOKEH (z-[23]): pure-code <canvas> orbs biased to upper-right canopy & flanks */}
+          <SummerBokehLayer />
+
+          {/* PARTING MOSSY BRANCH CURTAIN (z-[24]): clipped to h-screen so upward retreat never bleeds above stage */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[24] overflow-hidden"
+          >
+            <img
+              src={FOREGROUND_BRANCH_SRC}
+              alt=""
+              decoding="async"
+              data-slot="summer-foreground-branch"
+              style={{
+                transformOrigin: 'top right',
+                transform: `translate3d(${branchTxPct.toFixed(2)}%, ${branchTyPct.toFixed(2)}%, 0) scale(${branchScale.toFixed(3)})`,
+                filter: `blur(${branchBlurPx.toFixed(2)}px)`,
+                maskImage: FOREGROUND_BRANCH_LEFT_FEATHER_MASK,
+                WebkitMaskImage: FOREGROUND_BRANCH_LEFT_FEATHER_MASK,
+                willChange: 'transform, filter',
+              }}
+              className="pointer-events-none select-none absolute -right-[12vw] -top-[4vh] sm:-right-[10vw] sm:-top-[5vh] w-[116vw] sm:w-[88vw] md:w-[82vw] max-w-[1120px] h-auto"
+            />
+          </div>
+
+          {/* CALLOUT LAYER (z-[25]): Full-viewport unclipped SVG leader lines + JetBrains Mono tags */}
+          <SummerCalloutOverlay
+            frameIndex={solution.anchor.phase === 1 ? solution.anchor.localIndex : -1}
+            progress={activeProgress}
+            bowlDrawW={solution.bowlDrawW}
+            bowlDrawH={solution.bowlDrawH}
+            bowlTx={activeBowlTx}
+            bowlTy={activeBowlTy}
+            bowlScale={activeBowlScale}
+          />
+
+          {/* Top phase telemetry tags */}
+          <div className="pointer-events-none absolute inset-x-0 top-16 md:top-20 z-30 flex flex-col items-center px-gutter-md md:px-gutter-lg">
+            <div className="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-xs mb-gutter-xs">
+              <TelemetryTag tone="chlorophyll">{copy.seasonTag}</TelemetryTag>
+              <TelemetryTag tone="sage">{activePhaseTag}</TelemetryTag>
+            </div>
+          </div>
+
+          {/* Bottom editorial caption with subtle abyss gradient scrim */}
+          <motion.div
+            style={{ opacity: captionOpacity ?? captionScrollOpacity }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-gutter-sm px-gutter-md md:px-gutter-lg pt-14 pb-5 md:pb-7"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(4, 10, 7, 0.96) 0%, rgba(4, 10, 7, 0.78) 52%, rgba(4, 10, 7, 0) 100%)',
+              }}
+            />
+            <ScrollPartingHeadline
+              title={copy.title}
+              italicKeyword={copy.italicKeyword}
+              targetRef={stageRef}
+              maxPushPx={72}
+              className="text-[clamp(1.55rem,3.6vw,3.35rem)] drop-shadow-[0_2px_18px_rgba(4,10,7,0.95)]"
+            />
+            <p className="type-body-narrative text-cream/90 text-center max-w-2xl text-[12px] sm:text-[13px] md:text-[14px] leading-snug drop-shadow-[0_2px_14px_rgba(4,10,7,0.95)]">
+              {copy.subtitle}
+            </p>
+            <div className="w-full max-w-xl flex flex-col items-center gap-1.5 pt-0.5">
+              <TelemetryTag tone="sage" className="text-[10px] tracking-[0.14em] text-center">
+                {copy.ingredientsTelemetry}
+              </TelemetryTag>
+              <div className="w-full h-px bg-moss/80 overflow-x-clip">
+                <motion.div
+                  style={{
+                    scaleX: debugMode ? activeProgress : phaseBarScaleX,
+                    transformOrigin: '0% 50%',
+                  }}
+                  className="h-full w-full bg-chlorophyll"
+                />
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Query-gated ?debug=summer-pedestal calibration overlay */}
+        {debugMode ? (
+          <SummerPedestalDebugOverlay
+            progress={debugProgress}
+            onProgressChange={setDebugProgress}
+            showCrosshairs={debugShowMarks}
+            onToggleCrosshairs={() => setDebugShowMarks((prev) => !prev)}
+            viewport={viewport}
+            solution={solution}
+            islandOpacity={islandOpacity}
+            pedestalBlend={pedestalBlend}
+            activeBowlScale={activeBowlScale}
+          />
+        ) : null}
+      </section>
+
+      {/* Frosted glass dish strip (z-10, .glass-corridor) slides smoothly over the pinned mossy rock island */}
+      <div className="relative z-10 w-full overflow-x-clip">
+        <SeasonalDishStrip
+          season="summer"
+          stripId={SEASON_STRIP_IDS.summer}
+          dishes={dishesBySeason.summer}
+          mastheadLabel={UI_COPY[lang].seasonStrips.summer.masthead}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function SummerSeason() {
+  return (
+    <SeasonalChamber
+      id="season-summer"
+      ariaLabel="Season 02: Summer"
+      defaultMinHeight="1000vh"
+      rootMargin="120% 0px"
+    >
+      <SummerSeasonContent />
+    </SeasonalChamber>
+  );
+}
+
+========================================
+FILE: ./components/seasons/winter/WinterEmbersLayer.tsx
+========================================
+
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'motion/react';
+
+interface EmberSeed {
+  baseX: number;
+  baseY: number;
+  riseSpeed: number;
+  swayAmp: number;
+  swaySpeed: number;
+  phase: number;
+  pulseSpeed: number;
+  radius: number;
+  color: string;
+  alpha: number;
+}
+
+interface SteamSeed {
+  xOffset: number; // -0.5 .. 0.5 of rimWidthPx
+  speed: number;
+  phase: number;
+  driftAmp: number;
+  widthScale: number;
+  heightScale: number;
+}
+
+const EMBER_COUNT = 26;
+const STEAM_COUNT = 9;
+
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a += 0x6d2b79f5;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function createEmbers(): EmberSeed[] {
+  const rand = mulberry32(20261221);
+  const items: EmberSeed[] = [];
+
+  for (let i = 0; i < EMBER_COUNT; i++) {
+    const isDust = i % 4 === 0;
+    const isLeftFlank = i % 3 === 0;
+    const baseX = isLeftFlank ? 0.04 + rand() * 0.28 : 0.64 + rand() * 0.32;
+    const baseY = rand();
+
+    items.push({
+      baseX,
+      baseY,
+      riseSpeed: isDust ? 0.018 + rand() * 0.02 : 0.032 + rand() * 0.038,
+      swayAmp: 0.012 + rand() * 0.022,
+      swaySpeed: 0.35 + rand() * 0.45,
+      phase: rand() * Math.PI * 2,
+      pulseSpeed: 0.9 + rand() * 1.4,
+      radius: isDust ? 1.2 + rand() * 1.4 : 1.4 + rand() * 2.1,
+      color: isDust ? '242, 239, 233' : i % 2 === 0 ? '232, 168, 90' : '242, 198, 130',
+      alpha: isDust ? 0.24 : 0.58,
+    });
+  }
+
+  return items;
+}
+
+function createSteam(): SteamSeed[] {
+  const rand = mulberry32(98172635);
+  const items: SteamSeed[] = [];
+
+  for (let i = 0; i < STEAM_COUNT; i++) {
+    items.push({
+      xOffset: -0.36 + (i / Math.max(1, STEAM_COUNT - 1)) * 0.72 + (rand() - 0.5) * 0.1,
+      speed: 0.16 + rand() * 0.11,
+      phase: rand(),
+      driftAmp: 12 + rand() * 20,
+      widthScale: 0.28 + rand() * 0.22,
+      heightScale: 0.75 + rand() * 0.55,
+    });
+  }
+
+  return items;
+}
+
+const EMBERS = createEmbers();
+const STEAM = createSteam();
+
+export interface WinterEmbersLayerProps {
+  /** Pot rim center X in viewport px for Act 3 steam origin. */
+  rimScreenX: number;
+  /** Pot rim top Y in viewport px for Act 3 steam origin. */
+  rimScreenY: number;
+  /** Pot rim width in viewport px. */
+  rimWidthPx: number;
+  /** 0..1 opacity for wispy rising steam (fades in during Act 3, p >= 0.64). */
+  steamOpacity: number;
+  /** 0..1 opacity for overall ember/dust field. */
+  emberOpacity?: number;
+}
+
+/**
+ * Lightweight, code-driven <canvas> atmosphere layer for Winter:
+ * - Warm rising embers & soft winter light dust drifting around the table and fireplace glow.
+ * - Soft wispy warm steam rising gently from the calibrated mulled-wine pot rim in Act 3.
+ * - Cleans up rAF & ResizeObserver automatically on SeasonalChamber unmount.
+ * - Renders a calm static frame under prefers-reduced-motion: reduce.
+ */
+export function WinterEmbersLayer({
+  rimScreenX,
+  rimScreenY,
+  rimWidthPx,
+  steamOpacity,
+  emberOpacity = 1,
+}: WinterEmbersLayerProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+  const stateRef = useRef({
+    rimScreenX,
+    rimScreenY,
+    rimWidthPx,
+    steamOpacity,
+    emberOpacity,
+  });
+
+  stateRef.current = {
+    rimScreenX,
+    rimScreenY,
+    rimWidthPx,
+    steamOpacity,
+    emberOpacity,
+  };
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = (elapsedSec: number) => {
+      const {
+        rimScreenX: rx,
+        rimScreenY: ry,
+        rimWidthPx: rw,
+        steamOpacity: sOp,
+        emberOpacity: eOp,
+      } = stateRef.current;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Wispy warm steam rising softly from the mulled-wine pot rim (Act 3)
+      if (sOp > 0.01 && rw > 10) {
+        const steamHeight = Math.max(120, Math.min(220, rw * 1.15));
+        for (let i = 0; i < STEAM.length; i++) {
+          const st = STEAM[i];
+          const life = reducedMotion
+            ? st.phase
+            : (st.phase + elapsedSec * st.speed) % 1;
+          // Smooth bell fade: 0 -> peak -> 0
+          const envelope = Math.sin(life * Math.PI);
+          const alpha = sOp * envelope * 0.14;
+          if (alpha <= 0.002) continue;
+
+          const curl = reducedMotion
+            ? 0
+            : Math.sin(life * Math.PI * 2 + elapsedSec * 0.7 + i * 1.1) * st.driftAmp * life;
+          const x = rx + st.xOffset * rw + curl;
+          const y = ry - life * steamHeight;
+          const r = rw * st.widthScale * (0.45 + life * 0.85);
+
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(0.85, st.heightScale);
+          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+          grad.addColorStop(0, `rgba(242, 236, 224, ${alpha.toFixed(3)})`);
+          grad.addColorStop(0.45, `rgba(232, 222, 206, ${(alpha * 0.45).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(232, 222, 206, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // 2. Warm rising embers & soft winter light dust
+      if (eOp > 0.01) {
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < EMBERS.length; i++) {
+          const em = EMBERS[i];
+          const cycleY = reducedMotion
+            ? em.baseY
+            : (em.baseY - elapsedSec * em.riseSpeed) % 1;
+          const yNorm = cycleY < 0 ? cycleY + 1 : cycleY;
+          const edgeFade = Math.min(1, yNorm / 0.12) * Math.min(1, (1 - yNorm) / 0.12);
+
+          const xNorm =
+            em.baseX +
+            Math.sin((reducedMotion ? 0 : elapsedSec) * em.swaySpeed + em.phase) * em.swayAmp;
+          const twinkle = reducedMotion
+            ? 0.6
+            : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(elapsedSec * em.pulseSpeed + em.phase));
+
+          const alpha = em.alpha * eOp * edgeFade * twinkle;
+          if (alpha <= 0.004) continue;
+
+          const x = xNorm * width;
+          const y = yNorm * height;
+          const haloR = em.radius * (5.2 + twinkle * 1.8);
+
+          const grad = ctx.createRadialGradient(x, y, 0, x, y, haloR);
+          grad.addColorStop(0, `rgba(${em.color}, ${(alpha * 0.9).toFixed(3)})`);
+          grad.addColorStop(0.32, `rgba(${em.color}, ${(alpha * 0.32).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${em.color}, 0)`);
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(x, y, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(255, 245, 224, ${(alpha * 0.95).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, em.radius * 0.58, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    };
+
+    resize();
+    drawFrame(0);
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            resize();
+            if (reducedMotion) {
+              drawFrame(0);
+            }
+          })
+        : null;
+    resizeObserver?.observe(canvas);
+
+    if (!reducedMotion) {
+      const tick = (now: number) => {
+        drawFrame((now - startTime) / 1000);
+        rafId = window.requestAnimationFrame(tick);
+      };
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    return () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+      resizeObserver?.disconnect();
+    };
+  }, [reducedMotion]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      data-slot="winter-embers-layer"
+      className="pointer-events-none select-none absolute inset-0 z-[22] h-full w-full"
+    />
+  );
+}
+
+========================================
+FILE: ./components/seasons/winter/WinterSeason.tsx
+========================================
+
+'use client';
+
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
+import winterManifest from '@/public/frames/winter_manifest.json';
+import { AlphaSequenceCanvas } from '@/components/capital';
+import { SeasonalChamber } from '@/components/primitives/SeasonalChamber';
+import { SeasonalDishStrip } from '@/components/primitives/SeasonalDishStrip';
+import { ScrollPartingHeadline } from '@/components/primitives/ScrollPartingHeadline';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { WinterEmbersLayer } from '@/components/seasons/winter/WinterEmbersLayer';
+import { solveWinterLanding } from '@/data/winter-calibration';
+import { UI_COPY } from '@/data/ui-copy';
+import { SEASON_STRIP_IDS } from '@/lib/season-resolver';
+import { useEditorialStore } from '@/store/useEditorialStore';
+
+const POURING_FRAMES = winterManifest.sequences.wine_pouring_pot.frames; // 79
+const DROPPING_FRAMES = winterManifest.sequences.ingredients_dropping_wine.frames; // 79
+const TURNTABLE_FRAMES = winterManifest.sequences.cooking_pot_turntable.frames; // 79
+const UNIFIED_POT_COUNT =
+  POURING_FRAMES.length + DROPPING_FRAMES.length + TURNTABLE_FRAMES.length; // 237
+
+const TABLE_LAYERS = {
+  emptyTable: '/images/winter-table/0-empty-table.webp',
+  linenCloth: '/images/winter-table/1-linen-cloth.webp',
+  wineBottle: '/images/winter-table/2-red-wine-bottle.webp',
+  fruit: '/images/winter-table/3-fruit.webp',
+  spices: '/images/winter-table/4-spices.webp',
+  wineGlass: '/images/winter-table/5-wine-glass.webp',
+} as const;
+
+function clamp01(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(1, Math.max(0, value));
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = clamp01((x - edge0) / Math.max(0.0001, edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
+const WINTER_COPY = {
+  en: {
+    seasonTag: '[ SEASON 04 // WINTER ]',
+    phase1Tag: '[ 01 // MULLED INFUSION ]',
+    phase2Tag: '[ 02 // HEARTH LANDING ]',
+    phase3Tag: '[ 03 // WINTER TABLE ]',
+    title: 'Warmth, spice & mulled wine',
+    italicKeyword: 'mulled',
+    subtitle:
+      'Red wine poured over orange slices, crisp apples, cinnamon bark, star anise, cloves & rosemary beside the rainy window and burning hearth.',
+    ingredientsTelemetry: 'RED WINE · ORANGE · APPLE · CINNAMON · STAR ANISE · ROSEMARY',
+  },
+  vi: {
+    seasonTag: '[ MÙA 04 // ĐÔNG ]',
+    phase1Tag: '[ 01 // RÓT RƯỢU & THẢO MỘC ]',
+    phase2Tag: '[ 02 // HẠ CÁNH BÊN LÒ SƯỞI ]',
+    phase3Tag: '[ 03 // BÀN TIỆC MÙA ĐÔNG ]',
+    title: 'Hơi ấm, gia vị & rượu vang nóng',
+    italicKeyword: 'vang nóng',
+    subtitle:
+      'Rượu vang đỏ rót vào nồi cùng cam vàng, táo giòn, vỏ quế, hoa hồi, đinh hương và hương thảo bên khung cửa mưa và bếp lửa ấm.',
+    ingredientsTelemetry: 'VANG ĐỎ · CAM · TÁO · QUẾ · HOA HỒI · HƯƠNG THẢO',
+  },
+  ko: {
+    seasonTag: '[ 계절 04 // 겨울 ]',
+    phase1Tag: '[ 01 // 멀드 인퓨전 ]',
+    phase2Tag: '[ 02 // 벽난로 착륙 ]',
+    phase3Tag: '[ 03 // 겨울 식탁 ]',
+    title: '온기, 향신료 그리고 뱅쇼',
+    italicKeyword: '뱅쇼',
+    subtitle:
+      '비 내리는 창가와 타오르는 벽난로 곁에서 레드 와인에 오렌지, 사과, 시나몬, 팔각, 정향과 로즈마리를 천천히 우려냅니다.',
+    ingredientsTelemetry: '레드 와인 · 오렌지 · 사과 · 시나몬 · 팔각 · 로즈마리',
+  },
+} as const;
+
+function WinterSeasonContent() {
+  const { dishesBySeason, lang } = useEditorialStore();
+  const copy = WINTER_COPY[lang];
+  const stageRef = useRef<HTMLElement>(null);
+  const stripWrapperRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
+
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [stripGlide, setStripGlide] = useState(0);
+  const [viewport, setViewport] = useState({ w: 1280, h: 800 });
+
+  // Single unified 237-frame array: [...wine_pouring_pot, ...ingredients_dropping_wine, ...cooking_pot_turntable]
+  // Guarantees zero cache reset or blank flash across Act 1 -> Act 2 -> Act 3.
+  const unifiedPotFrames = useMemo<string[]>(() => {
+    const pouringUrls = POURING_FRAMES.map((name) => `/frames/wine_pouring_pot/${name}`);
+    const droppingUrls = DROPPING_FRAMES.map(
+      (name) => `/frames/ingredients_dropping_wine/${name}`
+    );
+    const turntableUrls = TURNTABLE_FRAMES.map(
+      (name) => `/frames/cooking_pot_turntable/${name}`
+    );
+    return [...pouringUrls, ...droppingUrls, ...turntableUrls];
+  }, []);
+
+  useEffect(() => {
+    const updateVp = () => {
+      setViewport({
+        w: window.innerWidth || 1280,
+        h: window.innerHeight || 800,
+      });
+    };
+    updateVp();
+    window.addEventListener('resize', updateVp);
+    return () => window.removeEventListener('resize', updateVp);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const { scrollYProgress: stripScrollProgress } = useScroll({
+    target: stripWrapperRef,
+    offset: ['start end', 'start start'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    setScrollProgress(clamp01(latest));
+  });
+
+  useMotionValueEvent(stripScrollProgress, 'change', (latest) => {
+    setStripGlide(clamp01(latest));
+  });
+
+  // Respect prefers-reduced-motion for the looping rain & fireplace video.
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (reducedMotion) {
+      vid.pause();
+    } else {
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Silent fallback to first frame if autoplay is blocked.
+        });
+      }
+    }
+  }, [reducedMotion]);
+
+  const solution = useMemo(
+    () => solveWinterLanding(viewport.w, viewport.h, scrollProgress),
+    [viewport.w, viewport.h, scrollProgress]
+  );
+
+  const potUnifiedProgress =
+    UNIFIED_POT_COUNT > 1 ? solution.anchor.unifiedIndex / (UNIFIED_POT_COUNT - 1) : 0;
+
+  // Backdrop scrim (zero per-frame <video> CSS blur to eliminate GPU shimmer):
+  // Act 1 (0.00 -> 0.36): darker translucent scrim (0.62) so pouring wine & spices pop cleanly.
+  // Act 2 -> 3 (0.36 -> 1.00): brighten softly (0.34) revealing the rainy forest window & warm fireplace.
+  // Strip glide (stripGlide 0 -> 1): smoothly dim entire tableau to 0.70 behind frosted .glass-corridor.
+  const easeToAct2 = smoothstep(0.32, 0.56, scrollProgress);
+  const videoScrimAlpha = 0.62 - 0.28 * easeToAct2;
+  const backdropDimOpacity = 1 - 0.3 * stripGlide; // 1.00 -> 0.70
+
+  // 9:16 Rooftop-to-Fireplace vertical pan (locked permanently at bottom for Act 3 & SeasonalDishStrip):
+  // - Desktop (1280×800): h-[180vh], pan 0% -> -42% reveals firebox (v≈0.57) & floor while cropping watermark (v≈0.90).
+  // - Mobile  (390×844):  h-[180vh], pan 0% -> -32% keeps firebox behind table & watermark below viewport bottom.
+  const videoPanT = smoothstep(0.0, 0.64, scrollProgress);
+  const maxPanPct = viewport.w < 640 ? -32 : -42;
+  const videoPanY = `${(videoPanT * maxPanPct).toFixed(3)}%`;
+
+  // Act 1a pouring bottle alpha feather mask (0.00 -> 0.19, easing strictly back to 'none' before ingredients_dropping_wine).
+  const pourMaskStrength = 1 - smoothstep(0.15, 0.19, scrollProgress);
+  const pourMaskImage =
+    pourMaskStrength > 0.005
+      ? `linear-gradient(to right, rgba(0,0,0,${(1 - pourMaskStrength).toFixed(3)}) 0%, rgba(0,0,0,1) ${(14 * pourMaskStrength).toFixed(2)}%, rgba(0,0,0,1) 100%)`
+      : 'none';
+
+  // Act 2 Table Prep (0.36 -> 0.50): reveal 0-empty-table & 1-linen-cloth BEFORE the pot lands at 0.62!
+  const tablePrepT = smoothstep(0.36, 0.5, scrollProgress);
+  const tablePrepY = reducedMotion ? 0 : (1 - tablePrepT) * 24;
+
+  // Elliptical contact shadow beneath the pot base on the linen cloth (fades in during touchdown 0.52 -> 0.64)
+  const shadowOpacity = smoothstep(0.52, 0.64, scrollProgress) * 0.68;
+
+  // Act 3 Sequential Table Assembly (strictly numbered order: 2 -> 3 -> 4 -> 5)
+  const bottleT = smoothstep(0.66, 0.74, scrollProgress);
+  const fruitT = smoothstep(0.74, 0.82, scrollProgress);
+  const spicesT = smoothstep(0.82, 0.9, scrollProgress);
+  const glassT = smoothstep(0.9, 0.98, scrollProgress);
+
+  const layerOffsetY = (t: number, px = 16) => (reducedMotion ? 0 : (1 - t) * px);
+
+  // Act 3 wispy steam rises from pot rim once seated (0.64 -> 0.78)
+  const steamOpacity = smoothstep(0.64, 0.78, scrollProgress);
+
+  // Editorial overlay phase tag & progress bar
+  const phaseBarScaleX = useTransform(scrollYProgress, [0, 1], [0.02, 1]);
+  const captionOpacity = useTransform(scrollYProgress, [0, 0.06, 0.92, 1], [0.9, 1, 1, 0.78]);
+  const activePhaseTag =
+    scrollProgress >= 0.64
+      ? copy.phase3Tag
+      : scrollProgress >= 0.36
+        ? copy.phase2Tag
+        : copy.phase1Tag;
+
+  const tableBoxStyle: React.CSSProperties = {
+    left: `${solution.table.offsetX}px`,
+    top: `${solution.table.offsetY}px`,
+    width: `${solution.table.drawW}px`,
+    height: `${solution.table.drawH}px`,
+  };
+
+  return (
+    <div className="relative w-full overflow-x-clip bg-abyss">
+      {/* SHARED STICKY z-0 WINTER BACKDROP: spans BOTH #winter-motion-stage AND <SeasonalDishStrip season="winter" /> */}
+      <div
+        aria-hidden="true"
+        data-slot="winter-shared-backdrop"
+        className="sticky top-0 z-0 h-screen w-full overflow-hidden pointer-events-none bg-abyss"
+      >
+        <div
+          style={{ opacity: backdropDimOpacity }}
+          className="relative h-full w-full will-change-[opacity]"
+        >
+          {/* Rain & Fireplace looping 9:16 video backdrop (panned rooftop -> fireplace/floor & locked at bottom) */}
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-abyss">
+            <motion.div
+              data-slot="winter-video-pan"
+              style={{
+                transform: `translate3d(0, ${videoPanY}, 0)`,
+                willChange: 'transform',
+              }}
+              className="relative h-[180vh] w-full bg-abyss"
+            >
+              <video
+                ref={videoRef}
+                autoPlay={!reducedMotion}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                style={{
+                  transform: 'scale(1.02)',
+                }}
+                className="h-full w-full object-cover object-center bg-abyss"
+              >
+                <source src="/video/rain-falling-fire-burning.webm" type="video/webm" />
+                <source src="/video/rain-falling-fire-burning.mp4" type="video/mp4" />
+              </video>
+            </motion.div>
+          </div>
+
+          {/* Atmospheric dark #040A07 scrim */}
+          <div
+            data-slot="winter-video-scrim"
+            className="pointer-events-none absolute inset-0 z-[5]"
+            style={{ backgroundColor: `rgba(4, 10, 7, ${videoScrimAlpha.toFixed(3)})` }}
+          />
+
+          {/* Subtle warm hearth vignette */}
+          <div
+            className="pointer-events-none absolute inset-0 z-[6]"
+            style={{
+              background:
+                'radial-gradient(ellipse 72% 58% at 50% 56%, rgba(232, 168, 90, 0.08) 0%, rgba(4, 10, 7, 0.18) 52%, rgba(4, 10, 7, 0.72) 100%)',
+            }}
+          />
+
+          {/* TABLE PREP (z-[12]): 0-empty-table & 1-linen-cloth settle in BEFORE pot touchdown */}
+          <div
+            data-slot="winter-table-prep"
+            style={{
+              ...tableBoxStyle,
+              opacity: tablePrepT,
+              transform: `translate3d(0, ${tablePrepY.toFixed(1)}px, 0)`,
+              willChange: 'transform, opacity',
+            }}
+            className="pointer-events-none absolute z-[12]"
+          >
+            <img
+              src={TABLE_LAYERS.emptyTable}
+              alt=""
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-fill select-none"
+            />
+            <img
+              src={TABLE_LAYERS.linenCloth}
+              alt=""
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-fill select-none"
+            />
+          </div>
+
+          {/* CONTACT SHADOW (z-[14]): soft elliptical shadow beneath pot base on linen cloth */}
+          <div
+            data-slot="winter-pot-shadow"
+            style={{
+              left: `${solution.linenScreenX}px`,
+              top: `${solution.linenScreenY}px`,
+              width: `${solution.shadowWidthPx}px`,
+              height: `${solution.shadowHeightPx}px`,
+              transform: 'translate(-50%, -48%)',
+              opacity: shadowOpacity,
+              background:
+                'radial-gradient(ellipse at center, rgba(4, 10, 7, 0.92) 0%, rgba(4, 10, 7, 0.56) 46%, rgba(4, 10, 7, 0) 78%)',
+            }}
+            className="pointer-events-none absolute z-[14]"
+          />
+
+          {/* UNIFIED POT ALPHA SEQUENCE (z-[16]): 237 frames (pour -> spice drop -> turntable -> rest) */}
+          <div
+            data-slot="winter-pot-layer"
+            style={{
+              width: `${solution.potDrawW}px`,
+              height: `${solution.potDrawH}px`,
+              transform: `translate(-50%, -50%) translate3d(${solution.activeTx.toFixed(2)}px, ${solution.activeTy.toFixed(2)}px, 0) scale(${solution.activeScale.toFixed(4)})`,
+              maskImage: pourMaskImage,
+              WebkitMaskImage: pourMaskImage,
+              willChange: 'transform',
+            }}
+            className="pointer-events-none absolute left-1/2 top-1/2 z-[16]"
+          >
+            <AlphaSequenceCanvas
+              frames={unifiedPotFrames}
+              progress={potUnifiedProgress}
+              useImageBitmap={false}
+              priorityCount={24}
+              objectFit="contain"
+              className="h-full w-full"
+            />
+          </div>
+
+          {/* ACT 3 SEQUENTIAL TABLE ASSEMBLY (z-[18]): strictly numbered order 2 -> 3 -> 4 -> 5 */}
+          <div style={tableBoxStyle} className="pointer-events-none absolute z-[18]">
+            <img
+              src={TABLE_LAYERS.wineBottle}
+              alt=""
+              decoding="async"
+              data-slot="winter-layer-2-bottle"
+              style={{
+                opacity: bottleT,
+                transform: `translate3d(0, ${layerOffsetY(bottleT, 18).toFixed(1)}px, 0)`,
+              }}
+              className="absolute inset-0 h-full w-full object-fill select-none will-change-[transform,opacity]"
+            />
+            <img
+              src={TABLE_LAYERS.fruit}
+              alt=""
+              decoding="async"
+              data-slot="winter-layer-3-fruit"
+              style={{
+                opacity: fruitT,
+                transform: `translate3d(0, ${layerOffsetY(fruitT, 16).toFixed(1)}px, 0)`,
+              }}
+              className="absolute inset-0 h-full w-full object-fill select-none will-change-[transform,opacity]"
+            />
+            <img
+              src={TABLE_LAYERS.spices}
+              alt=""
+              decoding="async"
+              data-slot="winter-layer-4-spices"
+              style={{
+                opacity: spicesT,
+                transform: `translate3d(0, ${layerOffsetY(spicesT, 14).toFixed(1)}px, 0)`,
+              }}
+              className="absolute inset-0 h-full w-full object-fill select-none will-change-[transform,opacity]"
+            />
+            <img
+              src={TABLE_LAYERS.wineGlass}
+              alt=""
+              decoding="async"
+              data-slot="winter-layer-5-glass"
+              style={{
+                opacity: glassT,
+                transform: `translate3d(0, ${layerOffsetY(glassT, 16).toFixed(1)}px, 0)`,
+              }}
+              className="absolute inset-0 h-full w-full object-fill select-none will-change-[transform,opacity]"
+            />
+          </div>
+
+          {/* CODE-DRIVEN ATMOSPHERE (z-[22]): warm rising embers, dust & Act 3 pot steam */}
+          <WinterEmbersLayer
+            rimScreenX={solution.rimScreenX}
+            rimScreenY={solution.rimScreenY}
+            rimWidthPx={solution.rimWidthPx}
+            steamOpacity={steamOpacity}
+          />
+        </div>
+      </div>
+
+      {/* Pull #winter-motion-stage flush up over shared sticky z-0 backdrop (0px top gap) */}
+      <section
+        ref={stageRef}
+        id="winter-motion-stage"
+        aria-label="Winter Mulled Wine 3-act scroll showcase"
+        className="relative z-10 -mt-[100vh] min-h-[420vh] md:min-h-[460vh] w-full overflow-x-clip bg-transparent border-b border-moss/80"
+      >
+        <div className="sticky top-0 h-screen w-full overflow-x-clip">
+          {/* Top phase telemetry tags clear of HudHeader (56px) */}
+          <div className="pointer-events-none absolute inset-x-0 top-16 md:top-20 z-30 flex flex-col items-center px-gutter-md md:px-gutter-lg">
+            <div className="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-xs">
+              <TelemetryTag tone="chlorophyll">{copy.seasonTag}</TelemetryTag>
+              <TelemetryTag tone="sage">{activePhaseTag}</TelemetryTag>
+            </div>
+          </div>
+
+          {/* Bottom editorial caption clear of Act 1 pouring pot & mobile [ INDEX ] */}
+          <motion.div
+            style={{ opacity: captionOpacity }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-1 sm:gap-gutter-xs px-gutter-md md:px-gutter-lg pt-12 pb-16 sm:pb-10 md:pb-6"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(4, 10, 7, 0.96) 0%, rgba(4, 10, 7, 0.78) 54%, rgba(4, 10, 7, 0) 100%)',
+              }}
+            />
+            <ScrollPartingHeadline
+              title={copy.title}
+              italicKeyword={copy.italicKeyword}
+              targetRef={stageRef}
+              maxPushPx={52}
+              className="text-[clamp(1.45rem,3.3vw,3.1rem)] drop-shadow-[0_2px_18px_rgba(4,10,7,0.95)]"
+            />
+            <p className="type-body-narrative text-cream/90 text-center max-w-2xl text-[12px] sm:text-[13px] md:text-[14px] leading-snug drop-shadow-[0_2px_14px_rgba(4,10,7,0.95)]">
+              {copy.subtitle}
+            </p>
+            <div className="w-full max-w-xl flex flex-col items-center gap-1.5 pt-0.5">
+              <TelemetryTag
+                tone="sage"
+                className="!whitespace-normal text-[9.5px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] leading-relaxed text-center max-w-full"
+              >
+                {copy.ingredientsTelemetry}
+              </TelemetryTag>
+              <div className="w-full h-px bg-moss/80 overflow-x-clip">
+                <motion.div
+                  style={{
+                    scaleX: phaseBarScaleX,
+                    transformOrigin: '0% 50%',
+                  }}
+                  className="h-full w-full bg-chlorophyll"
+                />
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Frosted glass dish strip (z-10, .glass-corridor) glides seamlessly over the pinned completed mulled-wine tableau */}
+      <div ref={stripWrapperRef} className="relative z-10 w-full overflow-x-clip">
+        <SeasonalDishStrip
+          season="winter"
+          stripId={SEASON_STRIP_IDS.winter}
+          dishes={dishesBySeason.winter}
+          mastheadLabel={UI_COPY[lang].seasonStrips.winter.masthead}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function WinterSeason() {
+  return (
+    <SeasonalChamber
+      id="season-winter"
+      ariaLabel="Season 04: Winter"
+      defaultMinHeight="960vh"
+      rootMargin="120% 0px"
+    >
+      <WinterSeasonContent />
+    </SeasonalChamber>
+  );
+}

@@ -46,6 +46,13 @@ VIDEO_SPECS: dict[str, str] = {
     "falling": "falling motion.mp4",
     "motion_end": "motion_end.mov",
     "food_dropping": "Food_dropping_into_bowl.mp4",
+    "ingredients_dropping": "Ingredients_dropping_into_ceramic_bow.mp4",
+    "mossy_rock_island": "Camera_orbiting_mossy_rock_island.mp4",
+    "vegan_bowl_turntable": "Vegan_bowl_turntable_rotation.mov",
+    "wooden_pedestal": "Objects_settling_on_wooden_pedes…_865bc838_1080p.mp4",
+    "cooking_pot_turntable": "Cooking_pot_rotating_on_turntable_23c22fb0_1080p.mp4",
+    "ingredients_dropping_wine": "Ingredients_dropping_into_wine_b221ae21_1080p.mp4",
+    "wine_pouring_pot": "Wine_pouring_into_cooking_pot_6da1d72b_1080p.mp4",
 }
 
 
@@ -530,6 +537,96 @@ def remove_black_flood_steam_rgba(
     return rgba
 
 
+def build_static_pedestal_lock_mask(
+    video_path: Path,
+    *,
+    fps: int,
+    out_w: int,
+    out_h: int,
+    black_thresh: float,
+    num_frames: int = 10,
+    top_y_ratio: float = 0.46,
+    debug_out: Path | None = None,
+) -> np.ndarray:
+    """Build a solid boolean lock mask for a stationary wooden tabletop/pedestal.
+
+    Samples the first `num_frames` frames, restricts to y >= top_y_ratio * out_h,
+    takes the union of pixels above `black_thresh`, keeps the largest component
+    (the pedestal), and seals all wood-grain/shadow gaps via horizontal closing,
+    hole-filling, and per-row horizontal span filling.
+    """
+    vf = f"fps={fps},scale={out_w}:-2:flags=lanczos"
+    cmd = [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        str(video_path),
+        "-vf",
+        vf,
+        "-frames:v",
+        str(num_frames),
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "pipe:1",
+    ]
+    frame_bytes = out_w * out_h * 3
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    assert proc.stdout is not None
+
+    union_fg = np.zeros((out_h, out_w), dtype=bool)
+    read_count = 0
+    while True:
+        raw = proc.stdout.read(frame_bytes)
+        if not raw or len(raw) < frame_bytes:
+            break
+        read_count += 1
+        rgb = np.frombuffer(raw, dtype=np.uint8).reshape((out_h, out_w, 3)).astype(np.float32)
+        dist = np.sqrt(np.sum(rgb * rgb, axis=2))
+        union_fg |= dist > black_thresh
+
+    stderr_out = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
+    rc = proc.wait()
+    if rc != 0:
+        raise RuntimeError(f"ffmpeg failed ({rc}) building pedestal mask: {stderr_out.strip()}")
+
+    top_y = int(round(out_h * top_y_ratio))
+    roi = np.zeros((out_h, out_w), dtype=bool)
+    roi[top_y:, :] = union_fg[top_y:, :]
+
+    # Bridge dark wood-grain gaps and keep only the main pedestal component.
+    roi = ndimage.binary_closing(roi, structure=_elliptical_struct(9, 25))
+    roi = ndimage.binary_fill_holes(roi)
+    labeled, num_features = ndimage.label(roi)
+    if num_features > 0:
+        counts = np.bincount(labeled.ravel())
+        counts[0] = 0
+        largest_lbl = int(np.argmax(counts))
+        roi = labeled == largest_lbl if counts[largest_lbl] > 0 else np.zeros_like(roi)
+
+    # Fill horizontal span on every row inside the pedestal silhouette so wood grain
+    # and dark cast shadows have zero streaks or punch-out holes.
+    lock_mask = np.zeros((out_h, out_w), dtype=bool)
+    for y in range(top_y, out_h):
+        xs = np.where(roi[y])[0]
+        if xs.size >= 2:
+            lock_mask[y, int(xs[0]):int(xs[-1]) + 1] = True
+
+    if debug_out is not None:
+        debug_out.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray((lock_mask.astype(np.uint8) * 255), mode="L").save(debug_out, format="PNG")
+        print(
+            f"[MASK] Saved {_safe_rel(debug_out)} "
+            f"(frames={read_count}, coverage={lock_mask.mean() * 100:.1f}%)",
+            flush=True,
+        )
+
+    return lock_mask
+
+
 def _process_flood_frame(
     rgb: np.ndarray,
     out_path: Path,
@@ -542,6 +639,7 @@ def _process_flood_frame(
     steam_peak: float = 135.0,
     steam_max_alpha: float = 0.85,
     keep_all_solid: bool = False,
+    pedestal_lock_mask: np.ndarray | None = None,
 ) -> int:
     if steam_mode:
         rgba = remove_black_flood_steam_rgba(
@@ -561,6 +659,15 @@ def _process_flood_frame(
             soft_thresh=soft_thresh,
             max_chroma=max_chroma,
         )
+        if pedestal_lock_mask is not None:
+            # Lock pedestal/tabletop alpha to 100% solid and preserve original dark wood RGB
+            # (skipping defringe inside the locked silhouette).
+            rgba[pedestal_lock_mask, 3] = 255
+            rgba[pedestal_lock_mask, :3] = rgb[pedestal_lock_mask]
+        if keep_all_solid:
+            a, r = _remove_corner_sparkle_watermark(rgba[:, :, 3], rgba[:, :, :3])
+            rgba[:, :, :3] = r
+            rgba[:, :, 3] = a
     return save_webp_rgba(rgba, out_path, quality)
 
 
@@ -580,6 +687,7 @@ def run_black_flood(
     steam_peak: float = 135.0,
     steam_max_alpha: float = 0.85,
     keep_all_solid: bool = False,
+    pedestal_lock_mask: np.ndarray | None = None,
 ) -> tuple[int, int, list[str], int]:
     src_w, src_h = probe_video(video_path)
     out_w, out_h = compute_scaled_size(src_w, src_h, max_width)
@@ -629,6 +737,7 @@ def run_black_flood(
                     steam_peak,
                     steam_max_alpha,
                     keep_all_solid,
+                    pedestal_lock_mask,
                 )
             )
 
@@ -814,6 +923,17 @@ def main() -> int:
         default=max(2, os.cpu_count() or 4),
         help="Worker threads for Pillow WebP / black_flood processing",
     )
+    parser.add_argument(
+        "--lock-pedestal",
+        action="store_true",
+        help="Build and apply a static solid pedestal lock mask (auto-enabled for wooden_pedestal)",
+    )
+    parser.add_argument(
+        "--static-lock-frames",
+        type=int,
+        default=10,
+        help="Number of initial frames used to build the static pedestal lock mask (default: 10)",
+    )
     parser.add_argument("--videos-dir", type=Path, default=DEFAULT_VIDEOS_DIR)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--qa-out", type=Path, default=DEFAULT_QA_OUT)
@@ -861,6 +981,21 @@ def main() -> int:
                 workers=args.workers,
             )
         else:
+            lock_mask = None
+            if args.lock_pedestal or seq_name == "wooden_pedestal":
+                src_w, src_h = probe_video(video_path)
+                out_w, out_h = compute_scaled_size(src_w, src_h, args.max_width)
+                debug_mask_path = args.qa_out.parent / f"{seq_name}_lock_mask_debug.png"
+                lock_mask = build_static_pedestal_lock_mask(
+                    video_path,
+                    fps=args.fps,
+                    out_w=out_w,
+                    out_h=out_h,
+                    black_thresh=args.black_thresh,
+                    num_frames=args.static_lock_frames,
+                    top_y_ratio=0.46,
+                    debug_out=debug_mask_path,
+                )
             w, h, names, seq_bytes = run_black_flood(
                 video_path,
                 seq_dir,
@@ -875,7 +1010,17 @@ def main() -> int:
                 steam_max_dist=args.steam_max_dist,
                 steam_peak=args.steam_peak,
                 steam_max_alpha=args.steam_max_alpha,
-                keep_all_solid=(seq_name == "food_dropping"),
+                keep_all_solid=(seq_name in (
+                    "food_dropping",
+                    "ingredients_dropping",
+                    "mossy_rock_island",
+                    "vegan_bowl_turntable",
+                    "wooden_pedestal",
+                    "cooking_pot_turntable",
+                    "ingredients_dropping_wine",
+                    "wine_pouring_pot",
+                )),
+                pedestal_lock_mask=lock_mask,
             )
         dt = time.perf_counter() - ts
         sequences[seq_name] = {
@@ -929,6 +1074,42 @@ def main() -> int:
             "start_frame": 0,
             "end_frame": max(0, drop_count - 1),
         }
+    if "ingredients_dropping" in sequences:
+        ing_count = sequences["ingredients_dropping"]["frame_count"]
+        scroll_phases["ingredients_dropping"] = {
+            "sequence": "ingredients_dropping",
+            "start_frame": 0,
+            "end_frame": max(0, ing_count - 1),
+        }
+    if "mossy_rock_island" in sequences:
+        moss_count = sequences["mossy_rock_island"]["frame_count"]
+        scroll_phases["mossy_rock_island"] = {
+            "sequence": "mossy_rock_island",
+            "start_frame": 0,
+            "end_frame": max(0, moss_count - 1),
+        }
+    if "vegan_bowl_turntable" in sequences:
+        turntable_count = sequences["vegan_bowl_turntable"]["frame_count"]
+        scroll_phases["vegan_bowl_turntable"] = {
+            "sequence": "vegan_bowl_turntable",
+            "start_frame": 0,
+            "end_frame": max(0, turntable_count - 1),
+        }
+    if "wooden_pedestal" in sequences:
+        ped_count = sequences["wooden_pedestal"]["frame_count"]
+        scroll_phases["wooden_pedestal"] = {
+            "sequence": "wooden_pedestal",
+            "start_frame": 0,
+            "end_frame": max(0, ped_count - 1),
+        }
+    for _new_seq in ("cooking_pot_turntable", "ingredients_dropping_wine", "wine_pouring_pot"):
+        if _new_seq in sequences:
+            _cnt = sequences[_new_seq]["frame_count"]
+            scroll_phases[_new_seq] = {
+                "sequence": _new_seq,
+                "start_frame": 0,
+                "end_frame": max(0, _cnt - 1),
+            }
 
     total_bytes = sum(int(info.get("total_bytes", 0)) for info in sequences.values())
     elapsed = time.perf_counter() - t0

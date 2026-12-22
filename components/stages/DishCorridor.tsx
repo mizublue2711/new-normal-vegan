@@ -58,7 +58,7 @@ export function DishCorridor() {
   } = useEditorialStore();
 
   const copy = UI_COPY[lang];
-  const totalCount = BotanicalNoirTheme.archive.corridorTotal;
+  const totalCount = dishes.length || BotanicalNoirTheme.archive.corridorTotal;
 
   const activeDishIdRef = useRef(activeDishId);
   const activeAngleIndexRef = useRef(activeAngleIndex);
@@ -90,13 +90,30 @@ export function DishCorridor() {
     [dishes, lang, copy.categories]
   );
 
-  // Keep ScrollTrigger start/end offsets synced when localized copy heights shift above Stage 2.
+  // Keep ScrollTrigger start/end offsets synced after mount, resize, language change, or dataset count change.
   useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-    return () => window.cancelAnimationFrame(rafId);
-  }, [lang]);
+    let resizeTimer: number | undefined;
+    const refresh = () => {
+      window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    };
+
+    refresh();
+    const delayedRefreshId = window.setTimeout(refresh, 350);
+
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(refresh, 150);
+    };
+    window.addEventListener('resize', onResize);
+
+    return () => {
+      window.clearTimeout(delayedRefreshId);
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [lang, dishes.length]);
 
   // Refresh ScrollTrigger once custom webfonts finish loading.
   useEffect(() => {
@@ -478,14 +495,15 @@ export function DishCorridor() {
         </div>
 
         <div className="flex items-center justify-between type-telemetry-tag text-sage">
-          <span>001</span>
+          <span>{dishes[0]?.id ?? '001'}</span>
           <span className="text-chlorophyll">
             {`[ ${copy.activeLabel}: ${activeDish.id} ]`}
           </span>
           <span className="hidden sm:inline">
-            {String(Math.ceil(totalCount / 2)).padStart(3, '0')}
+            {dishes[Math.floor(dishes.length / 2)]?.id ??
+              String(Math.ceil(totalCount / 2)).padStart(3, '0')}
           </span>
-          <span>{String(totalCount).padStart(3, '0')}</span>
+          <span>{dishes[dishes.length - 1]?.id ?? String(totalCount).padStart(3, '0')}</span>
         </div>
       </div>
     </div>

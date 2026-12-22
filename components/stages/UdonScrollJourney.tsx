@@ -1,12 +1,22 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { motion, type MotionStyle, useMotionValueEvent, useScroll, useTransform } from 'motion/react';
 import framesManifest from '@/public/frames/frames_manifest.json';
 import { AlphaSequenceCanvas } from '@/components/capital';
 import { UdonCalloutOverlay } from '@/components/stages/UdonCalloutOverlay';
 import { BotanicParallaxBackdrop } from '@/components/stages/BotanicParallaxBackdrop';
-import { CanopyGateIntro } from '@/components/stages/CanopyGateIntro';
+import { CanopyGateIntro } from '@/components/seasons/spring/CanopyGateIntro';
+import { CanopyMistLayer } from '@/components/seasons/spring/CanopyMistLayer';
+
+const CanopyGlassLogoOverlay = dynamic(
+  () =>
+    import('@/components/seasons/spring/CanopyGlassLogoOverlay').then(
+      (mod) => mod.CanopyGlassLogoOverlay
+    ),
+  { ssr: false }
+);
 import { UdonIntroRevealContext } from '@/components/stages/UdonIntroRevealContext';
 import { PedestalDebugOverlay } from '@/components/debug/PedestalDebugOverlay';
 import {
@@ -211,6 +221,18 @@ export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
   const introBowlScaleMultiplier = useTransform(introProgress, [0, 0.25, 1], [0.78, 0.78, 1]);
   const introBgZoomOffset = useTransform(introProgress, [0, 0.25, 1], [0, 0, 0.08]);
   const introHeroReveal = useTransform(introProgress, [0, 0.72, 1], [0, 0, 1]);
+  // Softly conceal and dim the Udon bowl behind the closed foliage gate & mist (0.00 -> 0.35),
+  // then smoothly clarify across 0.35 -> 0.85 so Hero sees full native sharpness with zero idle filter cost.
+  const introBowlFilter = useTransform(introProgress, (intro) => {
+    const i = clamp01(intro);
+    if (i >= 0.85) return 'none';
+    if (i <= 0.35) return 'blur(8px) brightness(0.38)';
+    const t = (i - 0.35) / 0.5;
+    const eased = t * t * (3 - 2 * t);
+    const blurPx = 8 * (1 - eased);
+    const bright = 0.38 + 0.62 * eased;
+    return `blur(${blurPx.toFixed(2)}px) brightness(${bright.toFixed(3)})`;
+  });
 
   useMotionValueEvent(introProgress, 'change', (latestIntro) => {
     setSequenceProgress(
@@ -452,6 +474,7 @@ export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
                   x: canvasX,
                   y: canvasY,
                   scale: canvasScale,
+                  filter: introBowlFilter,
                   width: `${canvasBox.boxW}px`,
                   height: `${canvasBox.boxH}px`,
                   '--edge-fade': '9%',
@@ -482,12 +505,18 @@ export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* z-[25]: Tropical canopy foreground gate (above z-20 bowl, below z-30 headlines & z-40 HudHeader) */}
+        {/* z-[22]: Procedural atmospheric mist layer (between z-20 bowl and z-[25] foliage wings) */}
+        <CanopyMistLayer introProgress={introProgress} />
+
+        {/* z-[25]: Tropical canopy foreground gate (above z-[22] mist & z-20 bowl, below z-30 headlines & z-40 HudHeader) */}
         <CanopyGateIntro
           introProgress={introProgress}
           stageProgress={scrollYProgress}
           heroEndBreakpoint={b1}
         />
+
+        {/* z-[28]: Interactive refractive VeganGlassLogo3D (unmounts cleanly at introProgress >= 0.70) */}
+        <CanopyGlassLogoOverlay introProgress={introProgress} />
 
         {/* Isolated #canopy-intro scroll track */}
         <section

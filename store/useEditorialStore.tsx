@@ -8,29 +8,31 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import rawDishes from '@/data/dishes.json';
 import rawStories from '@/data/stories.sample.json';
+import {
+  findDishSeasonStrip,
+  groupDishesBySeason,
+} from '@/lib/season-resolver';
 import { BotanicalNoirTheme } from '@/theme/botanical-noir.tokens';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 import type {
   ActiveDrawer,
   BotanicalNoirDailyStory,
   BotanicalNoirDish,
   DishCategoryFilter,
   Locale,
+  SeasonKey,
   ServingMultiplier,
 } from '@/types/editorial';
 
 const dishesData = rawDishes as BotanicalNoirDish[];
+const dishesBySeasonData: Record<SeasonKey, BotanicalNoirDish[]> =
+  groupDishesBySeason(dishesData, 15);
 const storiesData = rawStories as BotanicalNoirDailyStory[];
 
 interface EditorialStoreValue {
   dishes: BotanicalNoirDish[];
+  dishesBySeason: Record<SeasonKey, BotanicalNoirDish[]>;
   stories: BotanicalNoirDailyStory[];
   lang: Locale;
   setLang: (lang: Locale) => void;
@@ -120,25 +122,58 @@ export function EditorialProvider({ children }: { children: React.ReactNode }) {
   const scrollToDish = useCallback(
     (dishId: string) => {
       setActiveDishId(dishId);
-      setOpenDrawer('none');
       if (typeof window === 'undefined' || typeof document === 'undefined') {
+        setOpenDrawer('none');
         return;
       }
 
-      const dishIndex = dishesData.findIndex((d) => d.id === dishId);
-      const trigger = ScrollTrigger.getById('dish-corridor-pin');
+      const match = findDishSeasonStrip(dishesBySeasonData, dishId);
+      if (!match) {
+        // Remaining non-strip dishes open directly in RecipeQuickDrawer.
+        setOpenDrawer('recipe');
+        return;
+      }
 
-      if (trigger && dishIndex !== -1 && dishesData.length > 1) {
-        const ratio = dishIndex / (dishesData.length - 1);
-        const targetY = trigger.start + ratio * (trigger.end - trigger.start);
+      setOpenDrawer('none');
+
+      const scrollIntoStrip = (stripEl: HTMLElement) => {
+        const rect = stripEl.getBoundingClientRect();
+        const scrollable = Math.max(0, rect.height - window.innerHeight);
+        const ratio = match.count > 1 ? match.index / (match.count - 1) : 0;
+        const targetY = rect.top + window.scrollY + ratio * scrollable;
         window.scrollTo({ top: targetY, behavior: 'smooth' });
+        stripEl.focus({ preventScroll: true });
+      };
+
+      const existingStrip = document.getElementById(match.stripId);
+      if (existingStrip) {
+        scrollIntoStrip(existingStrip);
         return;
       }
 
-      const corridor = document.getElementById('dish-corridor');
-      if (corridor) {
-        corridor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // If the target SeasonalChamber is unmounted, scroll to the chamber first
+      // and retry briefly once IntersectionObserver mounts the strip.
+      const chamber = document.getElementById(`season-${match.season}`);
+      if (!chamber) {
+        setOpenDrawer('recipe');
+        return;
       }
+
+      chamber.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      let attempts = 0;
+      const maxAttempts = 20;
+      const pollForStrip = () => {
+        const mountedStrip = document.getElementById(match.stripId);
+        if (mountedStrip) {
+          scrollIntoStrip(mountedStrip);
+          return;
+        }
+        attempts += 1;
+        if (attempts < maxAttempts) {
+          window.setTimeout(pollForStrip, 50);
+        }
+      };
+      window.setTimeout(pollForStrip, 60);
     },
     [setActiveDishId]
   );
@@ -167,6 +202,7 @@ export function EditorialProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<EditorialStoreValue>(
     () => ({
       dishes: dishesData,
+      dishesBySeason: dishesBySeasonData,
       stories: storiesData,
       lang,
       setLang,

@@ -30,6 +30,10 @@
     "slug": { "type": "string" },
     "orderIndex": { "type": "integer", "minimum": 1 },
     "capturedDate": { "type": "string", "format": "date" },
+    "season": {
+      "type": "string",
+      "enum": ["spring", "summer", "autumn", "winter"]
+    },
     "category": {
       "type": "string",
       "enum": ["bowls", "noodles", "platters", "sweets"]

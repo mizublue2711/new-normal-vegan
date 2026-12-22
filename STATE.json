@@ -2,6 +2,8 @@
   "project": {
     "name": "new-normal-vegan",
     "framework": "Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 + motion/react",
+    "branch": "feat/4-seasons-black-bg",
+    "backup_branch": "backup/pre-4-seasons-121-dishes",
     "styling_lock": {
       "border_radius": "0px",
       "abyss_base": "#040A07",
@@ -12,8 +14,40 @@
   },
   "media_and_r2": {
     "r2_custom_domain": "https://img.thuyvux.site",
-    "dishes_count": 121,
+    "dishes_count": 92,
+    "dishes_photos_count": 255,
+    "dishes_count_original_backup": 121,
+    "dishes_photos_original_backup": 450,
+    "dishes_by_category": {
+      "bowls": 20,
+      "noodles": 39,
+      "platters": 32,
+      "sweets": 1
+    },
+    "photos_by_category": {
+      "bowls": 46,
+      "noodles": 137,
+      "platters": 71,
+      "sweets": 1
+    },
+    "dish_importer_script": "scripts/add_dishes_from_folder.py (npm run dishes:add shortcut w/ --only, --cover, --sync-counts, --set-cover-id)",
+    "spring_new_dishes": [
+      "124 (pho-viet-nam, 4 angles, cover angle_01.webp from 17942030513551455.jpg)"
+    ],
+    "autumn_new_dishes": [
+      "121 (beetroot-spaghetti, 4 angles)",
+      "122 (butterfly-pea-flower-noodles-with-vegetable-broth, 4 angles)",
+      "123 (persimmon-salad, 6 angles, cover angle_05.webp)"
+    ],
+    "blog_videos": {
+      "bun_chan_nam_kho_chay": "public/video/blog/bun-chan-nam-kho-chay.{mp4,webm} + bun-chan-nam-kho-chay-poster.webp (720x1280 9:16 muted)",
+      "mulled_wine": "public/video/blog/mulled-wine-blog.{mp4,webm} + mulled-wine-blog-poster.webp (720x1280 9:16 muted)",
+      "matcha_almond_milk": "public/video/blog/matcha-almond-milk.{mp4,webm} + matcha-almond-milk-poster.webp (720x1280 9:16 muted)"
+    },
     "dishes_manifest": "data/dishes.json",
+    "black_bg_audit_report": "data/black_bg_audit.json",
+    "black_bg_qa_sheet": "assets/out/qa_sheets/qa_black_bg_filter.png",
+    "black_bg_filter_script": "assets/scripts/filter_black_bg_dishes.py",
     "stories_assets_count": 42,
     "stories_r2_manifest": "data/stories-media.r2-ready.json",
     "scroll_frames": {
@@ -22,6 +56,54 @@
       "food_dropping": 63,
       "manifest": "public/frames/frames_manifest.json"
     },
+    "summer_scroll_frames": {
+      "total": 189,
+      "mossy_rock_island": 63,
+      "vegan_bowl_turntable": 63,
+      "ingredients_dropping": 63,
+      "manifest": "public/frames/summer_manifest.json",
+      "build_script": "assets/scripts/build_summer_manifest.py",
+      "qa_grid": "assets/out/qa_sheets/qa_summer_island_grid.png",
+      "callouts_json": "public/frames/summer_callouts.json",
+      "callouts_script": "assets/scripts/generate_summer_callouts.py",
+      "callouts_qa": "assets/out/qa_sheets/qa_summer_callouts_check.png",
+      "video_mp4": "public/video/water-flowing-black-cliff.mp4 (1080x1920 H.264 yuv420p faststart muted, 3.1 MB)",
+      "video_webm": "public/video/water-flowing-black-cliff.webm (1080x1920 VP9 yuv420p muted, 3.2 MB)",
+      "video_source_mp4": "public/video/Water_flowing_down_black_cliff.mp4 (1080x1920 H.264 + AAC, 6.2 MB, kept on disk)",
+      "foreground_branch_source_png": "public/images/tree-font-ground-summer.png (2720x1530 RGBA, 10 MB, kept on disk)",
+      "foreground_branch_webp": "public/images/tree-foreground-summer.webp (1440x810 RGBA WebP, 274.9 KB)",
+      "bokeh_component": "components/seasons/summer/SummerBokehLayer.tsx (z-[23] 26-orb sunlit/mist <canvas>)"
+    },
+    "autumn_scroll_frames": {
+      "total": 63,
+      "wooden_pedestal": 63,
+      "wooden_pedestal_status": "unused on disk (kept for rollback)",
+      "manifest": "public/frames/autumn_manifest.json",
+      "build_script": "assets/scripts/build_autumn_manifest.py",
+      "video_mp4": "public/video/full-moon-night.mp4 (1920x1080 H.264 yuv420p faststart muted, 5.66 MB)",
+      "video_webm": "public/video/full-moon-night.webm (1920x1080 VP9 yuv420p muted, 4.14 MB)",
+      "table_source_png": "public/images/full table autume.png (1727x1534 RGBA, 2.98 MB, kept on disk)",
+      "table_webp": "public/images/full-table-autumn.webp (1727x1534 RGBA WebP, 296 KB)",
+      "persimmon_webp": "public/images/persimmon.webp",
+      "herbal_garden_l_webp": "public/images/herbal-garden-l.webp",
+      "herbal_garden_r_webp": "public/images/herbal-garden-r.webp"
+    },
+    "winter_scroll_frames": {
+      "total": 237,
+      "wine_pouring_pot": 79,
+      "ingredients_dropping_wine": 79,
+      "cooking_pot_turntable": 79,
+      "manifest": "public/frames/winter_manifest.json",
+      "build_script": "assets/scripts/build_winter_manifest.py",
+      "qa_target": "assets/out/qa_sheets/qa_winter_table_target.png",
+      "qa_pot_fit": "assets/out/qa_sheets/qa_winter_pot_fit.png",
+      "video_source_mp4": "assets/videos/Rain_falling_and_fire_burning_0262372c.mp4 (720x1280 H.264 + AAC, kept on disk)",
+      "video_mp4": "public/video/rain-falling-fire-burning.mp4 (720x1280 H.264 yuv420p faststart muted, 30fps crf 18 4.0s, 1.5 MB)",
+      "video_webm": "public/video/rain-falling-fire-burning.webm (720x1280 VP9 yuv420p muted, 24fps crf 30 4.0s, 625 KB)",
+      "table_layers_webp": "public/images/winter-table/0..5-*.webp (1920x1080 exact 16:9 RGBA WebPs, 23-124 KB each)",
+      "embers_component": "components/seasons/winter/WinterEmbersLayer.tsx (z-[22] embers/dust + Act 3 pot steam <canvas>)",
+      "watermark_cleanup": "Removed disconnected bottom-right 4-point sparkle island from cooking_pot_turntable (4 frames) and wine_pouring_pot (45 frames)"
+    },
     "backgrounds": {
       "forest_pedestal": "public/images/botanic_garden_BG.webp",
       "canopy_left": "public/images/lush-greenery-tropical-plants_L.webp",
@@ -29,15 +111,35 @@
     }
   },
   "scroll_architecture": {
+    "seasonal_chamber": {
+      "component": "components/primitives/SeasonalChamber.tsx",
+      "lifecycle": "IntersectionObserver (rootMargin: '120% 0px') + ResizeObserver height lock preserving exact minHeight when unmounted"
+    },
+    "seasons": {
+      "spring": "components/seasons/spring/SpringSeason.tsx (CanopyGateIntro + CanopyMistLayer + UdonScrollJourney + SeasonalDishStrip #season-spring-strip: 15 of 23)",
+      "summer": "components/seasons/summer/SummerSeason.tsx (shared sticky z-0 waterfall video backdrop inside h-[180vh] summer-waterfall-pan [0%->-40% desktop / 0%->-32% mobile across p=0.00->0.68, locked at pool base] with light dark scrim 0.48->0.26->0.46 & blur 1.5px->0px->1.5px + mossy_rock_island + 3-phase AlphaSequenceCanvas showcase + z-[23] SummerBokehLayer 26-orb sunlit/mist canvas + z-[24] parting mossy branch curtain tree-foreground-summer.webp 0.82->1.32 blur 0->5px + unclipped z-[25] SummerCalloutOverlay + SummerPedestalDebugOverlay + frosted glass SeasonalDishStrip #season-summer-strip: 15 of 20)",
+      "autumn": "components/seasons/autumn/AutumnSeason.tsx (shared sticky z-0 fixed-frame 16:9 full-moon-night video backdrop with ground-contact transformOrigin 50% 76%, lockstep scale 1.00->1.14 & dim 1.0->0.72 + ground-pinned static full-table-autumn.webp scale 0.84->1.08 with zero upward lift and blurred/masked pedestal foot + z-[22] AutumnMistLayer procedural side-flank mist + z-[23] AutumnFireflies 24-particle canvas + deeper parting botanical curtain persimmon.webp 0.84->1.42 & herbal-garden L/R 0.84->1.40 outward with 0px->4.5/6.5px bokeh + frosted glass SeasonalDishStrip #season-autumn-strip: 10 of 10)",
+      "winter": "components/seasons/winter/WinterSeason.tsx (shared sticky z-0 rain-falling-fire-burning video backdrop + 3-Act Mulled Wine showcase: unified 237-frame AlphaSequenceCanvas [pour -> spice drop -> turntable -> rest], 6 exact 16:9 RGBA winter-table WebPs revealed 0+1 before touchdown then 2->3->4->5 sequentially, WinterEmbersLayer z-[22] embers/dust + Act 3 steam, localized WINTER_COPY in en/vi/ko, frosted glass SeasonalDishStrip #season-winter-strip: 15 of 35)"
+    },
     "canopy_gate_intro": {
       "id": "#canopy-intro",
-      "component": "components/stages/CanopyGateIntro.tsx",
+      "component": "components/seasons/spring/CanopyGateIntro.tsx",
+      "reexport_shim": "components/stages/CanopyGateIntro.tsx",
       "driver": "motion/react useScroll scoped strictly to introRef",
+      "overlap": "negative outer bleed -left-[8vw] / -right-[8vw] on w-[96vw] sm:w-[92vw] md:w-[88vw], leftX 0% -> -66% -> -112%, rightX 0% -> +66% -> +112%",
+      "glass_logo_overlay": "components/seasons/spring/CanopyGlassLogoOverlay.tsx (z-[28], public/images/new-normal-logo.png w/ lightweight CSS 3D damped pointer tilt [zero WebGL overhead], fade/scale 0.00->0.65, unmounts >= 0.70, reduced-motion safe)",
       "neutral_multipliers": {
         "introBowlScaleMultiplier": "0.78 -> 1.00 (locked at 1.00 after #canopy-intro)",
         "introBgZoomOffset": "0.00 -> 0.08 (eases back to 0.00 before #udon-finale so solvePedestalLanding stays exact)",
-        "introHeroReveal": "0.00 -> 1.00 across 0.72 -> 1.00 of #canopy-intro via UdonIntroRevealContext"
+        "introHeroReveal": "0.00 -> 1.00 across 0.72 -> 1.00 of #canopy-intro via UdonIntroRevealContext",
+        "introBowlFilter": "blur(8px) brightness(0.38) across 0.00 -> 0.35, easing to none across 0.35 -> 0.85"
       }
+    },
+    "canopy_mist_layer": {
+      "component": "components/seasons/spring/CanopyMistLayer.tsx",
+      "z_index": "z-[22]",
+      "technique": "Pure CSS radial gradients + drifting plumes + inline SVG feTurbulence fractalNoise haze (zero video/image assets)",
+      "opacity": "0.85 at introProgress 0.00 -> 0.00 at introProgress 0.80"
     },
     "udon_scroll_journey": {
       "component": "components/stages/UdonScrollJourney.tsx",
@@ -52,21 +154,107 @@
     },
     "pedestal_calibration": {
       "file": "data/pedestal-calibration.ts",
-      "rock_top_center": { "u": 0.48, "v": 0.64 },
+      "rock_top_center": {
+        "u": 0.48,
+        "v": 0.64
+      },
       "landing_frame": "food_dropping/frame_0063.webp",
       "target_delta_px": 0.0
     },
-    "dish_corridor": {
-      "id": "#dish-corridor",
-      "component": "components/stages/DishCorridor.tsx",
-      "driver": "GSAP ScrollTrigger (pin: true, id: 'dish-corridor-pin') strictly isolated outside UdonScrollJourney"
+    "summer_pedestal_calibration": {
+      "file": "data/summer-calibration.ts",
+      "island_moss_center": {
+        "u": 0.51,
+        "v": 0.578
+      },
+      "dropping_bowl_base_end": {
+        "u": 0.5144,
+        "v": 0.8308
+      },
+      "arch_inner_width_ratio": 0.3,
+      "hero_island_frame": "mossy_rock_island/frame_0001.webp (front-facing root arch)",
+      "debug_overlay": "components/seasons/summer/SummerPedestalDebugOverlay.tsx (?debug=summer-pedestal)",
+      "phases": "P1 solo orbit (0.00->0.46) / P2 island rise & drop (0.32->0.82) / P3 pinned z-0 island + dim (1.0->0.72) + shadow fade + bowl scale-up & lift (0.82->1.00) / shared sticky z-0 backdrop under #season-summer-strip",
+      "target_delta_px": 0.0
+    },
+    "winter_landing_calibration": {
+      "file": "data/winter-calibration.ts",
+      "table_canvas": "1920x1080 (exact 16:9 matching mulled-wine.png)",
+      "linen_pot_center": {
+        "u": 0.4661,
+        "v_bottom": 0.6056
+      },
+      "pot_body_width_ratio": 0.2458,
+      "resting_full_bbox_ratio": 0.7135,
+      "resting_turntable_frame": "cooking_pot_turntable/frame_0079.webp (index 78)",
+      "qa_pot_fit": "assets/out/qa_sheets/qa_winter_pot_fit.png",
+      "phases": "Act 1 solo pour w/ left bias + 14% alpha feather mask (0.00->0.19) & spice drop (0.18->0.36) / Act 2 table prep 0+1 (0.36->0.50), video pan rooftop->fireplace (0%->-42% desktop / -32% mobile across 0.00->0.64) & turntable landing (0.36->0.64) / Act 3 sequential reveal 2->3->4->5 (0.66->0.98) + steam w/ video locked at bottom / strip glide dim 1.00->0.70 (zero video CSS blur, scrim 0.64->0.34)",
+      "target_delta_px": 0.0
+    },
+    "seasonal_dish_strips": {
+      "resolver": "lib/season-resolver.ts (resolveDishSeason + groupDishesBySeason + findDishSeasonStrip; 3-month cycle: spring 03-05, summer 06-08, autumn 09-11, winter 12-02)",
+      "component": "components/primitives/SeasonalDishStrip.tsx",
+      "driver": "motion/react useScroll + useTransform + useMotionValueEvent + sticky top-0 h-screen (zero GSAP ScrollTrigger)",
+      "strip_ids": [
+        "#season-spring-strip",
+        "#season-summer-strip",
+        "#season-autumn-strip",
+        "#season-winter-strip"
+      ],
+      "counts_by_season": {
+        "spring": {
+          "natural": 24,
+          "eligible": 22,
+          "shown": 15,
+          "excluded": ["120", "059"],
+          "added": ["124"],
+          "first": "064",
+          "last": "058"
+        },
+        "summer": {
+          "natural": 20,
+          "eligible": 18,
+          "shown": 15,
+          "excluded": [
+            "102",
+            "032"
+          ],
+          "first": "029",
+          "last": "026"
+        },
+        "autumn": {
+          "natural": 13,
+          "eligible": 12,
+          "shown": 12,
+          "excluded": [
+            "067"
+          ],
+          "added": [
+            "121",
+            "122",
+            "123"
+          ],
+          "first": "123",
+          "last": "069"
+        },
+        "winter": {
+          "natural": 35,
+          "eligible": 35,
+          "shown": 15,
+          "first": "060",
+          "last": "016"
+        }
+      },
+      "legacy_corridor": "Removed <DishCorridor /> from BotanicalNoirApp.tsx; UdonFinale links to #season-spring-strip (components/stages/DishCorridor.tsx kept unused)"
     }
   },
   "z_index_stack": {
     "z-0": "BotanicParallaxBackdrop (forest BG + parallax + scroll-eased frosted scrim)",
     "z-10": "Stage frosted glass tier placeholders",
-    "z-20": "Udon bowl AlphaSequenceCanvas + elliptical contact shadow",
-    "z-[25]": "CanopyGateIntro foreground foliage (_L / _R, pointer-events-none)",
+    "z-20": "Udon bowl AlphaSequenceCanvas + elliptical contact shadow + introBowlFilter veil",
+    "z-[22]": "CanopyMistLayer (procedural SVG feTurbulence + CSS radial mist plumes)",
+    "z-[25]": "CanopyGateIntro foreground foliage (_L / _R, negative outer bleed, pointer-events-none)",
+    "z-[28]": "CanopyGlassLogoOverlay (public/images/new-normal-logo.png w/ CSS 3D tilt, unmounts >= introProgress 0.70)",
     "z-30": "ScrollPartingHeadline & editorial captions",
     "z-40_z-50": "HudHeader, FloatingIndexTrigger, IndexOverlayDrawer, RecipeQuickDrawer"
   },
@@ -77,14 +265,35 @@
     "Created persistent memory STATE.json and added mandatory read/update rule to AGENT.md",
     "Optimized lush-greenery-tropical-plants_L.png (5.2 MB) and _R.png (5.3 MB) to 900x1600 RGBA WebPs (240.8 KB and 243.3 KB)",
     "Refactored UdonScrollJourney & BotanicParallaxBackdrop to Isolated Local Phase Driver + Neutral Multiplier architecture (UdonIntroRevealContext)",
-    "Built CanopyGateIntro.tsx (z-[25]) with closed-gate alpha-coverage calibration (w-[74vw] md, -45%/+45% parted edges ~1/5 viewport width, blur 0->8px, exit fade into #plating-stage)"
+    "Built backup branch backup/pre-4-seasons-121-dishes and working branch feat/4-seasons-black-bg",
+    "Built & visually calibrated assets/scripts/filter_black_bg_dishes.py (88 clean black-BG dishes / 237 photos kept; 33 dishes / 213 photos excluded; #001 excluded; #014 kept with 4 angles); overwrote data/dishes.json in place and saved data/black_bg_audit.json + assets/out/qa_sheets/qa_black_bg_filter.png",
+    "Built Mystical Spring Opening: enhanced CanopyGateIntro.tsx overlap (+6%/-6% on 80vw wings), added introBowlFilter (blur 8px brightness 0.38 -> none), and created procedural CanopyMistLayer.tsx (z-[22])",
+    "Created SeasonalChamber.tsx RAM lifecycle wrapper (IntersectionObserver + ResizeObserver minHeight lock) and decoupled 4-season architecture under components/seasons/{spring,summer,autumn,winter}/",
+    "Updated BotanicalNoirTheme.archive.corridorTotal and multilingual UI copy from 121 -> 88; wired dynamic dish count & ScrollTrigger.refresh() fixes in DishCorridor.tsx",
+    "Replaced monolithic #dish-corridor with 4 isolated SeasonalDishStrip components (lib/season-resolver.ts + components/primitives/SeasonalDishStrip.tsx + store dishesBySeason + scrollToDish fallback to RecipeQuickDrawer); fixed SeasonalChamber inner ResizeObserver height lock & mobile timeline ruler pill clearance",
+    "Built isolated 2-phase Summer Botanical Bowl showcase inside SummerSeason.tsx: assets/scripts/build_summer_manifest.py, public/frames/summer_manifest.json (189 frames), data/summer-calibration.ts (piecewise drift-compensated solveSummerPedestal with 0.00px delta & HudHeader clearance), SummerPedestalDebugOverlay.tsx (?debug=summer-pedestal), dual-layer AlphaSequenceCanvas (reversed mossy_rock_island + unified turntable/dropping), and multilingual SUMMER_COPY with ScrollPartingHeadline & bottom abyss legibility scrim",
+    "Refactored SummerSeason.tsx to solo-orbit-to-pedestal flow: added assets/scripts/generate_summer_callouts.py + public/frames/summer_callouts.json (6 tracked ingredients) + SummerCalloutOverlay.tsx (Phase 1 0.00->0.48, max 3 labels on mobile); kept mossy_rock_island hidden during solo orbit and fading/rising onto frame_0001.webp across 0.45->0.60 as bowl eases seamlessly into solveSummerPedestal() (Δ: 0.00px) with contact shadow fade-in",
+    "Unclipped SummerCalloutOverlay by moving it outside AlphaSequenceCanvas into a full-viewport z-[25] layer driven by live bowl screen-space transform; expanded #summer-motion-stage to min-h-[320vh] md:min-h-[360vh] with physical upward island rise (+42vh -> 0px across 0.34->0.60) and settle-then-drop pacing (0.38->0.58)",
+    "Lowered SUMMER_CALIBRATION.island.mossCenter to (0.51, 0.578), corrected dropping.bowlBaseEnd to true contiguous ceramic bottom (0.5144, 0.8308) excluding stray line at v=0.883, expanded #summer-motion-stage to min-h-[380vh] md:min-h-[420vh], and added Phase 3 (0.82->1.00) pinning/dimming island (1.0->0.65), fading contact shadow, and scaling/lifting completed bowl (1.25x-1.30x, -16vh/-18vh)",
+    "Refactored mossy_rock_island into a Summer-scoped shared sticky z-0 backdrop (summer-shared-island-backdrop) spanning both #summer-motion-stage (-mt-[100vh] flush) and frosted glass SeasonalDishStrip (#season-summer-strip), dimming softly 1.0->0.72 in Phase 3; verified flush bowl seating at p=0.82, Phase 3 lift at p=1.00, frosted glass strip glide over pinned island, and clean SeasonalChamber unmount in Autumn",
+    "Built isolated 3D depth-parallax Autumn showcase inside AutumnSeason.tsx: transcoded full moon night.mov to full-moon-night.mp4 (H.264, faststart, muted) and full-moon-night.webm (VP9, muted), optimized persimmon.webp (261 KB), herbal-garden-l.webp (251 KB), and herbal-garden-r.webp (252 KB), generated public/frames/autumn_manifest.json (63 wooden_pedestal frames) via assets/scripts/build_autumn_manifest.py, wired shared sticky z-0 moonlit video backdrop (scale 1.00->1.08, dim 1.0->0.72) spanning #autumn-motion-stage (-mt-[100vh] flush) and #season-autumn-strip with 3-phase depth choreography, clean lower safe-area headline/telemetry (zero callouts), and verified desktop (1280x800), mobile (390x844), and SeasonalChamber unmount lifecycle",
+    "Reworked AutumnSeason.tsx to vertical sky-to-meadow scroll choreography: upgraded z-0 full-moon-night backdrop to a 175vh GPU-composited pan (y: 0% -> -40%, scale: 1.00 -> 1.06, dim: 1.0 -> 0.72 holding on meadow under #season-autumn-strip); anchored persimmon.webp negatively off-screen (-left-[18vw] -top-[6vh] desktop / -left-[24vw] -top-[4vh] mobile) to hide all cut edges while leaving blurred persimmons peeking at the top edge in finale (scale 1.32x, blur 5.5px); enlarged wooden_pedestal (h-[98vh] md:h-[115vh], opacity 0->1 across 0.32->0.55) so falling spices enter cleanly from above viewport edge and tucked the pedestal foot behind stronger mask-image fade (66%->79%) + blurred rising herbal-garden L/R clusters; verified p=0.12, p=0.45, p=0.95, and #season-autumn-strip on desktop (1280x800) and mobile (390x844)",
+    "Upgraded AutumnSeason.tsx to fixed-frame 16:9 landscape video backdrop + static table zoom: re-encoded muted faststart full-moon-night.mp4 (H.264, 5.66 MB) and VP9 full-moon-night.webm (4.14 MB); generated optimized RGBA public/images/full-table-autumn.webp (296 KB from 2.98 MB full table autume.png, keeping source PNG and unused wooden_pedestal frames for rollback); replaced 63-frame AlphaSequenceCanvas and 175vh vertical videoY pan with lockstep shared-origin (50% 68%) zoom (video 1.00->1.18, static table 0.78->1.12) + dual-pass masked & blurred pedestal foot behind parting bokeh herbal-garden-l/r.webp; fixed mobile flex-stretch (items-start/self-start), deterministic 0.72 backdrop dim over #season-autumn-strip, and persimmon.webp clearance on desktop/mobile; verified tsc, clean next build, and desktop (1280x800) + mobile (390x844) views at p=0.05, 0.55, 1.00, and #season-autumn-strip",
+    "Refined AutumnSeason.tsx 3D dolly choreography to ground-pinned table + parting botanical curtain: moved shared transformOrigin to 50% 76% (video 1.00->1.14, table 0.84->1.08, zero upward translateY, deterministic 0.72 dim) so the table stays glued to the meadow floor; reversed foregrounds to crisp inward-framing curtain at p=0.00 (0.78x, blur 0px) opening strongly outward to 1.32x with bokeh (persimmon -64%/-64% blur 4.5px; herbal-garden L/R +-68%/+6% blur 6.5px); verified tsc, clean next build, and desktop (1280x800) + mobile (390x844) views at p=0.00, 0.50, and 1.00",
+    "Added Autumn atmosphere & framing upgrades inside components/seasons/autumn/: created AutumnFireflies.tsx (z-[23] <canvas>, 24 deterministic #E8C56E/#9ED17B flank-biased fireflies with organic sine drift, twinkle, ResizeObserver/rAF cleanup, and reduced-motion static frame); created AutumnMistLayer.tsx (z-[22] dual CSS radial mist plumes + SVG feTurbulence haze masked strictly to lower left/right table flanks keeping bowl & moon clear); deepened parting curtain (persimmon.webp 0.84->1.42, x/y -72%/-70%; herbal-garden L/R 0.84->1.40, x +-72%, y 8%); verified tsc, clean next build, 0 console/network errors, and desktop (1280x800) + mobile (390x844) views at p=0.00, 0.50, and 1.00",
+    "Added Summer atmosphere upgrades inside components/seasons/summer/: transcoded Water_flowing_down_black_cliff.mp4 to muted web-optimized water-flowing-black-cliff.mp4 (3.1 MB H.264 faststart) & water-flowing-black-cliff.webm (3.2 MB VP9); converted tree-font-ground-summer.png to tree-foreground-summer.webp (1440x810 RGBA, 274.9 KB); added 2-phase waterfall video backdrop + dark frosted glass scrim (0.72->0.50->0.70, video blur 5px->2px->4px) inside summer-shared-island-backdrop; built SummerBokehLayer.tsx (z-[23] 26-orb sunlit/mist <canvas> with rAF/ResizeObserver cleanup & reduced-motion static frame); added clipped z-[24] parting mossy-branch curtain (-right-[12vw] -top-[4vh], left-edge feather mask, scale 0.82->1.32, +34%/+38% X & -30%/-26% Y, blur 0px->5px across p=0.00->0.58); verified tsc, clean next build, 0 console/network errors, 0px overflow, Delta 0.00px alignment, SeasonalChamber unmount in Spring & Autumn, and desktop (1280x800) + mobile (390x844) views across p=0.15, p=0.65, p=1.00, and #season-summer-strip",
+    "Built isolated 3-Act Winter Mulled Wine scrollytelling showcase inside components/seasons/winter/: transcoded assets/videos/Rain_falling_and_fire_burning.mp4 to muted rain-falling-fire-burning.mp4 (3.0 MB H.264 faststart) & rain-falling-fire-burning.webm (4.2 MB VP9); built assets/scripts/build_winter_manifest.py converting all 6 winter table PNGs into exact 16:9 1920x1080 RGBA WebPs under public/images/winter-table/ (23-124 KB each), removing disconnected bottom-right sparkle watermark islands (4 turntable + 45 pouring frames), and writing public/frames/winter_manifest.json (237 frames, 19.21 MB); created data/winter-calibration.ts (solveWinterLanding with linen target u=0.471 v=0.614, bodyWidthRatio=0.205, Delta 0.00px, and Act 1 pouring headroom clamp); created WinterEmbersLayer.tsx (z-[22] embers/dust + Act 3 pot steam <canvas> with rAF/ResizeObserver cleanup & reduced-motion static frame); built WinterSeason.tsx with shared sticky z-0 backdrop spanning #winter-motion-stage (-mt-[100vh]) and #season-winter-strip (1.00->0.70 dim), unified 237-frame AlphaSequenceCanvas, Act 2 table prep 0+1 before touchdown, Act 3 sequential 2->3->4->5 assembly, and localized WINTER_COPY (en/vi/ko) with mobile-wrapped telemetry; verified tsc, clean next build, 0 console/network errors, 0px overflow, Delta 0.00px seating, SeasonalChamber unmount (data-season-mounted=false), and desktop (1280x800) + mobile (390x844) views",
+    "Polished Winter Mulled Wine showcase (strictly isolated to winter/ + winter-calibration.ts + winter video): stabilized calmest 3.0s segment of Rain_falling_and_fire_burning.mp4 via ffmpeg deshake + 24fps CFR + 0.6s xfade seamless loop (rain-falling-fire-burning.mp4 2.4 MB / .webm 2.2 MB, muted); removed all dynamic <video> CSS blur (scrim-only focus 0.64->0.34); added GPU-composited h-[180vh] winter-video-pan wrapper (0%->-42% desktop / 0%->-32% mobile across p=0.00->0.64, locked permanently at bottom through Act 3 & #season-winter-strip while dimming 1.00->0.70); added Act 1a pouring bottle left bias + 14% left alpha feather mask (0.00->0.19, easing back to none); re-calibrated pot-to-table ratio 1:1 via Python/Pillow + NCC on matching full pot-with-handles bbox (mulled-wine.png 472x314px vs frame_0079.webp 685x455px; potCenterU=0.4661, potBottomV=0.6056, potBodyWidthRatio=0.2458, restingBodyWidthRatio=0.7135, ratio 0.3445 vs old 0.4719, Delta 0.00px) and saved qa_winter_pot_fit.png; verified tsc, clean next build, 0 console/network errors, 0px overflow, and p=0.12, p=0.64, p=0.98 & #season-winter-strip on 1280x800 and 390x844",
+    "Re-transcoded attached Rain_falling_and_fire_burning_0262372c_1080p.mp4 using user command (-r 30 -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 -movflags +faststart -an -> 7.8 MB MP4) and generated muted 30fps VP9 rain-falling-fire-burning.webm (4.7 MB); aligned Winter scrim to 0.62->0.34 (zero <video> CSS blur); added h-[180vh] GPU-composited 9:16 vertical waterfall pan (summer-waterfall-pan: 0%->-40% desktop / 0%->-32% mobile across p=0.00->0.68, locked at pool base through Phase 3 & #season-summer-strip, reduced-motion safe) in SummerSeason.tsx keeping light 1.5px->0px->1.5px blur; verified tsc and clean next build (0 errors)",
+    "Pre-deploy polish pass: (1) Fixed CanopyGateIntro.tsx side-crop gaps via -left-[8vw]/-right-[8vw] bleed on w-[96vw] sm:w-[92vw] md:w-[88vw] wings and mounted interactive transparent R3F VeganGlassLogo3D (CanopyGlassLogoOverlay.tsx at z-[28] with offline RoomEnvironment PMREM, damped pointer tilt, fade/scale 0.00->0.65, clean unmount >= 0.70, reduced-motion safe); installed three, @react-three/fiber@^9, and @types/three and added 'three' to transpilePackages; (2) Created reusable CLI importer scripts/add_dishes_from_folder.py (--dir, --season, --metadata) and imported 3 new Autumn dishes from public/images/autume list/ (#121 Beetroot Spaghetti, #122 Butterfly Pea Noodles, #123 Persimmon Salad -> 91 total dishes / 251 photos); excluded #120, #102, #032, #067 from seasonal strips in lib/season-resolver.ts with seeded deterministic random replacements within each season; updated UI copy counts 88 -> 91; (3) Transcoded 3 vertical blog videos to muted 720x1280 H.264/VP9 + WebP posters under public/video/blog/, replaced data/stories.sample.json with en/vi/ko editorial stories (isLiveShot: true), and upgraded FieldNotesSection.tsx to a balanced 3-column desktop / 1-column mobile grid with 9:16 max-h-[68vh] framing; (4) Verified tsc, clean next build, and browser QA (1280x800 & 390x844, 0 console errors, 0 horizontal overflow)",
+    "Upgraded scripts/add_dishes_from_folder.py to a closed-loop workflow (--only NFC/trim safe, --cover, --sync-counts, --set-cover-id/--cover-file) and added 'dishes:add' shortcut in package.json; imported #124 Vietnamese Botanical Phở (spring, 4 angles, 17942030513551455.jpg -> angle_01.webp) via npm run dishes:add and excluded #059 Leafy Green & Tofu Broth Soup from #season-spring-strip; promoted angle_05.webp (18025163449855025, full đĩa) to angleIndex=1 on #123 Autumn Persimmon & Pine Nut Salad; auto-synced totals to 92 dishes / 255 photos; verified tsc, clean next build, and browser QA (1280x800, 0 console errors, 0 horizontal overflow)",
+    "Replaced landing page VeganGlassLogo3D WebGL overlay with uploaded New Normal circular emblem (public/images/new-normal-logo.png, 150x150 RGBA) inside CanopyGlassLogoOverlay.tsx (z-[28], zero WebGL overhead, CSS 3D damped pointer tilt, scroll fade/scale 0.00->0.65, unmount >= 0.70, reduced-motion safe); added import '@react-three/fiber' to unused VeganGlassLogo3D.tsx for strict tsc; verified tsc & next build (0 errors)"
   ],
   "pending_followups": [
     "Replace stories.sample.json placeholder links with data/stories-media.r2-ready.json",
     "Human audit of data/dish_caption_mapping.json (medium / unmatched entries)",
-    "Investigate #dish-corridor GSAP ScrollTrigger pinning behavior after adding #canopy-intro above UdonScrollJourney (seen scrolling past top on desktop browser QA)",
     "Mobile (390x844) #udon-finale caption card clearance above bowl foot & basalt pedestal",
-    "Fixed FloatingIndexTrigger pill clearance vs bottom CTAs ([ ENTER CORRIDOR ], [ SCROLL TO PREPARE ])",
+    "Ensure RecipeQuickDrawer top bar sits cleanly above HudHeader (z-index / backdrop)",
     "Refine early Hero UdonCalloutOverlay label placement so labels do not sit behind 'udon,' / 'botanical' / Hero kicker"
   ]
 }

@@ -1,0 +1,111 @@
+{
+  "id": "3d.VeganGlassLogo3D",
+  "domain": "3d",
+  "category": "general",
+  "slug": "VeganGlassLogo3D",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "hasProgressProp": true,
+  "title": "Vegan Glass Logo 3D",
+  "description": "Dual-nature architectural crystal and organic sprout letterform N sculpted in refractive iridescent physical glass with a deterministic bioluminescent sweep shader and optional beveled orbital halo ring.",
+  "tags": [
+    "logo",
+    "glass",
+    "refraction",
+    "iridescent",
+    "bioluminescent",
+    "organic",
+    "architecture",
+    "botanical",
+    "tier-1"
+  ],
+  "boundingBox": {
+    "min": [-1.68, -1.68, -0.35],
+    "max": [1.68, 1.68, 0.35],
+    "size": [3.36, 3.36, 0.7],
+    "coreWithoutHalo": {
+      "min": [-1.0, -1.1, -0.26],
+      "max": [1.0, 1.38, 0.26],
+      "size": [2.0, 2.48, 0.52]
+    }
+  },
+  "pivots": {
+    "center": [0, 0, 0],
+    "base": [0, -1.68, 0]
+  },
+  "sockets": {
+    "haloMount": {
+      "position": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "description": "Center mount anchor for the optional beveled orbital halo ring."
+    },
+    "sproutTip": {
+      "position": [-0.76, 1.32, 0.08],
+      "rotation": [0.16, -0.16, 0.28],
+      "description": "Upper-left crown anchor above the apical sprout bud for optional sparkle or pollen particles."
+    },
+    "centerCore": {
+      "position": [0.02, 0.02, 0.14],
+      "rotation": [0, 0, 0],
+      "description": "Heart of the organic diagonal stem suitable for internal light focal alignment."
+    }
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "zeroCanvasEncapsulation": true,
+    "customPhysicalShader": true,
+    "themeAdaptive": true
+  },
+  "props": {
+    "progress": {
+      "type": "number",
+      "default": 0,
+      "range": [0, 1]
+    },
+    "themeMode": {
+      "type": "'dark' | 'light'",
+      "default": "dark"
+    },
+    "glassColor": {
+      "type": "string",
+      "default": "#d8f3dc"
+    },
+    "attenuationColor": {
+      "type": "string",
+      "default": "#52b788"
+    },
+    "flowColor": {
+      "type": "string",
+      "default": "#a7f3d0"
+    },
+    "flowIntensity": {
+      "type": "number",
+      "default": 0.65
+    },
+    "showHaloRing": {
+      "type": "boolean",
+      "default": true
+    },
+    "pointerTilt": {
+      "type": "[number, number]",
+      "default": [0, 0]
+    },
+    "scale": {
+      "type": "number | [number, number, number]",
+      "default": 1
+    },
+    "position": {
+      "type": "[number, number, number]",
+      "default": [0, 0, 0]
+    },
+    "rotation": {
+      "type": "[number, number, number]",
+      "default": [0, 0, 0]
+    },
+    "materialOverride": {
+      "type": "THREE.Material | undefined",
+      "default": null
+    }
+  }
+}

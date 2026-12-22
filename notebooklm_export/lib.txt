@@ -1,5 +1,113 @@
 
 ========================================
+FILE: ./lib/season-resolver.ts
+========================================
+
+import type { BotanicalNoirDish, SeasonKey } from '@/types/editorial';
+
+export const SEASON_ORDER: SeasonKey[] = [
+  'spring',
+  'summer',
+  'autumn',
+  'winter',
+];
+
+export const SEASON_STRIP_IDS: Record<SeasonKey, string> = {
+  spring: 'season-spring-strip',
+  summer: 'season-summer-strip',
+  autumn: 'season-autumn-strip',
+  winter: 'season-winter-strip',
+};
+
+/**
+ * Resolves a dish's season from an explicit `dish.season` override if present,
+ * otherwise from the month (1..12) of `dish.capturedDate` (`YYYY-MM-DD`):
+ * - Spring (`spring`): 03, 04, 05
+ * - Summer (`summer`): 06, 07, 08
+ * - Autumn (`autumn`): 09, 10, 11
+ * - Winter (`winter`): 12, 01, 02
+ */
+export function resolveDishSeason(dish: BotanicalNoirDish): SeasonKey {
+  if (dish.season) {
+    return dish.season;
+  }
+
+  const month = Number.parseInt(dish.capturedDate?.slice(5, 7) ?? '', 10);
+  if (month === 3 || month === 4 || month === 5) return 'spring';
+  if (month === 6 || month === 7 || month === 8) return 'summer';
+  if (month === 9 || month === 10 || month === 11) return 'autumn';
+  return 'winter';
+}
+
+/**
+ * Groups dishes into 4 independent seasonal buckets without duplication.
+ * Each bucket is sorted by angle count descending (multi-angle first),
+ * then newest `capturedDate` descending, then `orderIndex` ascending.
+ */
+export function groupDishesBySeason(
+  dishes: BotanicalNoirDish[],
+  limitPerSeason = 15
+): Record<SeasonKey, BotanicalNoirDish[]> {
+  const buckets: Record<SeasonKey, BotanicalNoirDish[]> = {
+    spring: [],
+    summer: [],
+    autumn: [],
+    winter: [],
+  };
+
+  for (const dish of dishes) {
+    const season = resolveDishSeason(dish);
+    buckets[season].push(dish);
+  }
+
+  const compareDishes = (a: BotanicalNoirDish, b: BotanicalNoirDish) => {
+    const angleDiff = b.angles.length - a.angles.length;
+    if (angleDiff !== 0) return angleDiff;
+
+    const dateDiff = b.capturedDate.localeCompare(a.capturedDate);
+    if (dateDiff !== 0) return dateDiff;
+
+    return a.orderIndex - b.orderIndex;
+  };
+
+  return {
+    spring: buckets.spring.sort(compareDishes).slice(0, limitPerSeason),
+    summer: buckets.summer.sort(compareDishes).slice(0, limitPerSeason),
+    autumn: buckets.autumn.sort(compareDishes).slice(0, limitPerSeason),
+    winter: buckets.winter.sort(compareDishes).slice(0, limitPerSeason),
+  };
+}
+
+export interface DishSeasonStripMatch {
+  season: SeasonKey;
+  stripId: string;
+  index: number;
+  count: number;
+}
+
+/**
+ * Finds which seasonal strip currently contains `dishId`, if any.
+ */
+export function findDishSeasonStrip(
+  dishesBySeason: Record<SeasonKey, BotanicalNoirDish[]>,
+  dishId: string
+): DishSeasonStripMatch | null {
+  for (const season of SEASON_ORDER) {
+    const list = dishesBySeason[season];
+    const index = list.findIndex((dish) => dish.id === dishId);
+    if (index !== -1) {
+      return {
+        season,
+        stripId: SEASON_STRIP_IDS[season],
+        index,
+        count: list.length,
+      };
+    }
+  }
+  return null;
+}
+
+========================================
 FILE: ./lib/utils.ts
 ========================================
 

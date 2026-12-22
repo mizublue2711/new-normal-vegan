@@ -1,5 +1,85 @@
 
 ========================================
+FILE: ./assets/scripts/build_autumn_manifest.py
+========================================
+
+#!/usr/bin/env python3
+"""Build public/frames/autumn_manifest.json for the Autumn 3D showcase.
+
+Strictly isolated to Autumn assets — never modifies frames_manifest.json or summer_manifest.json.
+Scans:
+  - public/frames/wooden_pedestal/
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Dict, List
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+FRAMES_DIR = ROOT / "public" / "frames"
+OUTPUT_MANIFEST = FRAMES_DIR / "autumn_manifest.json"
+SEQUENCE_NAMES = ("wooden_pedestal",)
+
+
+def list_webp_frames(seq_dir: Path) -> List[Path]:
+    return sorted(p for p in seq_dir.iterdir() if p.is_file() and p.suffix.lower() == ".webp")
+
+
+def build_manifest() -> Dict:
+    sequences: Dict[str, Dict] = {}
+    total_bytes = 0
+
+    for name in SEQUENCE_NAMES:
+        seq_dir = FRAMES_DIR / name
+        if not seq_dir.is_dir():
+            raise FileNotFoundError(f"Missing frame directory: {seq_dir}")
+
+        files = list_webp_frames(seq_dir)
+        if not files:
+            raise RuntimeError(f"No .webp frames found in {seq_dir}")
+
+        with Image.open(files[0]) as im:
+            width, height = im.size
+
+        seq_bytes = sum(p.stat().st_size for p in files)
+        total_bytes += seq_bytes
+
+        sequences[name] = {
+            "source_dir": f"/frames/{name}",
+            "width": width,
+            "height": height,
+            "frame_count": len(files),
+            "total_bytes": seq_bytes,
+            "total_size_mb": round(seq_bytes / (1024 * 1024), 2),
+            "frames": [p.name for p in files],
+        }
+
+    manifest = {
+        "version": 1,
+        "season": "autumn",
+        "total_frames": sum(s["frame_count"] for s in sequences.values()),
+        "total_bytes": total_bytes,
+        "total_size_mb": round(total_bytes / (1024 * 1024), 2),
+        "sequences": sequences,
+    }
+
+    OUTPUT_MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+if __name__ == "__main__":
+    manifest = build_manifest()
+    print(f"Wrote {OUTPUT_MANIFEST} ({manifest['total_frames']} frames, {manifest['total_size_mb']} MB)")
+    for seq_name, info in manifest["sequences"].items():
+        print(
+            f"  {seq_name}: {info['frame_count']} frames, {info['width']}x{info['height']}, {info['total_size_mb']} MB"
+        )
+
+========================================
 FILE: ./assets/scripts/build_scroll_frames.py
 ========================================
 
@@ -51,6 +131,13 @@ VIDEO_SPECS: dict[str, str] = {
     "falling": "falling motion.mp4",
     "motion_end": "motion_end.mov",
     "food_dropping": "Food_dropping_into_bowl.mp4",
+    "ingredients_dropping": "Ingredients_dropping_into_ceramic_bow.mp4",
+    "mossy_rock_island": "Camera_orbiting_mossy_rock_island.mp4",
+    "vegan_bowl_turntable": "Vegan_bowl_turntable_rotation.mov",
+    "wooden_pedestal": "Objects_settling_on_wooden_pedes…_865bc838_1080p.mp4",
+    "cooking_pot_turntable": "Cooking_pot_rotating_on_turntable_23c22fb0_1080p.mp4",
+    "ingredients_dropping_wine": "Ingredients_dropping_into_wine_b221ae21_1080p.mp4",
+    "wine_pouring_pot": "Wine_pouring_into_cooking_pot_6da1d72b_1080p.mp4",
 }
 
 
@@ -535,6 +622,96 @@ def remove_black_flood_steam_rgba(
     return rgba
 
 
+def build_static_pedestal_lock_mask(
+    video_path: Path,
+    *,
+    fps: int,
+    out_w: int,
+    out_h: int,
+    black_thresh: float,
+    num_frames: int = 10,
+    top_y_ratio: float = 0.46,
+    debug_out: Path | None = None,
+) -> np.ndarray:
+    """Build a solid boolean lock mask for a stationary wooden tabletop/pedestal.
+
+    Samples the first `num_frames` frames, restricts to y >= top_y_ratio * out_h,
+    takes the union of pixels above `black_thresh`, keeps the largest component
+    (the pedestal), and seals all wood-grain/shadow gaps via horizontal closing,
+    hole-filling, and per-row horizontal span filling.
+    """
+    vf = f"fps={fps},scale={out_w}:-2:flags=lanczos"
+    cmd = [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        str(video_path),
+        "-vf",
+        vf,
+        "-frames:v",
+        str(num_frames),
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "pipe:1",
+    ]
+    frame_bytes = out_w * out_h * 3
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    assert proc.stdout is not None
+
+    union_fg = np.zeros((out_h, out_w), dtype=bool)
+    read_count = 0
+    while True:
+        raw = proc.stdout.read(frame_bytes)
+        if not raw or len(raw) < frame_bytes:
+            break
+        read_count += 1
+        rgb = np.frombuffer(raw, dtype=np.uint8).reshape((out_h, out_w, 3)).astype(np.float32)
+        dist = np.sqrt(np.sum(rgb * rgb, axis=2))
+        union_fg |= dist > black_thresh
+
+    stderr_out = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
+    rc = proc.wait()
+    if rc != 0:
+        raise RuntimeError(f"ffmpeg failed ({rc}) building pedestal mask: {stderr_out.strip()}")
+
+    top_y = int(round(out_h * top_y_ratio))
+    roi = np.zeros((out_h, out_w), dtype=bool)
+    roi[top_y:, :] = union_fg[top_y:, :]
+
+    # Bridge dark wood-grain gaps and keep only the main pedestal component.
+    roi = ndimage.binary_closing(roi, structure=_elliptical_struct(9, 25))
+    roi = ndimage.binary_fill_holes(roi)
+    labeled, num_features = ndimage.label(roi)
+    if num_features > 0:
+        counts = np.bincount(labeled.ravel())
+        counts[0] = 0
+        largest_lbl = int(np.argmax(counts))
+        roi = labeled == largest_lbl if counts[largest_lbl] > 0 else np.zeros_like(roi)
+
+    # Fill horizontal span on every row inside the pedestal silhouette so wood grain
+    # and dark cast shadows have zero streaks or punch-out holes.
+    lock_mask = np.zeros((out_h, out_w), dtype=bool)
+    for y in range(top_y, out_h):
+        xs = np.where(roi[y])[0]
+        if xs.size >= 2:
+            lock_mask[y, int(xs[0]):int(xs[-1]) + 1] = True
+
+    if debug_out is not None:
+        debug_out.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray((lock_mask.astype(np.uint8) * 255), mode="L").save(debug_out, format="PNG")
+        print(
+            f"[MASK] Saved {_safe_rel(debug_out)} "
+            f"(frames={read_count}, coverage={lock_mask.mean() * 100:.1f}%)",
+            flush=True,
+        )
+
+    return lock_mask
+
+
 def _process_flood_frame(
     rgb: np.ndarray,
     out_path: Path,
@@ -547,6 +724,7 @@ def _process_flood_frame(
     steam_peak: float = 135.0,
     steam_max_alpha: float = 0.85,
     keep_all_solid: bool = False,
+    pedestal_lock_mask: np.ndarray | None = None,
 ) -> int:
     if steam_mode:
         rgba = remove_black_flood_steam_rgba(
@@ -566,6 +744,15 @@ def _process_flood_frame(
             soft_thresh=soft_thresh,
             max_chroma=max_chroma,
         )
+        if pedestal_lock_mask is not None:
+            # Lock pedestal/tabletop alpha to 100% solid and preserve original dark wood RGB
+            # (skipping defringe inside the locked silhouette).
+            rgba[pedestal_lock_mask, 3] = 255
+            rgba[pedestal_lock_mask, :3] = rgb[pedestal_lock_mask]
+        if keep_all_solid:
+            a, r = _remove_corner_sparkle_watermark(rgba[:, :, 3], rgba[:, :, :3])
+            rgba[:, :, :3] = r
+            rgba[:, :, 3] = a
     return save_webp_rgba(rgba, out_path, quality)
 
 
@@ -585,6 +772,7 @@ def run_black_flood(
     steam_peak: float = 135.0,
     steam_max_alpha: float = 0.85,
     keep_all_solid: bool = False,
+    pedestal_lock_mask: np.ndarray | None = None,
 ) -> tuple[int, int, list[str], int]:
     src_w, src_h = probe_video(video_path)
     out_w, out_h = compute_scaled_size(src_w, src_h, max_width)
@@ -634,6 +822,7 @@ def run_black_flood(
                     steam_peak,
                     steam_max_alpha,
                     keep_all_solid,
+                    pedestal_lock_mask,
                 )
             )
 
@@ -819,6 +1008,17 @@ def main() -> int:
         default=max(2, os.cpu_count() or 4),
         help="Worker threads for Pillow WebP / black_flood processing",
     )
+    parser.add_argument(
+        "--lock-pedestal",
+        action="store_true",
+        help="Build and apply a static solid pedestal lock mask (auto-enabled for wooden_pedestal)",
+    )
+    parser.add_argument(
+        "--static-lock-frames",
+        type=int,
+        default=10,
+        help="Number of initial frames used to build the static pedestal lock mask (default: 10)",
+    )
     parser.add_argument("--videos-dir", type=Path, default=DEFAULT_VIDEOS_DIR)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--qa-out", type=Path, default=DEFAULT_QA_OUT)
@@ -866,6 +1066,21 @@ def main() -> int:
                 workers=args.workers,
             )
         else:
+            lock_mask = None
+            if args.lock_pedestal or seq_name == "wooden_pedestal":
+                src_w, src_h = probe_video(video_path)
+                out_w, out_h = compute_scaled_size(src_w, src_h, args.max_width)
+                debug_mask_path = args.qa_out.parent / f"{seq_name}_lock_mask_debug.png"
+                lock_mask = build_static_pedestal_lock_mask(
+                    video_path,
+                    fps=args.fps,
+                    out_w=out_w,
+                    out_h=out_h,
+                    black_thresh=args.black_thresh,
+                    num_frames=args.static_lock_frames,
+                    top_y_ratio=0.46,
+                    debug_out=debug_mask_path,
+                )
             w, h, names, seq_bytes = run_black_flood(
                 video_path,
                 seq_dir,
@@ -880,7 +1095,17 @@ def main() -> int:
                 steam_max_dist=args.steam_max_dist,
                 steam_peak=args.steam_peak,
                 steam_max_alpha=args.steam_max_alpha,
-                keep_all_solid=(seq_name == "food_dropping"),
+                keep_all_solid=(seq_name in (
+                    "food_dropping",
+                    "ingredients_dropping",
+                    "mossy_rock_island",
+                    "vegan_bowl_turntable",
+                    "wooden_pedestal",
+                    "cooking_pot_turntable",
+                    "ingredients_dropping_wine",
+                    "wine_pouring_pot",
+                )),
+                pedestal_lock_mask=lock_mask,
             )
         dt = time.perf_counter() - ts
         sequences[seq_name] = {
@@ -934,6 +1159,42 @@ def main() -> int:
             "start_frame": 0,
             "end_frame": max(0, drop_count - 1),
         }
+    if "ingredients_dropping" in sequences:
+        ing_count = sequences["ingredients_dropping"]["frame_count"]
+        scroll_phases["ingredients_dropping"] = {
+            "sequence": "ingredients_dropping",
+            "start_frame": 0,
+            "end_frame": max(0, ing_count - 1),
+        }
+    if "mossy_rock_island" in sequences:
+        moss_count = sequences["mossy_rock_island"]["frame_count"]
+        scroll_phases["mossy_rock_island"] = {
+            "sequence": "mossy_rock_island",
+            "start_frame": 0,
+            "end_frame": max(0, moss_count - 1),
+        }
+    if "vegan_bowl_turntable" in sequences:
+        turntable_count = sequences["vegan_bowl_turntable"]["frame_count"]
+        scroll_phases["vegan_bowl_turntable"] = {
+            "sequence": "vegan_bowl_turntable",
+            "start_frame": 0,
+            "end_frame": max(0, turntable_count - 1),
+        }
+    if "wooden_pedestal" in sequences:
+        ped_count = sequences["wooden_pedestal"]["frame_count"]
+        scroll_phases["wooden_pedestal"] = {
+            "sequence": "wooden_pedestal",
+            "start_frame": 0,
+            "end_frame": max(0, ped_count - 1),
+        }
+    for _new_seq in ("cooking_pot_turntable", "ingredients_dropping_wine", "wine_pouring_pot"):
+        if _new_seq in sequences:
+            _cnt = sequences[_new_seq]["frame_count"]
+            scroll_phases[_new_seq] = {
+                "sequence": _new_seq,
+                "start_frame": 0,
+                "end_frame": max(0, _cnt - 1),
+            }
 
     total_bytes = sum(int(info.get("total_bytes", 0)) for info in sequences.values())
     elapsed = time.perf_counter() - t0
@@ -976,6 +1237,1332 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+========================================
+FILE: ./assets/scripts/build_summer_manifest.py
+========================================
+
+#!/usr/bin/env python3
+"""Build public/frames/summer_manifest.json and measure exact Pillow calibration anchors.
+
+Strictly read-only with respect to public/frames/frames_manifest.json.
+Scans:
+  - public/frames/mossy_rock_island/
+  - public/frames/vegan_bowl_turntable/
+  - public/frames/ingredients_dropping/
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+FRAMES_DIR = ROOT / "public" / "frames"
+OUTPUT_MANIFEST = FRAMES_DIR / "summer_manifest.json"
+QA_DIR = ROOT / "assets" / "out" / "qa_sheets"
+
+SEQUENCE_NAMES = (
+    "mossy_rock_island",
+    "vegan_bowl_turntable",
+    "ingredients_dropping",
+)
+
+
+def list_webp_frames(seq_dir: Path) -> List[Path]:
+    return sorted(p for p in seq_dir.iterdir() if p.is_file() and p.suffix.lower() == ".webp")
+
+
+def measure_clean_bowl_frame(path: Path, alpha_thresh: int = 180) -> Dict[str, float]:
+    """Measure bottom-center (u, v), bowl width ratio, and highest visible ingredient v."""
+    arr = np.array(Image.open(path).convert("RGBA"))
+    h, w, _ = arr.shape
+    a = arr[:, :, 3]
+
+    # Ignore 2px border noise at top/bottom.
+    row_counts = (a > alpha_thresh).sum(axis=1)
+    valid_rows = np.where((row_counts >= 50) & (np.arange(h) < int(h * 0.96)))[0]
+    bot_y = int(valid_rows[-1]) if valid_rows.size else int(h * 0.9)
+
+    xs_bot = np.where(a[max(0, bot_y - 4) : bot_y + 1, :] > alpha_thresh)[1]
+    u_bot = float(xs_bot.mean() / w) if xs_bot.size else 0.5
+    v_bot = float(bot_y / h)
+
+    # Measure solid bowl body width across lower 260px above bottom (excludes stray leaves).
+    band = a[max(0, bot_y - 260) : bot_y + 1, :]
+    col_counts = (band > alpha_thresh).sum(axis=0)
+    valid_cols = np.where(col_counts >= 25)[0]
+    if valid_cols.size:
+        x_min, x_max = int(valid_cols[0]), int(valid_cols[-1])
+        bowl_w_ratio = float((x_max - x_min) / w)
+        u_mid = float(((x_min + x_max) * 0.5) / w)
+    else:
+        bowl_w_ratio = 0.70
+        u_mid = 0.5
+
+    # Measure topmost visible ingredient (ignore 2px top border artifact).
+    top_band = a[4 : int(h * 0.65), :]
+    top_rows = np.where((top_band > 50).sum(axis=1) >= 12)[0]
+    top_v = float((int(top_rows[0]) + 4) / h) if top_rows.size else 0.0
+
+    return {
+        "u_bot": round(u_bot, 4),
+        "v_bot": round(v_bot, 4),
+        "u_mid": round(u_mid, 4),
+        "bowl_w_ratio": round(bowl_w_ratio, 4),
+        "top_v": round(top_v, 4),
+    }
+
+
+def save_island_grid_qa(island_first: Path, out_path: Path) -> None:
+    """Save a labeled UV grid overlay on mossy_rock_island/frame_0001.webp to visually verify arch center."""
+    QA_DIR.mkdir(parents=True, exist_ok=True)
+    fg = Image.open(island_first).convert("RGBA")
+    w, h = fg.size
+    bg = Image.new("RGBA", (w, h), (10, 18, 14, 255))
+    comp = Image.alpha_composite(bg, fg)
+    draw = ImageDraw.Draw(comp)
+
+    for i in range(1, 20):
+        u = i * 0.05
+        x = int(u * w)
+        color = (255, 220, 80, 180) if i % 2 == 0 else (120, 180, 140, 100)
+        draw.line([(x, 0), (x, h)], fill=color, width=1)
+        if i % 2 == 0:
+            draw.text((x + 2, 16), f"{u:.1f}", fill=(255, 230, 100, 255))
+
+    for i in range(1, 20):
+        v = i * 0.05
+        y = int(v * h)
+        color = (255, 220, 80, 180) if i % 2 == 0 else (120, 180, 140, 100)
+        draw.line([(0, y), (w, y)], fill=color, width=1)
+        if i % 2 == 0:
+            draw.text((12, y + 2), f"{v:.1f}", fill=(255, 230, 100, 255))
+
+    # Draw candidate arch box for visual reference
+    comp.convert("RGB").save(out_path, quality=92)
+
+
+def build_manifest() -> Tuple[Dict, Dict]:
+    sequences: Dict[str, Dict] = {}
+    total_bytes = 0
+    calibration: Dict[str, Dict] = {}
+
+    for name in SEQUENCE_NAMES:
+        seq_dir = FRAMES_DIR / name
+        if not seq_dir.is_dir():
+            raise FileNotFoundError(f"Missing frame directory: {seq_dir}")
+
+        files = list_webp_frames(seq_dir)
+        if not files:
+            raise RuntimeError(f"No .webp frames found in {seq_dir}")
+
+        with Image.open(files[0]) as im:
+            width, height = im.size
+
+        seq_bytes = sum(p.stat().st_size for p in files)
+        total_bytes += seq_bytes
+
+        sequences[name] = {
+            "source_dir": f"/frames/{name}",
+            "width": width,
+            "height": height,
+            "frame_count": len(files),
+            "total_bytes": seq_bytes,
+            "total_size_mb": round(seq_bytes / (1024 * 1024), 2),
+            "frames": [p.name for p in files],
+        }
+
+        if name in ("vegan_bowl_turntable", "ingredients_dropping"):
+            v_bots = []
+            u_mids = []
+            w_ratios = []
+            top_vs = []
+            for idx, f in enumerate(files):
+                m = measure_clean_bowl_frame(f)
+                v_bots.append(m["v_bot"])
+                u_mids.append(m["u_mid"])
+                w_ratios.append(m["bowl_w_ratio"])
+                top_vs.append(m["top_v"])
+            calibration[name] = {
+                "first": measure_clean_bowl_frame(files[0]),
+                "mid": measure_clean_bowl_frame(files[len(files) // 2]),
+                "last": measure_clean_bowl_frame(files[-1]),
+                "min_top_v": round(min(top_vs), 4),
+                "median_bowl_w_ratio": round(float(np.median(w_ratios)), 4),
+                "median_u_mid": round(float(np.median(u_mids)), 4),
+                "v_bots": v_bots,
+                "u_mids": u_mids,
+            }
+
+    manifest = {
+        "version": 1,
+        "season": "summer",
+        "total_frames": sum(s["frame_count"] for s in sequences.values()),
+        "total_bytes": total_bytes,
+        "total_size_mb": round(total_bytes / (1024 * 1024), 2),
+        "sequences": sequences,
+    }
+
+    OUTPUT_MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    save_island_grid_qa(
+        FRAMES_DIR / "mossy_rock_island" / "frame_0001.webp",
+        QA_DIR / "qa_summer_island_grid.png",
+    )
+    return manifest, calibration
+
+
+if __name__ == "__main__":
+    manifest, cal = build_manifest()
+    print(f"Wrote {OUTPUT_MANIFEST} ({manifest['total_frames']} frames, {manifest['total_size_mb']} MB)")
+    for seq_name, info in manifest["sequences"].items():
+        print(f"  {seq_name}: {info['frame_count']} frames, {info['width']}x{info['height']}, {info['total_size_mb']} MB")
+    print("\nCalibration summary:")
+    for name, c in cal.items():
+        print(f"  {name}:")
+        print(f"    first={c['first']}")
+        print(f"    mid  ={c['mid']}")
+        print(f"    last ={c['last']}")
+        print(f"    min_top_v={c['min_top_v']}, median_u_mid={c['median_u_mid']}, median_bowl_w_ratio={c['median_bowl_w_ratio']}")
+        print(f"    v_bots[0..5]={c['v_bots'][:6]}")
+        print(f"    v_bots[30..45]={c['v_bots'][30:46]}")
+        print(f"    v_bots[-6:]={c['v_bots'][-6:]}")
+
+========================================
+FILE: ./assets/scripts/build_winter_manifest.py
+========================================
+
+#!/usr/bin/env python3
+"""Optimize Winter assets, clean disconnected sparkle watermark, and build winter_manifest.json.
+
+Strictly read-only with respect to Spring/Summer/Autumn manifests and source PNGs.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import deque
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+WINTER_TABLE_SRC = ROOT / "public" / "images" / "winter table"
+WINTER_TABLE_OUT = ROOT / "public" / "images" / "winter-table"
+MULLED_WINE_REF = ROOT / "public" / "images" / "mulled-wine.png"
+FRAMES_DIR = ROOT / "public" / "frames"
+OUTPUT_MANIFEST = FRAMES_DIR / "winter_manifest.json"
+QA_DIR = ROOT / "assets" / "out" / "qa_sheets"
+
+TABLE_TARGET_SIZE = (1920, 1080)  # Exact 16:9 preserving all normalized (u, v) coordinates
+MAX_WEBP_BYTES = 300 * 1024
+
+LAYER_MAP = [
+    ("0-winter_empty_table.png", "0-empty-table.webp"),
+    ("1-coarse-woven linen cloth.png", "1-linen-cloth.webp"),
+    ("2-red-wine-bottle.png", "2-red-wine-bottle.webp"),
+    ("3-fruit.png", "3-fruit.webp"),
+    ("4-spices.png", "4-spices.webp"),
+    ("5-wine glass.png", "5-wine-glass.webp"),
+]
+
+SEQUENCE_NAMES = (
+    "wine_pouring_pot",
+    "ingredients_dropping_wine",
+    "cooking_pot_turntable",
+)
+
+
+def list_webp_frames(seq_dir: Path) -> List[Path]:
+    return sorted(p for p in seq_dir.iterdir() if p.is_file() and p.suffix.lower() == ".webp")
+
+
+def optimize_winter_table() -> List[Dict]:
+    """Convert all 6 winter table PNG layers to 1920x1080 RGBA WebP (< 300 KB each)."""
+    WINTER_TABLE_OUT.mkdir(parents=True, exist_ok=True)
+    results: List[Dict] = []
+
+    for src_name, dst_name in LAYER_MAP:
+        src_path = WINTER_TABLE_SRC / src_name
+        dst_path = WINTER_TABLE_OUT / dst_name
+        if not src_path.is_file():
+            raise FileNotFoundError(f"Missing source layer: {src_path}")
+
+        im = Image.open(src_path).convert("RGBA")
+        if im.size != TABLE_TARGET_SIZE:
+            im = im.resize(TABLE_TARGET_SIZE, Image.Resampling.LANCZOS)
+
+        # Adaptive quality search to stay strictly under 300 KB while preserving crisp edges.
+        chosen_q = 82
+        for q in (88, 84, 80, 76, 72, 68, 62, 56, 50):
+            im.save(dst_path, "WEBP", quality=q, method=6, alpha_quality=90)
+            chosen_q = q
+            if dst_path.stat().st_size <= MAX_WEBP_BYTES:
+                break
+
+        size_bytes = dst_path.stat().st_size
+        results.append({
+            "source": src_name,
+            "output": f"/images/winter-table/{dst_name}",
+            "size_kb": round(size_bytes / 1024, 1),
+            "quality": chosen_q,
+            "width": TABLE_TARGET_SIZE[0],
+            "height": TABLE_TARGET_SIZE[1],
+        })
+
+    return results
+
+
+def clean_disconnected_sparkle(seq_name: str) -> int:
+    """Remove disconnected 4-point sparkle watermark islands in the bottom-right ROI.
+
+    Only touches small disconnected alpha components strictly inside/overlapping the
+    lower-right watermark zone (x >= 740, y >= 1300, area < 5000 px) that are NOT
+    connected to the pot body.
+    """
+    seq_dir = FRAMES_DIR / seq_name
+    files = list_webp_frames(seq_dir)
+    cleaned_count = 0
+
+    for p in files:
+        im = Image.open(p).convert("RGBA")
+        arr = np.array(im)
+        a = arr[:, :, 3]
+        h, w = a.shape
+
+        # Fast check: ROI x in [740..w], y in [1300..h]
+        roi_x0, roi_y0 = 740, 1300
+        roi = a[roi_y0:h, roi_x0:w]
+        if (roi > 10).sum() == 0:
+            continue
+
+        # Run BFS connected components on binary mask (alpha > 8) over a slightly larger window
+        # so we can tell with 100% certainty whether an island connects to the main pot.
+        win_x0, win_y0 = 600, 1150
+        mask = (a[win_y0:h, win_x0:w] > 8)
+        mh, mw = mask.shape
+        visited = np.zeros((mh, mw), dtype=bool)
+        removed_any = False
+
+        for y in range(roi_y0 - win_y0, mh):
+            for x in range(roi_x0 - win_x0, mw):
+                if not mask[y, x] or visited[y, x]:
+                    continue
+                # BFS
+                q = deque([(y, x)])
+                visited[y, x] = True
+                pixels = [(y, x)]
+                touches_window_edge = False
+                min_x, max_x = x, x
+                min_y, max_y = y, y
+
+                while q:
+                    cy, cx = q.popleft()
+                    if cy == 0 or cx == 0:
+                        touches_window_edge = True
+                    if cx < min_x:
+                        min_x = cx
+                    if cx > max_x:
+                        max_x = cx
+                    if cy < min_y:
+                        min_y = cy
+                    if cy > max_y:
+                        max_y = cy
+                    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        ny, nx = cy + dy, cx + dx
+                        if 0 <= ny < mh and 0 <= nx < mw and mask[ny, nx] and not visited[ny, nx]:
+                            visited[ny, nx] = True
+                            q.append((ny, nx))
+
+                area = len(pixels)
+                gx0 = win_x0 + min_x
+                gy0 = win_y0 + min_y
+                # Remove only disconnected small islands in bottom-right sparkle zone
+                if (not touches_window_edge) and area < 5000 and gx0 >= 735 and gy0 >= 1310:
+                    for py, px in pixels:
+                        gy, gx = win_y0 + py, win_x0 + px
+                        arr[gy, gx, 3] = 0
+                        # Zero slightly dilated anti-aliased fringe (alpha <= 8)
+                        for dy in range(-2, 3):
+                            for dx in range(-2, 3):
+                                ny, nx = gy + dy, gx + dx
+                                if 0 <= ny < h and 0 <= nx < w and arr[ny, nx, 3] <= 12:
+                                    arr[ny, nx, 3] = 0
+                    removed_any = True
+
+        if removed_any:
+            Image.fromarray(arr, mode="RGBA").save(p, "WEBP", quality=88, method=6, alpha_quality=95)
+            cleaned_count += 1
+
+    return cleaned_count
+
+
+def measure_pot_frame(path: Path, alpha_thresh: int = 180) -> Dict[str, float]:
+    """Measure pot base (u_bot, u_mid, v_bot), solid body width ratio, and top crown v."""
+    arr = np.array(Image.open(path).convert("RGBA"))
+    h, w, _ = arr.shape
+    a = arr[:, :, 3]
+
+    row_counts = (a > alpha_thresh).sum(axis=1)
+    valid_rows = np.where((row_counts >= 50) & (np.arange(h) < int(h * 0.985)))[0]
+    bot_y = int(valid_rows[-1]) if valid_rows.size else int(h * 0.85)
+
+    xs_bot = np.where(a[max(0, bot_y - 4) : bot_y + 1, :] > alpha_thresh)[1]
+    u_bot = float(xs_bot.mean() / w) if xs_bot.size else 0.5
+    v_bot = float(bot_y / h)
+
+    # Solid pot body width in lower ~200px (excludes handles higher up / floating ingredients)
+    body_band = a[max(0, bot_y - 180) : max(1, bot_y - 25), :]
+    col_counts = (body_band > alpha_thresh).sum(axis=0)
+    valid_cols = np.where(col_counts >= 20)[0]
+    if valid_cols.size:
+        x_min, x_max = int(valid_cols[0]), int(valid_cols[-1])
+        body_w_ratio = float((x_max - x_min) / w)
+        u_mid = float(((x_min + x_max) * 0.5) / w)
+    else:
+        body_w_ratio = 0.45
+        u_mid = 0.5
+
+    # Full width near rim/handles (for handle awareness)
+    top_rows = np.where((a[4 : int(h * 0.85), :] > 50).sum(axis=1) >= 12)[0]
+    top_v = float((int(top_rows[0]) + 4) / h) if top_rows.size else 0.0
+
+    # Measure pot rim top v (approximate top of solid metal vessel, ignoring steam)
+    solid_rows = np.where((a > 200).sum(axis=1) >= int(w * 0.30))[0]
+    rim_v = float(solid_rows[0] / h) if solid_rows.size else 0.55
+
+    return {
+        "u_bot": round(u_bot, 4),
+        "u_mid": round(u_mid, 4),
+        "v_bot": round(v_bot, 4),
+        "body_w_ratio": round(body_w_ratio, 4),
+        "top_v": round(top_v, 4),
+        "rim_v": round(rim_v, 4),
+    }
+
+
+def measure_linen_target() -> Dict[str, float]:
+    """Compare stacked 6 layers against mulled-wine.png to locate exact pot footprint."""
+    ref = np.array(Image.open(MULLED_WINE_REF).convert("RGBA")).astype(np.float32)
+    h, w, _ = ref.shape
+
+    comp = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    for src_name, _ in LAYER_MAP:
+        layer = Image.open(WINTER_TABLE_SRC / src_name).convert("RGBA")
+        comp = Image.alpha_composite(comp, layer)
+    comp_arr = np.array(comp).astype(np.float32)
+
+    diff = np.abs(ref[:, :, :3] - comp_arr[:, :, :3]).mean(axis=2)
+    # Pot area window based on visual inspection of mulled-wine.png
+    yy, xx = np.indices((h, w))
+    pot_roi = (
+        (diff > 28)
+        & (yy > int(h * 0.31))
+        & (yy < int(h * 0.635))
+        & (xx > int(w * 0.33))
+        & (xx < int(w * 0.59))
+    )
+    # Lower cylindrical body (excludes handles sticking out left/right and steam above)
+    body_roi = pot_roi & (yy > int(h * 0.45)) & (yy < int(h * 0.625))
+    # Count rows with strong pot signature
+    row_counts = pot_roi.sum(axis=1)
+    valid_rows = np.where(row_counts >= 140)[0]
+    bot_y = int(valid_rows[-1]) if valid_rows.size else int(h * 0.618)
+
+    bys, bxs = np.where(body_roi)
+    col_counts = body_roi.sum(axis=0)
+    valid_cols = np.where(col_counts >= 40)[0]
+    x_min = int(valid_cols[0])
+    x_max = int(valid_cols[-1])
+
+    # Also measure 1-linen-cloth bbox
+    cloth = np.array(Image.open(WINTER_TABLE_SRC / "1-coarse-woven linen cloth.png").convert("RGBA"))[:, :, 3]
+    cys, cxs = np.where(cloth > 30)
+
+    return {
+        "pot_u_min": round(x_min / w, 4),
+        "pot_u_max": round(x_max / w, 4),
+        "pot_u_center": round(((x_min + x_max) * 0.5) / w, 4),
+        "pot_v_bottom": round(bot_y / h, 4),
+        "pot_body_width_ratio": round((x_max - x_min) / w, 4),
+        "cloth_u_min": round(int(cxs.min()) / w, 4),
+        "cloth_u_max": round(int(cxs.max()) / w, 4),
+        "cloth_v_min": round(int(cys.min()) / h, 4),
+        "cloth_v_max": round(int(cys.max()) / h, 4),
+    }
+
+
+def save_qa_composite(out_path: Path) -> None:
+    """Save side-by-side comparison of stacked optimized WebPs vs mulled-wine.png."""
+    QA_DIR.mkdir(parents=True, exist_ok=True)
+    comp = Image.new("RGBA", TABLE_TARGET_SIZE, (4, 10, 7, 255))
+    for _, dst_name in LAYER_MAP:
+        layer = Image.open(WINTER_TABLE_OUT / dst_name).convert("RGBA")
+        comp = Image.alpha_composite(comp, layer)
+    draw = ImageDraw.Draw(comp)
+    target = measure_linen_target()
+    w, h = TABLE_TARGET_SIZE
+    cx = int(target["pot_u_center"] * w)
+    by = int(target["pot_v_bottom"] * h)
+    half_w = int(target["pot_body_width_ratio"] * w * 0.5)
+    draw.line([(cx - half_w, by), (cx + half_w, by)], fill=(104, 163, 87, 255), width=4)
+    draw.ellipse([(cx - 8, by - 8), (cx + 8, by + 8)], fill=(255, 220, 80, 255))
+    comp.convert("RGB").save(out_path, quality=88)
+
+
+def main() -> None:
+    print("=== 1. Optimizing winter-table PNG -> 1920x1080 RGBA WebP ===")
+    table_info = optimize_winter_table()
+    for item in table_info:
+        print(f"  {item['output']}: {item['size_kb']} KB (q={item['quality']})")
+
+    print("\n=== 2. Cleaning disconnected bottom-right sparkle watermark ===")
+    for seq in ("cooking_pot_turntable", "wine_pouring_pot"):
+        count = clean_disconnected_sparkle(seq)
+        print(f"  {seq}: cleaned {count} frames")
+
+    print("\n=== 3. Building winter_manifest.json & measuring calibration ===")
+    sequences: Dict[str, Dict] = {}
+    total_bytes = 0
+    calibration: Dict[str, Dict] = {}
+
+    for name in SEQUENCE_NAMES:
+        seq_dir = FRAMES_DIR / name
+        files = list_webp_frames(seq_dir)
+        if not files:
+            raise RuntimeError(f"No .webp frames found in {seq_dir}")
+        with Image.open(files[0]) as im:
+            width, height = im.size
+        seq_bytes = sum(p.stat().st_size for p in files)
+        total_bytes += seq_bytes
+
+        sequences[name] = {
+            "source_dir": f"/frames/{name}",
+            "width": width,
+            "height": height,
+            "frame_count": len(files),
+            "total_bytes": seq_bytes,
+            "total_size_mb": round(seq_bytes / (1024 * 1024), 2),
+            "frames": [p.name for p in files],
+        }
+
+        measurements = [measure_pot_frame(f) for f in files]
+        calibration[name] = {
+            "first": measurements[0],
+            "q1": measurements[len(measurements) // 4],
+            "mid": measurements[len(measurements) // 2],
+            "q3": measurements[(3 * len(measurements)) // 4],
+            "last": measurements[-1],
+            "median_body_w_ratio": round(float(np.median([m["body_w_ratio"] for m in measurements])), 4),
+            "min_top_v": round(min(m["top_v"] for m in measurements), 4),
+        }
+
+    manifest = {
+        "version": 1,
+        "season": "winter",
+        "total_frames": sum(s["frame_count"] for s in sequences.values()),
+        "total_bytes": total_bytes,
+        "total_size_mb": round(total_bytes / (1024 * 1024), 2),
+        "table_layers": [item["output"] for item in table_info],
+        "sequences": sequences,
+    }
+    OUTPUT_MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    save_qa_composite(QA_DIR / "qa_winter_table_target.png")
+
+    linen_target = measure_linen_target()
+    print(f"\nWrote {OUTPUT_MANIFEST} ({manifest['total_frames']} frames, {manifest['total_size_mb']} MB)")
+    print("\nLinen cloth target (from mulled-wine.png vs 6-layer stack):")
+    print(f"  {json.dumps(linen_target)}")
+    print("\nSequence calibration summary:")
+    for name, c in calibration.items():
+        print(f"  {name}:")
+        print(f"    first={c['first']}")
+        print(f"    mid  ={c['mid']}")
+        print(f"    last ={c['last']}")
+        print(f"    median_body_w_ratio={c['median_body_w_ratio']}, min_top_v={c['min_top_v']}")
+
+
+if __name__ == "__main__":
+    main()
+
+========================================
+FILE: ./assets/scripts/filter_black_bg_dishes.py
+========================================
+
+#!/usr/bin/env python3
+"""
+Black-Background Photo Curation Script for new-normal-vegan.
+
+Inspects every dish angle photo in data/dishes.json (prefers local files in
+_r2_staging/ if present, otherwise downloads from posterUrl with bounded
+concurrency and caches in /tmp/nnv_black_bg_cache).
+
+Classifies each photo as `black_bg_clean` vs `wood_or_dim_bg` using:
+  1. Corner & outer-border luminance (Rec. 709 Y)
+  2. Warm wood hue / chroma bias (R-B, chroma, warm-brown pixel fraction)
+  3. Corner texture / edge energy (Sobel gradient magnitude)
+  4. Subject-to-background contrast
+
+Outputs:
+  - data/black_bg_audit.json (detailed audit & category counts)
+  - assets/out/qa_sheets/qa_black_bg_filter.png (visual QA contact sheet)
+  - Overwrites data/dishes.json in place ONLY when --apply is passed
+    (safe default supports iterative threshold tuning before overwriting).
+
+Note: Does NOT delete anything on Cloudflare R2.
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import hashlib
+import io
+import json
+import math
+import os
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DISHES_PATH = REPO_ROOT / "data" / "dishes.json"
+AUDIT_PATH = REPO_ROOT / "data" / "black_bg_audit.json"
+QA_SHEET_PATH = REPO_ROOT / "assets" / "out" / "qa_sheets" / "qa_black_bg_filter.png"
+STAGING_DIR = REPO_ROOT / "_r2_staging"
+CACHE_DIR = Path("/tmp/nnv_black_bg_cache")
+
+# Tunable classification thresholds (0-255 luminance/chroma space)
+DEFAULT_THRESHOLDS = {
+    "max_corner_luma_median": 26.0,
+    "max_corner_luma_p75": 42.0,
+    "min_corner_dark_frac": 0.72,       # fraction of corner pixels with Y < 40
+    "max_border_luma_median": 40.0,
+    "max_corner_chroma_mean": 22.0,
+    "max_corner_warm_frac": 0.14,       # warm wood/brown pixel fraction in corners
+    "max_border_warm_frac": 0.22,
+    "max_corner_edge_mean": 34.0,       # Sobel magnitude (wood grain / table texture)
+    "min_contrast_delta": 35.0,         # center p90 luma - corner median luma
+}
+
+
+def load_source_dishes(input_path: Path) -> list[dict[str, Any]]:
+    with input_path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def resolve_local_staging_path(poster_url: str) -> Path | None:
+    if not STAGING_DIR.exists():
+        return None
+    parsed = urllib.parse.urlparse(poster_url)
+    rel = parsed.path.lstrip("/")
+    candidate = STAGING_DIR / rel
+    if candidate.is_file():
+        return candidate
+    return None
+
+
+def cache_path_for_url(poster_url: str) -> Path:
+    digest = hashlib.sha1(poster_url.encode("utf-8")).hexdigest()[:16]
+    ext = Path(urllib.parse.urlparse(poster_url).path).suffix or ".webp"
+    return CACHE_DIR / f"{digest}{ext}"
+
+
+def fetch_image(poster_url: str, timeout: float = 20.0) -> tuple[bytes | None, str]:
+    local = resolve_local_staging_path(poster_url)
+    if local is not None:
+        return local.read_bytes(), f"local:{local}"
+
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cpath = cache_path_for_url(poster_url)
+    if cpath.is_file() and cpath.stat().st_size > 0:
+        return cpath.read_bytes(), "cache"
+
+    req = urllib.request.Request(
+        poster_url,
+        headers={
+            "User-Agent": "nnv-black-bg-auditor/1.0 (+local-qa)",
+            "Accept": "image/webp,image/*,*/*;q=0.8",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = resp.read()
+        if data:
+            cpath.write_bytes(data)
+            return data, "remote"
+        return None, "empty"
+    except Exception as exc:  # noqa: BLE001
+        return None, f"error:{exc}"
+
+
+def sobel_magnitude(gray: np.ndarray) -> np.ndarray:
+    gx = (
+        -1.0 * gray[:-2, :-2] + 1.0 * gray[:-2, 2:]
+        - 2.0 * gray[1:-1, :-2] + 2.0 * gray[1:-1, 2:]
+        - 1.0 * gray[2:, :-2] + 1.0 * gray[2:, 2:]
+    )
+    gy = (
+        -1.0 * gray[:-2, :-2] - 2.0 * gray[:-2, 1:-1] - 1.0 * gray[:-2, 2:]
+        + 1.0 * gray[2:, :-2] + 2.0 * gray[2:, 1:-1] + 1.0 * gray[2:, 2:]
+    )
+    return np.hypot(gx, gy)
+
+
+def analyze_image(img_bytes: bytes, thresholds: dict[str, float]) -> dict[str, Any]:
+    with Image.open(io.BytesIO(img_bytes)) as raw:
+        rgb_img = raw.convert("RGB")
+        orig_w, orig_h = rgb_img.size
+        sample = rgb_img.resize((256, 256), Image.Resampling.BILINEAR)
+
+    arr = np.asarray(sample, dtype=np.float32)
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    chroma = np.max(arr, axis=2) - np.min(arr, axis=2)
+
+    # Warm wood/table pixel mask: moderately bright or clearly warm orange-brown
+    warm_mask = (
+        (r > g + 4.0)
+        & (g >= b - 2.0)
+        & ((r - b) > 16.0)
+        & (luma > 24.0)
+    )
+
+    h, w = luma.shape
+    ch = max(1, int(h * 0.14))
+    cw = max(1, int(w * 0.14))
+
+    corner_slices = [
+        (slice(0, ch), slice(0, cw)),
+        (slice(0, ch), slice(w - cw, w)),
+        (slice(h - ch, h), slice(0, cw)),
+        (slice(h - ch, h), slice(w - cw, w)),
+    ]
+
+    corner_luma = np.concatenate([luma[rs, cs].ravel() for rs, cs in corner_slices])
+    corner_chroma = np.concatenate([chroma[rs, cs].ravel() for rs, cs in corner_slices])
+    corner_warm = np.concatenate([warm_mask[rs, cs].ravel() for rs, cs in corner_slices])
+
+    # Outer 10% border ring
+    bh = max(1, int(h * 0.10))
+    bw = max(1, int(w * 0.10))
+    border_mask = np.zeros((h, w), dtype=bool)
+    border_mask[:bh, :] = True
+    border_mask[h - bh :, :] = True
+    border_mask[:, :bw] = True
+    border_mask[:, w - bw :] = True
+
+    border_luma = luma[border_mask]
+    border_warm = warm_mask[border_mask]
+
+    # Sobel edge energy in corners (padded 1px inward)
+    edges = sobel_magnitude(luma)
+    eh, ew = edges.shape
+    ech = max(1, int(eh * 0.14))
+    ecw = max(1, int(ew * 0.14))
+    corner_edges = np.concatenate([
+        edges[:ech, :ecw].ravel(),
+        edges[:ech, ew - ecw :].ravel(),
+        edges[eh - ech :, :ecw].ravel(),
+        edges[eh - ech :, ew - ecw :].ravel(),
+    ])
+
+    # Center 50% subject region
+    y0, y1 = int(h * 0.25), int(h * 0.75)
+    x0, x1 = int(w * 0.25), int(w * 0.75)
+    center_luma = luma[y0:y1, x0:x1]
+
+    metrics = {
+        "orig_w": orig_w,
+        "orig_h": orig_h,
+        "corner_luma_median": round(float(np.median(corner_luma)), 2),
+        "corner_luma_p75": round(float(np.percentile(corner_luma, 75)), 2),
+        "corner_dark_frac": round(float(np.mean(corner_luma < 40.0)), 4),
+        "border_luma_median": round(float(np.median(border_luma)), 2),
+        "corner_chroma_mean": round(float(np.mean(corner_chroma)), 2),
+        "corner_warm_frac": round(float(np.mean(corner_warm)), 4),
+        "border_warm_frac": round(float(np.mean(border_warm)), 4),
+        "corner_edge_mean": round(float(np.mean(corner_edges)), 2),
+        "center_luma_p90": round(float(np.percentile(center_luma, 90)), 2),
+    }
+    metrics["contrast_delta"] = round(
+        metrics["center_luma_p90"] - metrics["corner_luma_median"], 2
+    )
+
+    reasons: list[str] = []
+    if metrics["corner_luma_median"] > thresholds["max_corner_luma_median"]:
+        reasons.append(f"corner_luma_median>{thresholds['max_corner_luma_median']:.0f}")
+    if metrics["corner_luma_p75"] > thresholds["max_corner_luma_p75"]:
+        reasons.append(f"corner_luma_p75>{thresholds['max_corner_luma_p75']:.0f}")
+    if metrics["corner_dark_frac"] < thresholds["min_corner_dark_frac"]:
+        reasons.append(f"corner_dark_frac<{thresholds['min_corner_dark_frac']:.2f}")
+    if metrics["border_luma_median"] > thresholds["max_border_luma_median"]:
+        reasons.append(f"border_luma_median>{thresholds['max_border_luma_median']:.0f}")
+    if metrics["corner_chroma_mean"] > thresholds["max_corner_chroma_mean"]:
+        reasons.append(f"corner_chroma_mean>{thresholds['max_corner_chroma_mean']:.0f}")
+    if metrics["corner_warm_frac"] > thresholds["max_corner_warm_frac"]:
+        reasons.append(f"corner_warm_frac>{thresholds['max_corner_warm_frac']:.2f}")
+    if metrics["border_warm_frac"] > thresholds["max_border_warm_frac"]:
+        reasons.append(f"border_warm_frac>{thresholds['max_border_warm_frac']:.2f}")
+    if metrics["corner_edge_mean"] > thresholds["max_corner_edge_mean"]:
+        reasons.append(f"corner_edge_mean>{thresholds['max_corner_edge_mean']:.0f}")
+    if metrics["contrast_delta"] < thresholds["min_contrast_delta"]:
+        reasons.append(f"contrast_delta<{thresholds['min_contrast_delta']:.0f}")
+
+    # Cleanliness score (higher = cleaner dark studio black background)
+    score = (
+        (60.0 - metrics["corner_luma_median"]) * 1.4
+        + (metrics["corner_dark_frac"] - 0.5) * 40.0
+        - metrics["corner_warm_frac"] * 120.0
+        - metrics["corner_chroma_mean"] * 1.2
+        - metrics["corner_edge_mean"] * 0.8
+    )
+
+    label = "black_bg_clean" if len(reasons) == 0 else "wood_or_dim_bg"
+    return {
+        "label": label,
+        "score": round(float(score), 2),
+        "reasons": reasons,
+        "metrics": metrics,
+    }
+
+
+def make_qa_contact_sheet(
+    angle_records: list[dict[str, Any]],
+    out_path: Path,
+    cols: int = 6,
+    rows_per_group: int = 4,
+) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    kept = [r for r in angle_records if r["label"] == "black_bg_clean" and r.get("cache_bytes")]
+    excluded = [r for r in angle_records if r["label"] == "wood_or_dim_bg" and r.get("cache_bytes")]
+
+    # Sort kept so we show a spread: cleanest + borderline kept
+    kept_sorted = sorted(kept, key=lambda r: r["score"], reverse=True)
+    n_show = cols * rows_per_group
+    if len(kept_sorted) > n_show:
+        half = n_show // 2
+        kept_pick = kept_sorted[:half] + kept_sorted[-half:]
+    else:
+        kept_pick = kept_sorted
+
+    # Sort excluded so dish #001 appears first if excluded, plus borderline excluded + clear wood/dim
+    excl_sorted = sorted(excluded, key=lambda r: r["score"], reverse=True)
+    pinned_001 = [r for r in excl_sorted if r["dishId"] == "001"]
+    rest_excl = [r for r in excl_sorted if r["dishId"] != "001"]
+    if len(rest_excl) > n_show - len(pinned_001):
+        budget = n_show - len(pinned_001)
+        half = budget // 2
+        excl_pick = pinned_001 + rest_excl[:half] + rest_excl[-(budget - half) :]
+    else:
+        excl_pick = pinned_001 + rest_excl
+
+    thumb_w, thumb_h = 200, 150
+    pad = 12
+    label_h = 38
+    section_h = 44
+    header_h = 68
+
+    cell_w = thumb_w + pad
+    cell_h = thumb_h + label_h + pad
+
+    sheet_w = pad + cols * cell_w
+    k_rows = max(1, math.ceil(len(kept_pick) / cols))
+    e_rows = max(1, math.ceil(len(excl_pick) / cols))
+    sheet_h = header_h + section_h + k_rows * cell_h + section_h + e_rows * cell_h + pad
+
+    canvas = Image.new("RGB", (sheet_w, sheet_h), (4, 10, 7))
+    draw = ImageDraw.Draw(canvas)
+    try:
+        font = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 11)
+        font_title = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 16)
+    except Exception:  # noqa: BLE001
+        font = ImageFont.load_default()
+        font_title = font
+
+    total_angles = len(angle_records)
+    draw.text(
+        (pad, 16),
+        f"BLACK-BG PHOTO CURATION QA SHEET   |   TOTAL: {total_angles}   |   KEPT: {len(kept)}   |   EXCLUDED: {len(excluded)}",
+        fill=(242, 239, 233),
+        font=font_title,
+    )
+    draw.text(
+        (pad, 40),
+        "Top section shows cleanest + borderline KEPT (green). Bottom section shows #001 + borderline + clear EXCLUDED (red).",
+        fill=(140, 150, 142),
+        font=font,
+    )
+
+    def draw_group(title: str, items: list[dict[str, Any]], start_y: int, accent: tuple[int, int, int]) -> int:
+        draw.rectangle([pad, start_y, sheet_w - pad, start_y + 28], fill=(14, 19, 16), outline=accent)
+        draw.text((pad + 10, start_y + 8), title, fill=accent, font=font)
+        y_base = start_y + section_h
+
+        for idx, rec in enumerate(items):
+            r_idx = idx // cols
+            c_idx = idx % cols
+            x = pad + c_idx * cell_w
+            y = y_base + r_idx * cell_h
+
+            try:
+                with Image.open(io.BytesIO(rec["cache_bytes"])) as im:
+                    im = im.convert("RGB")
+                    im.thumbnail((thumb_w, thumb_h), Image.Resampling.BILINEAR)
+                    bg = Image.new("RGB", (thumb_w, thumb_h), (8, 11, 9))
+                    ox = (thumb_w - im.width) // 2
+                    oy = (thumb_h - im.height) // 2
+                    bg.paste(im, (ox, oy))
+                    canvas.paste(bg, (x, y))
+            except Exception:  # noqa: BLE001
+                draw.rectangle([x, y, x + thumb_w, y + thumb_h], fill=(28, 36, 31))
+
+            draw.rectangle([x, y, x + thumb_w, y + thumb_h], outline=accent, width=1)
+            m = rec["metrics"]
+            line1 = f"#{rec['dishId']} {rec.get('fileCode', '')} [{rec['category'][:3]}]"
+            line2 = f"Y:{m['corner_luma_median']:.0f} D:{m['corner_dark_frac']:.2f} W:{m['corner_warm_frac']:.2f} E:{m['corner_edge_mean']:.0f}"
+            draw.text((x + 2, y + thumb_h + 4), line1, fill=(242, 239, 233), font=font)
+            draw.text((x + 2, y + thumb_h + 19), line2, fill=(140, 150, 142), font=font)
+
+        return y_base + max(1, math.ceil(len(items) / cols)) * cell_h
+
+    next_y = draw_group(
+        f"KEPT: black_bg_clean  (showing {len(kept_pick)} of {len(kept)}: top half cleanest, bottom half borderline)",
+        kept_pick,
+        header_h,
+        (104, 163, 87),
+    )
+    draw_group(
+        f"EXCLUDED: wood_or_dim_bg  (showing {len(excl_pick)} of {len(excluded)}: #001 + borderline + clear non-black-bg)",
+        excl_pick,
+        next_y + 4,
+        (214, 96, 84),
+    )
+
+    canvas.save(out_path, format="PNG", optimize=True)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Filter dishes.json to clean studio Black-BG photos.")
+    parser.add_argument("--input", type=Path, default=DISHES_PATH, help="Source dishes.json path")
+    parser.add_argument("--apply", action="store_true", help="Overwrite data/dishes.json in place with filtered result")
+    parser.add_argument("--workers", type=int, default=12, help="Max concurrent R2 fetches")
+    parser.add_argument("--max-corner-luma", type=float, default=DEFAULT_THRESHOLDS["max_corner_luma_median"])
+    parser.add_argument("--max-corner-p75", type=float, default=DEFAULT_THRESHOLDS["max_corner_luma_p75"])
+    parser.add_argument("--min-dark-frac", type=float, default=DEFAULT_THRESHOLDS["min_corner_dark_frac"])
+    parser.add_argument("--max-border-luma", type=float, default=DEFAULT_THRESHOLDS["max_border_luma_median"])
+    parser.add_argument("--max-chroma", type=float, default=DEFAULT_THRESHOLDS["max_corner_chroma_mean"])
+    parser.add_argument("--max-corner-warm", type=float, default=DEFAULT_THRESHOLDS["max_corner_warm_frac"])
+    parser.add_argument("--max-border-warm", type=float, default=DEFAULT_THRESHOLDS["max_border_warm_frac"])
+    parser.add_argument("--max-edge", type=float, default=DEFAULT_THRESHOLDS["max_corner_edge_mean"])
+    parser.add_argument("--min-contrast", type=float, default=DEFAULT_THRESHOLDS["min_contrast_delta"])
+    args = parser.parse_args()
+
+    thresholds = {
+        "max_corner_luma_median": args.max_corner_luma,
+        "max_corner_luma_p75": args.max_corner_p75,
+        "min_corner_dark_frac": args.min_dark_frac,
+        "max_border_luma_median": args.max_border_luma,
+        "max_corner_chroma_mean": args.max_chroma,
+        "max_corner_warm_frac": args.max_corner_warm,
+        "max_border_warm_frac": args.max_border_warm,
+        "max_corner_edge_mean": args.max_edge,
+        "min_contrast_delta": args.min_contrast,
+    }
+
+    dishes = load_source_dishes(args.input)
+    tasks: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for dish in dishes:
+        for angle in dish.get("angles", []):
+            tasks.append((dish, angle))
+
+    print(f"Inspecting {len(dishes)} dishes / {len(tasks)} angle images (workers={args.workers})...")
+
+    def worker(item: tuple[dict[str, Any], dict[str, Any]]) -> dict[str, Any]:
+        dish, angle = item
+        url = angle.get("posterUrl", "")
+        raw_bytes, source = fetch_image(url)
+        if not raw_bytes:
+            return {
+                "dishId": dish["id"],
+                "category": dish["category"],
+                "angleIndex": angle.get("angleIndex"),
+                "fileCode": angle.get("fileCode", ""),
+                "posterUrl": url,
+                "source": source,
+                "label": "wood_or_dim_bg",
+                "score": -999.0,
+                "reasons": [f"fetch_failed:{source}"],
+                "metrics": {
+                    "corner_luma_median": 999,
+                    "corner_dark_frac": 0,
+                    "corner_warm_frac": 1,
+                    "corner_edge_mean": 999,
+                },
+                "cache_bytes": None,
+            }
+        result = analyze_image(raw_bytes, thresholds)
+        return {
+            "dishId": dish["id"],
+            "category": dish["category"],
+            "angleIndex": angle.get("angleIndex"),
+            "fileCode": angle.get("fileCode", ""),
+            "posterUrl": url,
+            "source": source,
+            "label": result["label"],
+            "score": result["score"],
+            "reasons": result["reasons"],
+            "metrics": result["metrics"],
+            "cache_bytes": raw_bytes,
+        }
+
+    records: list[dict[str, Any]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        for rec in pool.map(worker, tasks):
+            records.append(rec)
+
+    # Map results back to dishes
+    by_dish_url: dict[tuple[str, str], dict[str, Any]] = {
+        (r["dishId"], r["posterUrl"]): r for r in records
+    }
+
+    filtered_dishes: list[dict[str, Any]] = []
+    dish_audit: list[dict[str, Any]] = []
+
+    cats_before = {"bowls": 0, "noodles": 0, "platters": 0, "sweets": 0}
+    cats_after = {"bowls": 0, "noodles": 0, "platters": 0, "sweets": 0}
+    photos_before_by_cat = {"bowls": 0, "noodles": 0, "platters": 0, "sweets": 0}
+    photos_after_by_cat = {"bowls": 0, "noodles": 0, "platters": 0, "sweets": 0}
+
+    for dish in dishes:
+        cat = dish["category"]
+        cats_before[cat] = cats_before.get(cat, 0) + 1
+        photos_before_by_cat[cat] = photos_before_by_cat.get(cat, 0) + len(dish.get("angles", []))
+
+        kept_angles: list[dict[str, Any]] = []
+        angle_summaries: list[dict[str, Any]] = []
+
+        for angle in dish.get("angles", []):
+            rec = by_dish_url[(dish["id"], angle.get("posterUrl", ""))]
+            angle_summaries.append({
+                "angleIndex": rec["angleIndex"],
+                "fileCode": rec["fileCode"],
+                "posterUrl": rec["posterUrl"],
+                "label": rec["label"],
+                "score": rec["score"],
+                "reasons": rec["reasons"],
+                "metrics": rec["metrics"],
+            })
+            if rec["label"] == "black_bg_clean":
+                kept_angles.append(dict(angle))
+
+        kept_flag = len(kept_angles) > 0
+        if kept_flag:
+            cats_after[cat] = cats_after.get(cat, 0) + 1
+            photos_after_by_cat[cat] = photos_after_by_cat.get(cat, 0) + len(kept_angles)
+            new_dish = dict(dish)
+            new_dish["orderIndex"] = len(filtered_dishes) + 1
+            reindexed_angles = []
+            for idx, ang in enumerate(kept_angles, start=1):
+                ang_copy = dict(ang)
+                ang_copy["angleIndex"] = idx
+                reindexed_angles.append(ang_copy)
+            new_dish["angles"] = reindexed_angles
+            filtered_dishes.append(new_dish)
+
+        dish_audit.append({
+            "id": dish["id"],
+            "slug": dish["slug"],
+            "category": cat,
+            "kept": kept_flag,
+            "anglesBefore": len(dish.get("angles", [])),
+            "anglesAfter": len(kept_angles),
+            "angles": angle_summaries,
+        })
+
+    total_photos_before = sum(photos_before_by_cat.values())
+    total_photos_after = sum(photos_after_by_cat.values())
+    fetch_errors = sum(1 for r in records if any(x.startswith("fetch_failed:") for x in r["reasons"]))
+
+    summary = {
+        "thresholds": thresholds,
+        "fetch_errors": fetch_errors,
+        "before": {
+            "dishes": len(dishes),
+            "photos": total_photos_before,
+            "dishes_by_category": cats_before,
+            "photos_by_category": photos_before_by_cat,
+        },
+        "after": {
+            "dishes": len(filtered_dishes),
+            "photos": total_photos_after,
+            "dishes_by_category": cats_after,
+            "photos_by_category": photos_after_by_cat,
+        },
+        "excluded": {
+            "dishes": len(dishes) - len(filtered_dishes),
+            "photos": total_photos_before - total_photos_after,
+        },
+        "dish_001_status": next((d for d in dish_audit if d["id"] == "001"), None),
+        "dish_014_status": next((d for d in dish_audit if d["id"] == "014"), None),
+    }
+
+    AUDIT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with AUDIT_PATH.open("w", encoding="utf-8") as f:
+        json.dump({"summary": summary, "dishes": dish_audit}, f, indent=2, ensure_ascii=False)
+
+    make_qa_contact_sheet(records, QA_SHEET_PATH)
+
+    if args.apply:
+        with DISHES_PATH.open("w", encoding="utf-8") as f:
+            json.dump(filtered_dishes, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print(f"OVERWROTE {DISHES_PATH} with {len(filtered_dishes)} dishes / {total_photos_after} photos.")
+    else:
+        print("DRY RUN (no overwrite of data/dishes.json; pass --apply to overwrite).")
+
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+========================================
+FILE: ./assets/scripts/generate_summer_callouts.py
+========================================
+
+#!/usr/bin/env python3
+"""Generate public/frames/summer_callouts.json for vegan_bowl_turntable (63 frames).
+
+Matches the exact schema of public/frames/udon_callouts.json:
+  { width, height, frameCount, sequence, format, ingredients, tracks }
+where each track entry is [u, v, visibility] normalized to [0..1].
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+TURNTABLE_DIR = ROOT / "public" / "frames" / "vegan_bowl_turntable"
+OUTPUT_JSON = ROOT / "public" / "frames" / "summer_callouts.json"
+QA_PATH = ROOT / "assets" / "out" / "qa_sheets" / "qa_summer_callouts_check.png"
+
+INGREDIENTS = [
+    {
+        "id": "tortilla",
+        "labels": {
+            "en": "Crispy Tortilla",
+            "vi": "Bánh tortilla giòn",
+            "ko": "바삭한 토르티야",
+        },
+        "color": "#68A357",
+    },
+    {
+        "id": "lime",
+        "labels": {
+            "en": "Fresh Lime Wedge",
+            "vi": "Chanh tươi",
+            "ko": "신선한 라임",
+        },
+        "color": "#68A357",
+    },
+    {
+        "id": "mango",
+        "labels": {
+            "en": "Golden Mango",
+            "vi": "Xoài vàng",
+            "ko": "황금 망고",
+        },
+        "color": "#68A357",
+    },
+    {
+        "id": "tomato",
+        "labels": {
+            "en": "Cherry Tomatoes",
+            "vi": "Cà chua bi",
+            "ko": "방울토마토",
+        },
+        "color": "#68A357",
+    },
+    {
+        "id": "hummus",
+        "labels": {
+            "en": "Creamy Hummus",
+            "vi": "Hummus mịn",
+            "ko": "크리미 후무스",
+        },
+        "color": "#68A357",
+    },
+    {
+        "id": "kale",
+        "labels": {
+            "en": "Purple & Green Kale",
+            "vi": "Cải xoăn tím & xanh",
+            "ko": "보라·초록 케일",
+        },
+        "color": "#68A357",
+    },
+]
+
+
+def measure_band_anchor(
+    arr: np.ndarray,
+    v_min: float,
+    v_max: float,
+    side: str,
+    default_u: float,
+    default_v: float,
+) -> Tuple[float, float, float]:
+    """Find weighted centroid / edge anchor inside a normalized vertical band."""
+    h, w, _ = arr.shape
+    y0 = max(0, int(v_min * h))
+    y1 = min(h, int(v_max * h))
+    band = arr[y0:y1, :, :]
+    mask = band[:, :, 3] > 160
+    ys, xs = np.where(mask)
+    if xs.size < 40:
+        return (default_u, default_v, 0.35)
+
+    us = xs / w
+    vs = (ys + y0) / h
+
+    if side == "right":
+        sel = us >= np.quantile(us, 0.72)
+    elif side == "left":
+        sel = us <= np.quantile(us, 0.28)
+    else:
+        sel = np.ones_like(us, dtype=bool)
+
+    if sel.sum() < 20:
+        sel = np.ones_like(us, dtype=bool)
+
+    u_anchor = float(np.median(us[sel]))
+    v_anchor = float(np.median(vs[sel]))
+    vis = min(1.0, max(0.55, float(xs.size) / (w * (y1 - y0) * 0.28)))
+    return (round(u_anchor, 4), round(v_anchor, 4), round(vis, 3))
+
+
+def smooth_track(raw: List[Tuple[float, float, float]], alpha: float = 0.28) -> List[List[float]]:
+    """Bidirectional exponential smoothing for silky-steady anchor motion."""
+    if not raw:
+        return []
+    fwd = [list(raw[0])]
+    for i in range(1, len(raw)):
+        prev = fwd[-1]
+        cur = raw[i]
+        fwd.append([
+            prev[0] + alpha * (cur[0] - prev[0]),
+            prev[1] + alpha * (cur[1] - prev[1]),
+            prev[2] + alpha * (cur[2] - prev[2]),
+        ])
+    bwd = [list(fwd[-1])]
+    for i in range(len(fwd) - 2, -1, -1):
+        prev = bwd[-1]
+        cur = fwd[i]
+        bwd.append([
+            prev[0] + alpha * (cur[0] - prev[0]),
+            prev[1] + alpha * (cur[1] - prev[1]),
+            prev[2] + alpha * (cur[2] - prev[2]),
+        ])
+    bwd.reverse()
+    return [[round(p[0], 4), round(p[1], 4), round(p[2], 3)] for p in bwd]
+
+
+def main() -> None:
+    files = sorted(TURNTABLE_DIR.glob("*.webp"))
+    if not files:
+        raise FileNotFoundError(f"No WebP frames in {TURNTABLE_DIR}")
+
+    with Image.open(files[0]) as im0:
+        width, height = im0.size
+
+    frame_count = len(files)
+    raw_tracks: Dict[str, List[Tuple[float, float, float]]] = {ing["id"]: [] for ing in INGREDIENTS}
+
+    # Vertical drift in vegan_bowl_turntable: f01 -> f63 shifts upward by -0.072 in v.
+    for i, f in enumerate(files):
+        arr = np.array(Image.open(f).convert("RGBA"))
+        drift = -0.072 * (i / max(1, frame_count - 1))
+        t = i / max(1, frame_count - 1)
+        # Alternate subtle front-facing visibility weights smoothly during 360° orbit
+        raw_tracks["tortilla"].append(
+            measure_band_anchor(arr, 0.06 + drift, 0.21 + drift, "right", 0.68, 0.14 + drift)
+        )
+        lime_pt = measure_band_anchor(arr, 0.08 + drift, 0.21 + drift, "left", 0.28, 0.15 + drift)
+        raw_tracks["lime"].append((lime_pt[0], lime_pt[1], round(0.75 + 0.2 * math.cos(t * 2 * math.pi), 3)))
+        raw_tracks["mango"].append(
+            measure_band_anchor(arr, 0.30 + drift, 0.41 + drift, "right", 0.64, 0.35 + drift)
+        )
+        raw_tracks["tomato"].append(
+            measure_band_anchor(arr, 0.40 + drift, 0.50 + drift, "left", 0.36, 0.45 + drift)
+        )
+        raw_tracks["hummus"].append(
+            measure_band_anchor(arr, 0.57 + drift, 0.68 + drift, "right", 0.58, 0.62 + drift)
+        )
+        raw_tracks["kale"].append(
+            measure_band_anchor(arr, 0.67 + drift, 0.79 + drift, "left", 0.34, 0.73 + drift)
+        )
+
+    tracks = {k: smooth_track(v) for k, v in raw_tracks.items()}
+
+    payload = {
+        "width": width,
+        "height": height,
+        "frameCount": frame_count,
+        "sequence": "vegan_bowl_turntable",
+        "format": "track=[u,v,visibility]",
+        "ingredients": INGREDIENTS,
+        "tracks": tracks,
+    }
+    OUTPUT_JSON.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Save visual QA sheet with 3 representative frames (f01, f32, f63)
+    QA_PATH.parent.mkdir(parents=True, exist_ok=True)
+    samples = [0, frame_count // 2, frame_count - 1]
+    tile_w, tile_h = 320, 569
+    sheet = Image.new("RGB", (tile_w * len(samples), tile_h), (6, 12, 9))
+    draw = ImageDraw.Draw(sheet)
+
+    for col, idx in enumerate(samples):
+        fg = Image.open(files[idx]).convert("RGBA").resize((tile_w, tile_h), Image.Resampling.LANCZOS)
+        bg = Image.new("RGBA", (tile_w, tile_h), (6, 12, 9, 255))
+        comp = Image.alpha_composite(bg, fg).convert("RGB")
+        sheet.paste(comp, (col * tile_w, 0))
+        x0 = col * tile_w
+        draw.text((x0 + 8, 8), f"f{idx+1:02d}", fill=(104, 163, 87))
+        for ing in INGREDIENTS:
+            u, v, vis = tracks[ing["id"]][idx]
+            px = x0 + int(u * tile_w)
+            py = int(v * tile_h)
+            draw.rectangle([px - 3, py - 3, px + 3, py + 3], fill=(104, 163, 87))
+            draw.text((px + 6, py - 5), ing["id"], fill=(242, 239, 233))
+
+    sheet.save(QA_PATH, quality=92)
+    print(f"Wrote {OUTPUT_JSON} ({frame_count} frames, {len(INGREDIENTS)} tracks)")
+    print(f"Saved QA sheet: {QA_PATH}")
+
+
+if __name__ == "__main__":
+    main()
 
 ========================================
 FILE: ./assets/scripts/generate_udon_callouts.py

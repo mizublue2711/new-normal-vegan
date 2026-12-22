@@ -1,5 +1,7 @@
 export type Locale = 'en' | 'vi' | 'ko';
 
+export type SeasonKey = 'spring' | 'summer' | 'autumn' | 'winter';
+
 export type DishCategory = 'bowls' | 'noodles' | 'platters' | 'sweets';
 
 export type DishCategoryFilter = 'all' | DishCategory;
@@ -46,6 +48,7 @@ export interface BotanicalNoirDish {
   slug: string;
   orderIndex: number;
   capturedDate: string;
+  season?: SeasonKey;
   category: DishCategory;
   platingType: PlatingType;
   instagramUrl?: string;

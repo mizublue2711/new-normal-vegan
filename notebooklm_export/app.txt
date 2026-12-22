@@ -267,6 +267,42 @@ body {
   display: none;
 }
 
+/* Procedural Canopy Mist slow horizontal drift (CanopyMistLayer z-[22]) */
+@keyframes canopy-mist-drift-left {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: translate3d(-4%, 1.5%, 0);
+  }
+}
+
+@keyframes canopy-mist-drift-right {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0);
+  }
+}
+
+.canopy-mist-drift-left {
+  animation: canopy-mist-drift-left 18s ease-in-out infinite;
+}
+
+.canopy-mist-drift-right {
+  animation: canopy-mist-drift-right 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canopy-mist-drift-left,
+  .canopy-mist-drift-right {
+    animation: none;
+  }
+}
+
 ========================================
 FILE: ./app/layout.tsx
 ========================================

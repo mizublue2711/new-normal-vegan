@@ -1,88 +1,8 @@
 [
   {
-    "id": "001",
-    "slug": "braised-oyster-mushroom-green-stem",
-    "orderIndex": 1,
-    "capturedDate": "2017-01-02",
-    "category": "platters",
-    "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Braised Oyster Mushroom & Green Stem",
-      "vi": "Nấm bào ngư kho & Rau xanh giòn",
-      "ko": "느타리버섯 조림 · 아삭한 푸른 채소"
-    },
-    "italicKeyword": {
-      "en": "Green Stem",
-      "vi": "Rau xanh giòn",
-      "ko": "아삭한 푸른 채소"
-    },
-    "telemetry": {
-      "kcal": 355,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/001/editorial/DSCF8562.webp",
-        "fileCode": "DSCF8562"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring braised oyster mushroom, green stem, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp nấm bào ngư kho, rau xanh giòn, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "느타리버섯 조림, 아삭한 푸른 채소 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Braised Oyster Mushroom",
-          "vi": "Nấm bào ngư kho",
-          "ko": "느타리버섯 조림"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Green Stem",
-          "vi": "Rau xanh giòn",
-          "ko": "아삭한 푸른 채소"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep braised oyster mushroom along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch nấm bào ngư kho cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "느타리버섯 조림와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "002",
     "slug": "rice-ball-vegan-banchan",
-    "orderIndex": 2,
+    "orderIndex": 1,
     "capturedDate": "2017-01-03",
     "category": "platters",
     "platingType": "overhead",
@@ -180,7 +100,7 @@
   {
     "id": "003",
     "slug": "saut-ed-dark-greens-chickpea",
-    "orderIndex": 3,
+    "orderIndex": 2,
     "capturedDate": "2017-01-03",
     "category": "bowls",
     "platingType": "overhead",
@@ -260,7 +180,7 @@
   {
     "id": "004",
     "slug": "spicy-pickled-stem-mint-banchan",
-    "orderIndex": 4,
+    "orderIndex": 3,
     "capturedDate": "2017-01-03",
     "category": "bowls",
     "platingType": "overhead",
@@ -338,160 +258,9 @@
     ]
   },
   {
-    "id": "005",
-    "slug": "pickled-green-cucumber-spear-botanical-bowl",
-    "orderIndex": 5,
-    "capturedDate": "2017-01-03",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Pickled Green Cucumber Spear Botanical Bowl",
-      "vi": "Tô Thực Vật Dưa leo giòn",
-      "ko": "아삭한 오이 보타니컬 보울"
-    },
-    "italicKeyword": {
-      "en": "Botanical Bowl",
-      "vi": "Dưa leo giòn",
-      "ko": "보타니컬 보울"
-    },
-    "telemetry": {
-      "kcal": 380,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/005/editorial/DSCF8591.webp",
-        "fileCode": "DSCF8591"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing pickled green cucumber spear. Journal note from @new_normal_vegan_lala: \"Ngày mưa ăn cơm nắm, măng rừng xào sả ớt, rau rừng xào củ nén, canh rong biển, kim chi nhà làm, rau bồ công anh luộc chấm nước tương. #vegan #veganmeals #vegancooking #vietnamesevegan #veganlife\"",
-      "vi": "Ngày mưa ăn cơm nắm, măng rừng xào sả ớt, rau rừng xào củ nén, canh rong biển, kim chi nhà làm, rau bồ công anh luộc chấm nước tương. #vegan #veganmeals #vegancooking #vietnamesevegan #veganlife",
-      "ko": "아삭한 오이 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Pickled Green Cucumber Spear",
-          "vi": "Dưa leo giòn",
-          "ko": "아삭한 오이"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep pickled green cucumber spear along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch dưa leo giòn cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "아삭한 오이와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "006",
-    "slug": "dark-herb-seaweed-broth",
-    "orderIndex": 6,
-    "capturedDate": "2017-01-03",
-    "category": "noodles",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Dark Herb & Seaweed Broth",
-      "vi": "Dark herb (thực vật) & Rong biển",
-      "ko": "Dark herb (식물성) · 김과 해초"
-    },
-    "italicKeyword": {
-      "en": "Seaweed Broth",
-      "vi": "Rong biển",
-      "ko": "김과 해초"
-    },
-    "telemetry": {
-      "kcal": 425,
-      "prepMinutes": 15,
-      "cookMinutes": 20,
-      "tempCelsius": 78,
-      "tags": [
-        "noodles",
-        "plant-based",
-        "aromatic"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/006/editorial/DSCF8592.webp",
-        "fileCode": "DSCF8592"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing dark herb, seaweed broth. Journal note from @new_normal_vegan_lala: \"Ngày mưa ăn cơm nắm, măng rừng xào sả ớt, rau rừng xào củ nén, canh rong biển, kim chi nhà làm, rau bồ công anh luộc chấm nước tương. #vegan #veganmeals #vegancooking #vietnamesevegan #veganlife\"",
-      "vi": "Ngày mưa ăn cơm nắm, măng rừng xào sả ớt, rau rừng xào củ nén, canh rong biển, kim chi nhà làm, rau bồ công anh luộc chấm nước tương. #vegan #veganmeals #vegancooking #vietnamesevegan #veganlife",
-      "ko": "Dark herb (식물성), 김과 해초 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Dark Herb",
-          "vi": "Dark herb (thực vật)",
-          "ko": "Dark herb (식물성)"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Seaweed Broth",
-          "vi": "Rong biển",
-          "ko": "김과 해초"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep dark herb along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch dark herb (thực vật) cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "Dark herb (식물성)와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced noodle study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "007",
     "slug": "braised-mushroom-glass-noodle-soup",
-    "orderIndex": 7,
+    "orderIndex": 4,
     "capturedDate": "2017-01-04",
     "category": "noodles",
     "platingType": "overhead",
@@ -545,32 +314,20 @@
       {
         "angleIndex": 5,
         "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/007/editorial/DSCF8597.webp",
-        "fileCode": "DSCF8597"
-      },
-      {
-        "angleIndex": 6,
-        "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/007/editorial/DSCF8602.webp",
         "fileCode": "DSCF8602"
       },
       {
-        "angleIndex": 7,
+        "angleIndex": 6,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/007/editorial/DSCF8604.webp",
         "fileCode": "DSCF8604"
       },
       {
-        "angleIndex": 8,
+        "angleIndex": 7,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/007/editorial/DSCF8609.webp",
         "fileCode": "DSCF8609"
-      },
-      {
-        "angleIndex": 9,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/007/editorial/DSCF8610-2.webp",
-        "fileCode": "DSCF8610-2"
       }
     ],
     "culinaryNote": {
@@ -619,7 +376,7 @@
   {
     "id": "008",
     "slug": "mushroom-tomato",
-    "orderIndex": 8,
+    "orderIndex": 5,
     "capturedDate": "2017-01-08",
     "category": "platters",
     "platingType": "overhead",
@@ -651,12 +408,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/008/editorial/DSCF8754.webp",
         "fileCode": "DSCF8754"
-      },
-      {
-        "angleIndex": 2,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/008/editorial/DSCF8755.webp",
-        "fileCode": "DSCF8755"
       }
     ],
     "culinaryNote": {
@@ -714,7 +465,7 @@
   {
     "id": "009",
     "slug": "green-herb-grape",
-    "orderIndex": 9,
+    "orderIndex": 6,
     "capturedDate": "2017-01-08",
     "category": "bowls",
     "platingType": "overhead",
@@ -749,12 +500,6 @@
       },
       {
         "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/009/editorial/DSCF8756.webp",
-        "fileCode": "DSCF8756"
-      },
-      {
-        "angleIndex": 3,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/009/editorial/DSCF8759.webp",
         "fileCode": "DSCF8759"
@@ -815,7 +560,7 @@
   {
     "id": "010",
     "slug": "mushroom-tomato-flatbread-starburst",
-    "orderIndex": 10,
+    "orderIndex": 7,
     "capturedDate": "2017-01-08",
     "category": "platters",
     "platingType": "overhead",
@@ -845,38 +590,20 @@
       {
         "angleIndex": 1,
         "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/010/editorial/DSCF8770.webp",
-        "fileCode": "DSCF8770"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/010/editorial/DSCF8767.webp",
         "fileCode": "DSCF8767"
       },
       {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/010/editorial/DSCF8769.webp",
-        "fileCode": "DSCF8769"
-      },
-      {
-        "angleIndex": 4,
+        "angleIndex": 2,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/010/editorial/DSCF8772.webp",
         "fileCode": "DSCF8772"
       },
       {
-        "angleIndex": 5,
+        "angleIndex": 3,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/010/editorial/DSCF8773.webp",
         "fileCode": "DSCF8773"
-      },
-      {
-        "angleIndex": 6,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/010/editorial/DSCF8775.webp",
-        "fileCode": "DSCF8775"
       }
     ],
     "culinaryNote": {
@@ -925,7 +652,7 @@
   {
     "id": "011",
     "slug": "mushroom-flatbread-herb-salad-pairing",
-    "orderIndex": 11,
+    "orderIndex": 8,
     "capturedDate": "2017-01-08",
     "category": "platters",
     "platingType": "overhead",
@@ -1005,7 +732,7 @@
   {
     "id": "012",
     "slug": "herb-cherry-tomato-salad",
-    "orderIndex": 12,
+    "orderIndex": 9,
     "capturedDate": "2017-01-08",
     "category": "bowls",
     "platingType": "overhead",
@@ -1118,7 +845,7 @@
   {
     "id": "013",
     "slug": "turmeric-olive-spaghetti",
-    "orderIndex": 13,
+    "orderIndex": 10,
     "capturedDate": "2017-01-09",
     "category": "noodles",
     "platingType": "overhead",
@@ -1147,30 +874,18 @@
     "angles": [
       {
         "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/013/editorial/DSCF8802.webp",
-        "fileCode": "DSCF8802"
-      },
-      {
-        "angleIndex": 2,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/013/editorial/DSCF8795.webp",
         "fileCode": "DSCF8795"
       },
       {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/013/editorial/DSCF8799.webp",
-        "fileCode": "DSCF8799"
-      },
-      {
-        "angleIndex": 4,
+        "angleIndex": 2,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/013/editorial/DSCF8800.webp",
         "fileCode": "DSCF8800"
       },
       {
-        "angleIndex": 5,
+        "angleIndex": 3,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/013/editorial/DSCF8806.webp",
         "fileCode": "DSCF8806"
@@ -1231,7 +946,7 @@
   {
     "id": "014",
     "slug": "botanical-dragon-fruit-avocado",
-    "orderIndex": 14,
+    "orderIndex": 11,
     "capturedDate": "2017-01-10",
     "category": "platters",
     "platingType": "overhead",
@@ -1281,36 +996,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/014/editorial/DSCF8828.webp",
         "fileCode": "DSCF8828"
-      },
-      {
-        "angleIndex": 5,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/014/editorial/DSCF8833.webp",
-        "fileCode": "DSCF8833"
-      },
-      {
-        "angleIndex": 6,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/014/editorial/DSCF8837.webp",
-        "fileCode": "DSCF8837"
-      },
-      {
-        "angleIndex": 7,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/014/editorial/DSCF8845.webp",
-        "fileCode": "DSCF8845"
-      },
-      {
-        "angleIndex": 8,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/014/editorial/DSCF8846.webp",
-        "fileCode": "DSCF8846"
-      },
-      {
-        "angleIndex": 9,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/014/editorial/DSCF8861.webp",
-        "fileCode": "DSCF8861"
       }
     ],
     "culinaryNote": {
@@ -1368,7 +1053,7 @@
   {
     "id": "015",
     "slug": "spicy-braised-mushrooms-scallions",
-    "orderIndex": 15,
+    "orderIndex": 12,
     "capturedDate": "2017-01-11",
     "category": "platters",
     "platingType": "overhead",
@@ -1454,7 +1139,7 @@
   {
     "id": "016",
     "slug": "roasted-herb-pumpkin-wedges-composed-platter",
-    "orderIndex": 16,
+    "orderIndex": 13,
     "capturedDate": "2017-01-11",
     "category": "platters",
     "platingType": "overhead",
@@ -1531,7 +1216,7 @@
   {
     "id": "017",
     "slug": "spicy-pickled-lotus-root-radish-dish",
-    "orderIndex": 17,
+    "orderIndex": 14,
     "capturedDate": "2017-01-11",
     "category": "bowls",
     "platingType": "overhead",
@@ -1611,7 +1296,7 @@
   {
     "id": "018",
     "slug": "steamed-rice-peanuts",
-    "orderIndex": 18,
+    "orderIndex": 15,
     "capturedDate": "2017-01-11",
     "category": "bowls",
     "platingType": "low_angle",
@@ -1643,18 +1328,6 @@
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/018/editorial/DSCF8965.webp",
         "fileCode": "DSCF8965"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/018/editorial/DSCF8967.webp",
-        "fileCode": "DSCF8967"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/018/editorial/DSCF8969.webp",
-        "fileCode": "DSCF8969"
       }
     ],
     "culinaryNote": {
@@ -1712,7 +1385,7 @@
   {
     "id": "019",
     "slug": "braised-eggplant-crushed-peanuts",
-    "orderIndex": 19,
+    "orderIndex": 16,
     "capturedDate": "2017-01-11",
     "category": "bowls",
     "platingType": "overhead",
@@ -1807,7 +1480,7 @@
   {
     "id": "020",
     "slug": "platters-composed-platter",
-    "orderIndex": 20,
+    "orderIndex": 17,
     "capturedDate": "2017-01-11",
     "category": "platters",
     "platingType": "overhead",
@@ -1890,7 +1563,7 @@
   {
     "id": "021",
     "slug": "botanical-vegan-tasting-composed-platter",
-    "orderIndex": 21,
+    "orderIndex": 18,
     "capturedDate": "2023-07-25",
     "category": "platters",
     "platingType": "overhead",
@@ -1922,12 +1595,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/021/editorial/DSCF9006.webp",
         "fileCode": "DSCF9006"
-      },
-      {
-        "angleIndex": 2,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/021/editorial/DSCF9018.webp",
-        "fileCode": "DSCF9018"
       }
     ],
     "culinaryNote": {
@@ -1965,80 +1632,9 @@
     ]
   },
   {
-    "id": "022",
-    "slug": "beetroot-botanical-herb-soup-noodle-study",
-    "orderIndex": 22,
-    "capturedDate": "2023-07-25",
-    "category": "noodles",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Beetroot Botanical Herb Soup Noodle Study",
-      "vi": "Mì Thực Vật Củ dền đỏ",
-      "ko": "레드 비트 누들 스터디"
-    },
-    "italicKeyword": {
-      "en": "Noodle Study",
-      "vi": "Củ dền đỏ",
-      "ko": "누들 스터디"
-    },
-    "telemetry": {
-      "kcal": 440,
-      "prepMinutes": 15,
-      "cookMinutes": 20,
-      "tempCelsius": 78,
-      "tags": [
-        "noodles",
-        "plant-based",
-        "aromatic"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/022/editorial/DSCF9025.webp",
-        "fileCode": "DSCF9025"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing beetroot botanical herb soup. Journal note from @new_normal_vegan_lala: \"Cơm ngày ba bữa chay. Hôm nay mình nấu vài món nhà có sẵn nguyên liệu: bí đỏ nướng dầu oliu và cỏ xạ hương, nấm thủy tiên nâu cuộn lá bồ công anh hấp rồi chan sốt tương kỷ tử, cà tím xào lá lốt rắc đậu phộng rang, canh hẹ đậu hũ non, cơm…\"",
-      "vi": "Cơm ngày ba bữa chay. Hôm nay mình nấu vài món nhà có sẵn nguyên liệu: bí đỏ nướng dầu oliu và cỏ xạ hương, nấm thủy tiên nâu cuộn lá bồ công anh hấp rồi chan sốt tương kỷ tử, cà tím xào lá lốt rắc đậu phộng rang, canh hẹ đậu hũ non, cơm…",
-      "ko": "레드 비트 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Beetroot Botanical Herb Soup",
-          "vi": "Củ dền đỏ",
-          "ko": "레드 비트"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep beetroot botanical herb soup along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch củ dền đỏ cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "레드 비트와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced noodle study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "023",
     "slug": "lotus-root-shiitake-noodle-soup",
-    "orderIndex": 23,
+    "orderIndex": 19,
     "capturedDate": "2023-08-29",
     "category": "noodles",
     "platingType": "overhead",
@@ -2142,7 +1738,7 @@
   {
     "id": "024",
     "slug": "shiitake-nori-ramen",
-    "orderIndex": 24,
+    "orderIndex": 20,
     "capturedDate": "2022-06-23",
     "category": "noodles",
     "platingType": "overhead",
@@ -2177,36 +1773,18 @@
       },
       {
         "angleIndex": 2,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/024/editorial/DSCF5273.webp",
-        "fileCode": "DSCF5273"
-      },
-      {
-        "angleIndex": 3,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/024/editorial/DSCF5278.webp",
         "fileCode": "DSCF5278"
       },
       {
-        "angleIndex": 4,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/024/editorial/DSCF5279.webp",
-        "fileCode": "DSCF5279"
-      },
-      {
-        "angleIndex": 5,
+        "angleIndex": 3,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/024/editorial/DSCF5282.webp",
         "fileCode": "DSCF5282"
       },
       {
-        "angleIndex": 6,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/024/editorial/DSCF5284.webp",
-        "fileCode": "DSCF5284"
-      },
-      {
-        "angleIndex": 7,
+        "angleIndex": 4,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/024/editorial/DSCF5286.webp",
         "fileCode": "DSCF5286"
@@ -2258,7 +1836,7 @@
   {
     "id": "025",
     "slug": "edible-flower-garden-salad-botanical-bowl",
-    "orderIndex": 25,
+    "orderIndex": 21,
     "capturedDate": "2022-06-24",
     "category": "bowls",
     "platingType": "overhead",
@@ -2305,12 +1883,6 @@
       },
       {
         "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/025/editorial/DSCF5311.webp",
-        "fileCode": "DSCF5311"
-      },
-      {
-        "angleIndex": 5,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/025/editorial/DSCF5318.webp",
         "fileCode": "DSCF5318"
@@ -2353,7 +1925,7 @@
   {
     "id": "026",
     "slug": "vegan-burrata-heirloom-tomato-spinach-salad",
-    "orderIndex": 26,
+    "orderIndex": 22,
     "capturedDate": "2022-06-24",
     "category": "bowls",
     "platingType": "overhead",
@@ -2382,18 +1954,12 @@
     "angles": [
       {
         "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/026/editorial/DSCF5371.webp",
-        "fileCode": "DSCF5371"
-      },
-      {
-        "angleIndex": 2,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/026/editorial/DSCF5368.webp",
         "fileCode": "DSCF5368"
       },
       {
-        "angleIndex": 3,
+        "angleIndex": 2,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/026/editorial/DSCF5376.webp",
         "fileCode": "DSCF5376"
@@ -2445,7 +2011,7 @@
   {
     "id": "027",
     "slug": "spicy-cashew-mushroom-noodle-soup",
-    "orderIndex": 27,
+    "orderIndex": 23,
     "capturedDate": "2022-06-25",
     "category": "noodles",
     "platingType": "overhead",
@@ -2543,7 +2109,7 @@
   {
     "id": "028",
     "slug": "spicy-vegan-tom-yum-mushroom-soup-noodle-study",
-    "orderIndex": 28,
+    "orderIndex": 24,
     "capturedDate": "2022-06-26",
     "category": "noodles",
     "platingType": "overhead",
@@ -2578,30 +2144,24 @@
       },
       {
         "angleIndex": 2,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/028/editorial/DSCF5702.webp",
-        "fileCode": "DSCF5702"
-      },
-      {
-        "angleIndex": 3,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/028/editorial/DSCF5704.webp",
         "fileCode": "DSCF5704"
       },
       {
-        "angleIndex": 4,
+        "angleIndex": 3,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/028/editorial/DSCF5705.webp",
         "fileCode": "DSCF5705"
       },
       {
-        "angleIndex": 5,
+        "angleIndex": 4,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/028/editorial/DSCF5710.webp",
         "fileCode": "DSCF5710"
       },
       {
-        "angleIndex": 6,
+        "angleIndex": 5,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/028/editorial/DSCF5712.webp",
         "fileCode": "DSCF5712"
@@ -2644,7 +2204,7 @@
   {
     "id": "029",
     "slug": "stuffed-red-pepper-blue-butterfly-pea-noodles",
-    "orderIndex": 29,
+    "orderIndex": 25,
     "capturedDate": "2022-06-27",
     "category": "platters",
     "platingType": "overhead",
@@ -2772,7 +2332,7 @@
   {
     "id": "030",
     "slug": "mango-kidney-bean",
-    "orderIndex": 30,
+    "orderIndex": 26,
     "capturedDate": "2022-06-28",
     "category": "bowls",
     "platingType": "overhead",
@@ -2883,86 +2443,9 @@
     ]
   },
   {
-    "id": "031",
-    "slug": "habanero-tortilla-salad-botanical-bowl",
-    "orderIndex": 31,
-    "capturedDate": "2022-06-28",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Habanero Tortilla Salad Botanical Bowl",
-      "vi": "Tô Thực Vật Rau trộn vườn",
-      "ko": "정원 샐러드 보타니컬 보울"
-    },
-    "italicKeyword": {
-      "en": "Botanical Bowl",
-      "vi": "Rau trộn vườn",
-      "ko": "보타니컬 보울"
-    },
-    "telemetry": {
-      "kcal": 395,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/031/editorial/DSCF5920.webp",
-        "fileCode": "DSCF5920"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/031/editorial/DSCF5932.webp",
-        "fileCode": "DSCF5932"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring habanero tortilla salad, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp rau trộn vườn, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "정원 샐러드 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Habanero Tortilla Salad",
-          "vi": "Rau trộn vườn",
-          "ko": "정원 샐러드"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep habanero tortilla salad along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch rau trộn vườn cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "정원 샐러드와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "032",
     "slug": "spicy-mushroom-udon-stir-fry-noodle-study",
-    "orderIndex": 32,
+    "orderIndex": 27,
     "capturedDate": "2022-06-28",
     "category": "noodles",
     "platingType": "overhead",
@@ -3057,7 +2540,7 @@
   {
     "id": "033",
     "slug": "spicy-vegan-mushroom-noodle-soup-noodle-study",
-    "orderIndex": 33,
+    "orderIndex": 28,
     "capturedDate": "2022-06-29",
     "category": "noodles",
     "platingType": "overhead",
@@ -3092,45 +2575,15 @@
       },
       {
         "angleIndex": 2,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/033/editorial/DSCF5975.webp",
-        "fileCode": "DSCF5975"
-      },
-      {
-        "angleIndex": 3,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/033/editorial/DSCF5980.webp",
         "fileCode": "DSCF5980"
       },
       {
-        "angleIndex": 4,
+        "angleIndex": 3,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/033/editorial/DSCF5984.webp",
         "fileCode": "DSCF5984"
-      },
-      {
-        "angleIndex": 5,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/033/editorial/DSCF5985.webp",
-        "fileCode": "DSCF5985"
-      },
-      {
-        "angleIndex": 6,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/033/editorial/DSCF5988.webp",
-        "fileCode": "DSCF5988"
-      },
-      {
-        "angleIndex": 7,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/033/editorial/DSCF5989.webp",
-        "fileCode": "DSCF5989"
-      },
-      {
-        "angleIndex": 8,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/033/editorial/DSCF5993.webp",
-        "fileCode": "DSCF5993"
       }
     ],
     "culinaryNote": {
@@ -3170,7 +2623,7 @@
   {
     "id": "034",
     "slug": "black-noodle-braised-tofu",
-    "orderIndex": 34,
+    "orderIndex": 29,
     "capturedDate": "2022-07-07",
     "category": "noodles",
     "platingType": "overhead",
@@ -3205,21 +2658,9 @@
       },
       {
         "angleIndex": 2,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/034/editorial/DSCF7730.webp",
-        "fileCode": "DSCF7730"
-      },
-      {
-        "angleIndex": 3,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/034/editorial/DSCF7732.webp",
         "fileCode": "DSCF7732"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/034/editorial/DSCF7735.webp",
-        "fileCode": "DSCF7735"
       }
     ],
     "culinaryNote": {
@@ -3268,7 +2709,7 @@
   {
     "id": "035",
     "slug": "spicy-purple-noodle-soup-noodle-study",
-    "orderIndex": 35,
+    "orderIndex": 30,
     "capturedDate": "2022-07-11",
     "category": "noodles",
     "platingType": "overhead",
@@ -3297,18 +2738,6 @@
     "angles": [
       {
         "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/035/editorial/DSCF7958.webp",
-        "fileCode": "DSCF7958"
-      },
-      {
-        "angleIndex": 2,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/035/editorial/DSCF7961.webp",
-        "fileCode": "DSCF7961"
-      },
-      {
-        "angleIndex": 3,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/035/editorial/DSCF7962.webp",
         "fileCode": "DSCF7962"
@@ -3351,7 +2780,7 @@
   {
     "id": "036",
     "slug": "braised-mushroom-bok-choy-noodle-soup",
-    "orderIndex": 36,
+    "orderIndex": 31,
     "capturedDate": "2022-07-12",
     "category": "noodles",
     "platingType": "overhead",
@@ -3380,24 +2809,12 @@
     "angles": [
       {
         "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/036/editorial/DSCF7988.webp",
-        "fileCode": "DSCF7988"
-      },
-      {
-        "angleIndex": 2,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/036/editorial/DSCF7992.webp",
         "fileCode": "DSCF7992"
       },
       {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/036/editorial/DSCF7996.webp",
-        "fileCode": "DSCF7996"
-      },
-      {
-        "angleIndex": 4,
+        "angleIndex": 2,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/036/editorial/DSCF8002.webp",
         "fileCode": "DSCF8002"
@@ -3449,7 +2866,7 @@
   {
     "id": "037",
     "slug": "clear-broth-lotus-root-udon-soup-noodle-study",
-    "orderIndex": 37,
+    "orderIndex": 32,
     "capturedDate": "2022-10-07",
     "category": "noodles",
     "platingType": "overhead",
@@ -3538,7 +2955,7 @@
   {
     "id": "038",
     "slug": "black-rice-lotus-root-soup",
-    "orderIndex": 38,
+    "orderIndex": 33,
     "capturedDate": "2022-10-11",
     "category": "platters",
     "platingType": "overhead",
@@ -3634,160 +3051,9 @@
     ]
   },
   {
-    "id": "039",
-    "slug": "herbal-mushroom-hot-pot-composed-platter",
-    "orderIndex": 39,
-    "capturedDate": "2022-11-01",
-    "category": "platters",
-    "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Herbal Mushroom Hot Pot Composed Platter",
-      "vi": "Đĩa Trình Bày Nấm tươi theo mùa",
-      "ko": "제철 버섯 컴포즈드 플래터"
-    },
-    "italicKeyword": {
-      "en": "Composed Platter",
-      "vi": "Nấm tươi theo mùa",
-      "ko": "컴포즈드 플래터"
-    },
-    "telemetry": {
-      "kcal": 400,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/039/editorial/DSCF9369.webp",
-        "fileCode": "DSCF9369"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing herbal mushroom hot pot. Journal note from @new_normal_vegan_lala: \"Không dành cho team ghét nghệ\"",
-      "vi": "Không dành cho team ghét nghệ",
-      "ko": "제철 버섯 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Herbal Mushroom Hot Pot",
-          "vi": "Nấm tươi theo mùa",
-          "ko": "제철 버섯"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep herbal mushroom hot pot along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch nấm tươi theo mùa cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "제철 버섯와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "040",
-    "slug": "dual-soup-salad",
-    "orderIndex": 40,
-    "capturedDate": "2022-11-05",
-    "category": "platters",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Dual Soup & Salad",
-      "vi": "Nước dùng thanh & Rau trộn vườn",
-      "ko": "맑은 채수 · 정원 샐러드"
-    },
-    "italicKeyword": {
-      "en": "Salad",
-      "vi": "Rau trộn vườn",
-      "ko": "정원 샐러드"
-    },
-    "telemetry": {
-      "kcal": 340,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/040/editorial/DSCF9406.webp",
-        "fileCode": "DSCF9406"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring dual soup, salad, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp nước dùng thanh, rau trộn vườn, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "맑은 채수, 정원 샐러드 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Dual Soup",
-          "vi": "Nước dùng thanh",
-          "ko": "맑은 채수"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Salad",
-          "vi": "Rau trộn vườn",
-          "ko": "정원 샐러드"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep dual soup along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch nước dùng thanh cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "맑은 채수와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "041",
     "slug": "vermicelli-vegan-ham-seaweed-soup",
-    "orderIndex": 41,
+    "orderIndex": 34,
     "capturedDate": "2022-12-02",
     "category": "noodles",
     "platingType": "overhead",
@@ -3867,7 +3133,7 @@
   {
     "id": "042",
     "slug": "homestyle-vegan-rice-composed-platter",
-    "orderIndex": 42,
+    "orderIndex": 35,
     "capturedDate": "2022-12-03",
     "category": "platters",
     "platingType": "overhead",
@@ -3905,24 +3171,6 @@
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/042/editorial/DSCF1795.webp",
         "fileCode": "DSCF1795"
-      },
-      {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/042/editorial/DSCF1797.webp",
-        "fileCode": "DSCF1797"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/042/editorial/DSCF1800.webp",
-        "fileCode": "DSCF1800"
-      },
-      {
-        "angleIndex": 5,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/042/editorial/DSCF1801.webp",
-        "fileCode": "DSCF1801"
       }
     ],
     "culinaryNote": {
@@ -3962,7 +3210,7 @@
   {
     "id": "043",
     "slug": "mixed-noodle-braised-mushroom",
-    "orderIndex": 43,
+    "orderIndex": 36,
     "capturedDate": "2023-01-09",
     "category": "noodles",
     "platingType": "overhead",
@@ -4048,7 +3296,7 @@
   {
     "id": "044",
     "slug": "vegan-sushi-miso-soup",
-    "orderIndex": 44,
+    "orderIndex": 37,
     "capturedDate": "2023-10-02",
     "category": "platters",
     "platingType": "overhead",
@@ -4078,44 +3326,26 @@
       {
         "angleIndex": 1,
         "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/044/editorial/DSCF7573.webp",
-        "fileCode": "DSCF7573"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/044/editorial/DSCF7576.webp",
-        "fileCode": "DSCF7576"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/044/editorial/DSCF7582.webp",
         "fileCode": "DSCF7582"
       },
       {
-        "angleIndex": 4,
+        "angleIndex": 2,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/044/editorial/DSCF7583.webp",
         "fileCode": "DSCF7583"
       },
       {
-        "angleIndex": 5,
+        "angleIndex": 3,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/044/editorial/DSCF7584.webp",
         "fileCode": "DSCF7584"
       },
       {
-        "angleIndex": 6,
+        "angleIndex": 4,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/044/editorial/DSCF7585.webp",
         "fileCode": "DSCF7585"
-      },
-      {
-        "angleIndex": 7,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/044/editorial/DSCF7586.webp",
-        "fileCode": "DSCF7586"
       }
     ],
     "culinaryNote": {
@@ -4164,7 +3394,7 @@
   {
     "id": "045",
     "slug": "herb-shiitake-broth-rice-noodle-soup",
-    "orderIndex": 45,
+    "orderIndex": 38,
     "capturedDate": "2023-02-13",
     "category": "noodles",
     "platingType": "overhead",
@@ -4256,7 +3486,7 @@
   {
     "id": "046",
     "slug": "bell-pepper-ring-salad-avocado-mushroom-toasts",
-    "orderIndex": 46,
+    "orderIndex": 39,
     "capturedDate": "2023-02-14",
     "category": "platters",
     "platingType": "overhead",
@@ -4334,98 +3564,9 @@
     ]
   },
   {
-    "id": "047",
-    "slug": "spiral-bell-pepper-radish",
-    "orderIndex": 47,
-    "capturedDate": "2023-02-14",
-    "category": "bowls",
-    "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Spiral Bell Pepper & Radish",
-      "vi": "Ớt chuông & Củ cải trắng",
-      "ko": "파프리카 · 무"
-    },
-    "italicKeyword": {
-      "en": "Radish",
-      "vi": "Củ cải trắng",
-      "ko": "무"
-    },
-    "telemetry": {
-      "kcal": 410,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/047/editorial/DSCF1921.webp",
-        "fileCode": "DSCF1921"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing spiral bell pepper, radish, tomato salad. Journal note from @new_normal_vegan_lala: \"Về VN bỗng dưng thèm mấy món vị quê nên lại mua ít thì là nêm bún tảo biển xoắn. Nấu theo phong cách bún ốc chay. Nước dùng có vị chua từ dấm bỗng và cà chua, thêm chút nấm, nấu chung với tảo xoắn đã trụng sơ. Ăn kèm rau cần nước và chả…\"",
-      "vi": "Về VN bỗng dưng thèm mấy món vị quê nên lại mua ít thì là nêm bún tảo biển xoắn. Nấu theo phong cách bún ốc chay. Nước dùng có vị chua từ dấm bỗng và cà chua, thêm chút nấm, nấu chung với tảo xoắn đã trụng sơ. Ăn kèm rau cần nước và chả…",
-      "ko": "파프리카, 무, 신선한 토마토 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Spiral Bell Pepper",
-          "vi": "Ớt chuông",
-          "ko": "파프리카"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Radish",
-          "vi": "Củ cải trắng",
-          "ko": "무"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Tomato Salad",
-          "vi": "Cà chua tươi",
-          "ko": "신선한 토마토"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep spiral bell pepper along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch ớt chuông cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "파프리카와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "048",
     "slug": "open-faced-avocado-mushroom",
-    "orderIndex": 48,
+    "orderIndex": 40,
     "capturedDate": "2023-02-14",
     "category": "platters",
     "platingType": "overhead",
@@ -4514,7 +3655,7 @@
   {
     "id": "049",
     "slug": "spiral-bell-pepper-radish-049",
-    "orderIndex": 49,
+    "orderIndex": 41,
     "capturedDate": "2023-02-14",
     "category": "bowls",
     "platingType": "overhead",
@@ -4603,7 +3744,7 @@
   {
     "id": "050",
     "slug": "open-faced-avocado-mushroom-050",
-    "orderIndex": 50,
+    "orderIndex": 42,
     "capturedDate": "2023-02-14",
     "category": "platters",
     "platingType": "overhead",
@@ -4698,7 +3839,7 @@
   {
     "id": "051",
     "slug": "mushroom-avocado-toast-tropical-fruit-breakfast",
-    "orderIndex": 51,
+    "orderIndex": 43,
     "capturedDate": "2023-05-21",
     "category": "platters",
     "platingType": "overhead",
@@ -4784,7 +3925,7 @@
   {
     "id": "052",
     "slug": "mango-dragonfruit",
-    "orderIndex": 52,
+    "orderIndex": 44,
     "capturedDate": "2023-05-21",
     "category": "sweets",
     "platingType": "overhead",
@@ -4882,7 +4023,7 @@
   {
     "id": "053",
     "slug": "mushroom-pepper",
-    "orderIndex": 53,
+    "orderIndex": 45,
     "capturedDate": "2023-05-21",
     "category": "platters",
     "platingType": "overhead",
@@ -4971,7 +4112,7 @@
   {
     "id": "054",
     "slug": "clear-broth-mushroom-herb-noodle-soup",
-    "orderIndex": 54,
+    "orderIndex": 46,
     "capturedDate": "2023-05-22",
     "category": "noodles",
     "platingType": "overhead",
@@ -5069,7 +4210,7 @@
   {
     "id": "055",
     "slug": "five-dish-botanical-dinner-composed-platter",
-    "orderIndex": 55,
+    "orderIndex": 47,
     "capturedDate": "2023-05-25",
     "category": "platters",
     "platingType": "overhead",
@@ -5140,7 +4281,7 @@
   {
     "id": "056",
     "slug": "red-bell-pepper-herb-salad",
-    "orderIndex": 56,
+    "orderIndex": 48,
     "capturedDate": "2023-05-25",
     "category": "platters",
     "platingType": "overhead",
@@ -5229,7 +4370,7 @@
   {
     "id": "057",
     "slug": "glazed-roasted-mushrooms-herbs-on-slate",
-    "orderIndex": 57,
+    "orderIndex": 49,
     "capturedDate": "2023-05-25",
     "category": "platters",
     "platingType": "overhead",
@@ -5309,7 +4450,7 @@
   {
     "id": "058",
     "slug": "braised-bamboo-shoot-mushroom",
-    "orderIndex": 58,
+    "orderIndex": 50,
     "capturedDate": "2023-05-25",
     "category": "bowls",
     "platingType": "overhead",
@@ -5389,7 +4530,7 @@
   {
     "id": "059",
     "slug": "leafy-green-tofu-broth-soup",
-    "orderIndex": 59,
+    "orderIndex": 51,
     "capturedDate": "2023-05-25",
     "category": "noodles",
     "platingType": "overhead",
@@ -5469,7 +4610,7 @@
   {
     "id": "060",
     "slug": "vegan-mushroom-tomato-spaghetti-bolognese",
-    "orderIndex": 60,
+    "orderIndex": 52,
     "capturedDate": "2023-02-23",
     "category": "noodles",
     "platingType": "overhead",
@@ -5597,7 +4738,7 @@
   {
     "id": "061",
     "slug": "star-shiitake-carrot",
-    "orderIndex": 61,
+    "orderIndex": 53,
     "capturedDate": "2023-05-27",
     "category": "noodles",
     "platingType": "overhead",
@@ -5701,7 +4842,7 @@
   {
     "id": "062",
     "slug": "spicy-red-broth-shiitake-flower-carrot-noodle-soup",
-    "orderIndex": 62,
+    "orderIndex": 54,
     "capturedDate": "2023-03-01",
     "category": "noodles",
     "platingType": "overhead",
@@ -5745,24 +4886,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/062/editorial/DSCF3702.webp",
         "fileCode": "DSCF3702"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/062/editorial/DSCF3704.webp",
-        "fileCode": "DSCF3704"
-      },
-      {
-        "angleIndex": 5,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/062/editorial/DSCF3709.webp",
-        "fileCode": "DSCF3709"
-      },
-      {
-        "angleIndex": 6,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/062/editorial/DSCF3710.webp",
-        "fileCode": "DSCF3710"
       }
     ],
     "culinaryNote": {
@@ -5811,7 +4934,7 @@
   {
     "id": "063",
     "slug": "savory-mushroom-snap-pea",
-    "orderIndex": 63,
+    "orderIndex": 55,
     "capturedDate": "2023-03-03",
     "category": "noodles",
     "platingType": "overhead",
@@ -5870,12 +4993,6 @@
       },
       {
         "angleIndex": 6,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/063/editorial/DSCF3846.webp",
-        "fileCode": "DSCF3846"
-      },
-      {
-        "angleIndex": 7,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/063/editorial/DSCF3847.webp",
         "fileCode": "DSCF3847"
@@ -5936,7 +5053,7 @@
   {
     "id": "064",
     "slug": "spicy-orange-broth-udon-golden-tofu",
-    "orderIndex": 64,
+    "orderIndex": 56,
     "capturedDate": "2023-03-07",
     "category": "noodles",
     "platingType": "overhead",
@@ -6002,23 +5119,17 @@
       {
         "angleIndex": 7,
         "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/064/editorial/DSCF4120.webp",
-        "fileCode": "DSCF4120"
-      },
-      {
-        "angleIndex": 8,
-        "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/064/editorial/DSCF4121.webp",
         "fileCode": "DSCF4121"
       },
       {
-        "angleIndex": 9,
+        "angleIndex": 8,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/064/editorial/DSCF4124.webp",
         "fileCode": "DSCF4124"
       },
       {
-        "angleIndex": 10,
+        "angleIndex": 9,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/064/editorial/DSCF4128.webp",
         "fileCode": "DSCF4128"
@@ -6088,7 +5199,7 @@
   {
     "id": "065",
     "slug": "basil-pesto-tagliatelle-toasted-pine-nuts",
-    "orderIndex": 65,
+    "orderIndex": 57,
     "capturedDate": "2023-11-15",
     "category": "noodles",
     "platingType": "overhead",
@@ -6123,18 +5234,6 @@
       },
       {
         "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/065/editorial/DSCF9798.webp",
-        "fileCode": "DSCF9798"
-      },
-      {
-        "angleIndex": 3,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/065/editorial/DSCF9799.webp",
-        "fileCode": "DSCF9799"
-      },
-      {
-        "angleIndex": 4,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/065/editorial/DSCF9800.webp",
         "fileCode": "DSCF9800"
@@ -6186,7 +5285,7 @@
   {
     "id": "066",
     "slug": "chilled-matcha-soba-noodles-edamame",
-    "orderIndex": 66,
+    "orderIndex": 58,
     "capturedDate": "2023-11-17",
     "category": "noodles",
     "platingType": "overhead",
@@ -6227,18 +5326,12 @@
       },
       {
         "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/066/editorial/DSCF9855.webp",
-        "fileCode": "DSCF9855"
-      },
-      {
-        "angleIndex": 4,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/066/editorial/DSCF9856.webp",
         "fileCode": "DSCF9856"
       },
       {
-        "angleIndex": 5,
+        "angleIndex": 4,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/066/editorial/DSCF9857.webp",
         "fileCode": "DSCF9857"
@@ -6299,7 +5392,7 @@
   {
     "id": "067",
     "slug": "steamed-edamame-pods-botanical-bowl",
-    "orderIndex": 67,
+    "orderIndex": 59,
     "capturedDate": "2023-11-17",
     "category": "bowls",
     "platingType": "low_angle",
@@ -6368,98 +5461,9 @@
     ]
   },
   {
-    "id": "068",
-    "slug": "turmeric-rice-botanical-bowl",
-    "orderIndex": 68,
-    "capturedDate": "2023-03-18",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Turmeric Rice Botanical Bowl",
-      "vi": "Tô Thực Vật Cơm hạt dẻo",
-      "ko": "따뜻한 밥 보타니컬 보울"
-    },
-    "italicKeyword": {
-      "en": "Botanical Bowl",
-      "vi": "Cơm hạt dẻo",
-      "ko": "보타니컬 보울"
-    },
-    "telemetry": {
-      "kcal": 425,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/068/editorial/DSCF4765.webp",
-        "fileCode": "DSCF4765"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/068/editorial/DSCF4756.webp",
-        "fileCode": "DSCF4756"
-      },
-      {
-        "angleIndex": 3,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/068/editorial/DSCF4758.webp",
-        "fileCode": "DSCF4758"
-      },
-      {
-        "angleIndex": 4,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/068/editorial/DSCF4759.webp",
-        "fileCode": "DSCF4759"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing turmeric rice. Journal note from @new_normal_vegan_lala: \"Bạn bè thường tưởng mình ít ăn cơm vì cứ thấy up hình các món soup hoặc nooodle. Thực ra ngày nào mình cũng ăn cơm hết cả. Nhưng vì ăn cơm nhiều mà cứ up bài viết nấu cơm lên thì hơi chán ấy. Cơm trộn không các cậu? Lúc nào mình lười rửa…\"",
-      "vi": "Bạn bè thường tưởng mình ít ăn cơm vì cứ thấy up hình các món soup hoặc nooodle. Thực ra ngày nào mình cũng ăn cơm hết cả. Nhưng vì ăn cơm nhiều mà cứ up bài viết nấu cơm lên thì hơi chán ấy. Cơm trộn không các cậu? Lúc nào mình lười rửa…",
-      "ko": "따뜻한 밥 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Turmeric Rice",
-          "vi": "Cơm hạt dẻo",
-          "ko": "따뜻한 밥"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep turmeric rice along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch cơm hạt dẻo cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "따뜻한 밥와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "069",
     "slug": "braised-tofu-korean-composed-platter",
-    "orderIndex": 69,
+    "orderIndex": 60,
     "capturedDate": "2023-11-23",
     "category": "platters",
     "platingType": "overhead",
@@ -6488,27 +5492,9 @@
     "angles": [
       {
         "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/069/editorial/DSCF0136.webp",
-        "fileCode": "DSCF0136"
-      },
-      {
-        "angleIndex": 2,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/069/editorial/DSCF0116.webp",
         "fileCode": "DSCF0116"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/069/editorial/DSCF0117.webp",
-        "fileCode": "DSCF0117"
-      },
-      {
-        "angleIndex": 4,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/069/editorial/DSCF0119.webp",
-        "fileCode": "DSCF0119"
       }
     ],
     "culinaryNote": {
@@ -6546,110 +5532,9 @@
     ]
   },
   {
-    "id": "070",
-    "slug": "clear-broth-mushroom-noodles-noodle-study",
-    "orderIndex": 70,
-    "capturedDate": "2023-03-20",
-    "category": "noodles",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Clear Broth Mushroom Noodles Noodle Study",
-      "vi": "Mì Thực Vật Nấm tươi theo mùa",
-      "ko": "제철 버섯 누들 스터디"
-    },
-    "italicKeyword": {
-      "en": "Noodle Study",
-      "vi": "Nấm tươi theo mùa",
-      "ko": "누들 스터디"
-    },
-    "telemetry": {
-      "kcal": 410,
-      "prepMinutes": 15,
-      "cookMinutes": 20,
-      "tempCelsius": 78,
-      "tags": [
-        "noodles",
-        "plant-based",
-        "aromatic"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/070/editorial/DSCF4935.webp",
-        "fileCode": "DSCF4935"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/070/editorial/DSCF4919.webp",
-        "fileCode": "DSCF4919"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/070/editorial/DSCF4922.webp",
-        "fileCode": "DSCF4922"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/070/editorial/DSCF4924.webp",
-        "fileCode": "DSCF4924"
-      },
-      {
-        "angleIndex": 5,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/070/editorial/DSCF4932.webp",
-        "fileCode": "DSCF4932"
-      },
-      {
-        "angleIndex": 6,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/070/editorial/DSCF4933.webp",
-        "fileCode": "DSCF4933"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing clear broth mushroom noodles. Journal note from @new_normal_vegan_lala: \"Lại ăn mì 🍜\"",
-      "vi": "Lại ăn mì 🍜",
-      "ko": "제철 버섯 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Clear Broth Mushroom Noodles",
-          "vi": "Nấm tươi theo mùa",
-          "ko": "제철 버섯"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep clear broth mushroom noodles along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch nấm tươi theo mùa cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "제철 버섯와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced noodle study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "071",
     "slug": "purple-noodles-seared-vegan-scallops",
-    "orderIndex": 71,
+    "orderIndex": 61,
     "capturedDate": "2023-06-20",
     "category": "noodles",
     "platingType": "overhead",
@@ -6681,42 +5566,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/071/editorial/DSCF4937.webp",
         "fileCode": "DSCF4937"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/071/editorial/DSCF4936.webp",
-        "fileCode": "DSCF4936"
-      },
-      {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/071/editorial/DSCF4939.webp",
-        "fileCode": "DSCF4939"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/071/editorial/DSCF4944.webp",
-        "fileCode": "DSCF4944"
-      },
-      {
-        "angleIndex": 5,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/071/editorial/DSCF4945.webp",
-        "fileCode": "DSCF4945"
-      },
-      {
-        "angleIndex": 6,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/071/editorial/DSCF4956.webp",
-        "fileCode": "DSCF4956"
-      },
-      {
-        "angleIndex": 7,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/071/editorial/DSCF4962.webp",
-        "fileCode": "DSCF4962"
       }
     ],
     "culinaryNote": {
@@ -6763,92 +5612,9 @@
     ]
   },
   {
-    "id": "072",
-    "slug": "edible-flower-herb-salad-botanical-bowl",
-    "orderIndex": 72,
-    "capturedDate": "2023-03-20",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Edible Flower Herb Salad Botanical Bowl",
-      "vi": "Tô Thực Vật Rau trộn vườn",
-      "ko": "정원 샐러드 보타니컬 보울"
-    },
-    "italicKeyword": {
-      "en": "Botanical Bowl",
-      "vi": "Rau trộn vườn",
-      "ko": "보타니컬 보울"
-    },
-    "telemetry": {
-      "kcal": 410,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/072/editorial/DSCF4950.webp",
-        "fileCode": "DSCF4950"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/072/editorial/DSCF4946.webp",
-        "fileCode": "DSCF4946"
-      },
-      {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/072/editorial/DSCF4952.webp",
-        "fileCode": "DSCF4952"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing edible flower herb salad. Journal note from @new_normal_vegan_lala: \"Nay trời Lâm Đồng lại âm u Tôi thèm một món nước soup kiểu truyền thống. Nhà sẵn nguyên liệu. Lại sẵn luôn nồi bắp luộc mẹ nấu từ sáng. Tôi đem làm nước dùng nấu miến măng chay. #vietnamesevegan #vegannoodles #veganglassnoodles…\"",
-      "vi": "Nay trời Lâm Đồng lại âm u Tôi thèm một món nước soup kiểu truyền thống. Nhà sẵn nguyên liệu. Lại sẵn luôn nồi bắp luộc mẹ nấu từ sáng. Tôi đem làm nước dùng nấu miến măng chay. #vietnamesevegan #vegannoodles #veganglassnoodles…",
-      "ko": "정원 샐러드 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Edible Flower Herb Salad",
-          "vi": "Rau trộn vườn",
-          "ko": "정원 샐러드"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep edible flower herb salad along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch rau trộn vườn cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "정원 샐러드와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "073",
     "slug": "vegan-sushi-nigiri",
-    "orderIndex": 73,
+    "orderIndex": 62,
     "capturedDate": "2023-03-21",
     "category": "platters",
     "platingType": "overhead",
@@ -6889,51 +5655,15 @@
       },
       {
         "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/073/editorial/DSCF5009.webp",
-        "fileCode": "DSCF5009"
-      },
-      {
-        "angleIndex": 4,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/073/editorial/DSCF5022.webp",
         "fileCode": "DSCF5022"
       },
       {
-        "angleIndex": 5,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/073/editorial/DSCF5023.webp",
-        "fileCode": "DSCF5023"
-      },
-      {
-        "angleIndex": 6,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/073/editorial/DSCF5025.webp",
-        "fileCode": "DSCF5025"
-      },
-      {
-        "angleIndex": 7,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/073/editorial/DSCF5026.webp",
-        "fileCode": "DSCF5026"
-      },
-      {
-        "angleIndex": 8,
+        "angleIndex": 4,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/073/editorial/DSCF5027.webp",
         "fileCode": "DSCF5027"
-      },
-      {
-        "angleIndex": 9,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/073/editorial/DSCF5030.webp",
-        "fileCode": "DSCF5030"
-      },
-      {
-        "angleIndex": 10,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/073/editorial/DSCF5031.webp",
-        "fileCode": "DSCF5031"
       }
     ],
     "culinaryNote": {
@@ -6982,7 +5712,7 @@
   {
     "id": "074",
     "slug": "crispy-mushroom-avocado-dinner",
-    "orderIndex": 74,
+    "orderIndex": 63,
     "capturedDate": "2023-11-27",
     "category": "platters",
     "platingType": "overhead",
@@ -7023,30 +5753,12 @@
       },
       {
         "angleIndex": 3,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/074/editorial/DSCF0341.webp",
-        "fileCode": "DSCF0341"
-      },
-      {
-        "angleIndex": 4,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/074/editorial/DSCF0342.webp",
-        "fileCode": "DSCF0342"
-      },
-      {
-        "angleIndex": 5,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/074/editorial/DSCF0343.webp",
-        "fileCode": "DSCF0343"
-      },
-      {
-        "angleIndex": 6,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/074/editorial/DSCF0345.webp",
         "fileCode": "DSCF0345"
       },
       {
-        "angleIndex": 7,
+        "angleIndex": 4,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/074/editorial/DSCF0346.webp",
         "fileCode": "DSCF0346"
@@ -7098,7 +5810,7 @@
   {
     "id": "075",
     "slug": "pan-roasted-potato-garden-salad",
-    "orderIndex": 75,
+    "orderIndex": 64,
     "capturedDate": "2023-03-27",
     "category": "platters",
     "platingType": "overhead",
@@ -7190,7 +5902,7 @@
   {
     "id": "076",
     "slug": "kimchi-nori-rice",
-    "orderIndex": 76,
+    "orderIndex": 65,
     "capturedDate": "2023-03-28",
     "category": "bowls",
     "platingType": "overhead",
@@ -7300,7 +6012,7 @@
   {
     "id": "077",
     "slug": "pickled-ginger-nori-rice",
-    "orderIndex": 77,
+    "orderIndex": 66,
     "capturedDate": "2023-03-29",
     "category": "bowls",
     "platingType": "overhead",
@@ -7390,86 +6102,9 @@
     ]
   },
   {
-    "id": "078",
-    "slug": "counter-style-ramen-noodle-study",
-    "orderIndex": 78,
-    "capturedDate": "2023-03-29",
-    "category": "noodles",
-    "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Counter-Style Ramen Noodle Study",
-      "vi": "Mì Thực Vật Counter-style ramen (thực vật)",
-      "ko": "Counter-style ramen (식물성) 누들 스터디"
-    },
-    "italicKeyword": {
-      "en": "Noodle Study",
-      "vi": "Counter-style ramen (thực vật)",
-      "ko": "누들 스터디"
-    },
-    "telemetry": {
-      "kcal": 455,
-      "prepMinutes": 15,
-      "cookMinutes": 20,
-      "tempCelsius": 78,
-      "tags": [
-        "noodles",
-        "plant-based",
-        "aromatic"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/078/editorial/DSCF5130.webp",
-        "fileCode": "DSCF5130"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/078/editorial/DSCF5132.webp",
-        "fileCode": "DSCF5132"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring counter-style ramen, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp counter-style ramen (thực vật), giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "Counter-style ramen (식물성) 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Counter-Style Ramen",
-          "vi": "Counter-style ramen (thực vật)",
-          "ko": "Counter-style ramen (식물성)"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep counter-style ramen along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch counter-style ramen (thực vật) cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "Counter-style ramen (식물성)와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced noodle study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "079",
     "slug": "shiitake-wakame-vermicelli-soup",
-    "orderIndex": 79,
+    "orderIndex": 67,
     "capturedDate": "2023-12-20",
     "category": "noodles",
     "platingType": "overhead",
@@ -7501,18 +6136,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/079/editorial/DSCF2383.webp",
         "fileCode": "DSCF2383"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/079/editorial/DSCF2385.webp",
-        "fileCode": "DSCF2385"
-      },
-      {
-        "angleIndex": 3,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/079/editorial/DSCF2389.webp",
-        "fileCode": "DSCF2389"
       }
     ],
     "culinaryNote": {
@@ -7561,7 +6184,7 @@
   {
     "id": "080",
     "slug": "persimmon-wild-herb-salad",
-    "orderIndex": 80,
+    "orderIndex": 68,
     "capturedDate": "2023-12-21",
     "category": "bowls",
     "platingType": "overhead",
@@ -7590,24 +6213,6 @@
     "angles": [
       {
         "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/080/editorial/DSCF2441.webp",
-        "fileCode": "DSCF2441"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/080/editorial/DSCF2447.webp",
-        "fileCode": "DSCF2447"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/080/editorial/DSCF2448.webp",
-        "fileCode": "DSCF2448"
-      },
-      {
-        "angleIndex": 4,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/080/editorial/DSCF2472.webp",
         "fileCode": "DSCF2472"
@@ -7657,172 +6262,9 @@
     ]
   },
   {
-    "id": "081",
-    "slug": "walnut-cranberry-bread-salad-board",
-    "orderIndex": 81,
-    "capturedDate": "2023-05-11",
-    "category": "platters",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Walnut Cranberry Bread & Salad Board",
-      "vi": "Quả mọng & Rau trộn vườn",
-      "ko": "베리류 · 정원 샐러드"
-    },
-    "italicKeyword": {
-      "en": "Salad Board",
-      "vi": "Rau trộn vườn",
-      "ko": "정원 샐러드"
-    },
-    "telemetry": {
-      "kcal": 355,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/081/editorial/DSCF6150.webp",
-        "fileCode": "DSCF6150"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/081/editorial/DSCF6143.webp",
-        "fileCode": "DSCF6143"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/081/editorial/DSCF6153.webp",
-        "fileCode": "DSCF6153"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing walnut cranberry bread, salad board. Journal note from @new_normal_vegan_lala: \"“Ăn thì ít mà suốt ngày đi leo núi thế”, mẹ cứ cằn nhằn mãi. Nhưng mà nhà tôi là vậy. Không có chuyện mẹ nói mẹ yêu con hay con nói con yêu mẹ. Mấy lời cằn nhằn nhẹ nhàng của mẹ chính là sự quan tâm gần gũi nhất của hai mẹ con. Nay đứa con…\"",
-      "vi": "“Ăn thì ít mà suốt ngày đi leo núi thế”, mẹ cứ cằn nhằn mãi. Nhưng mà nhà tôi là vậy. Không có chuyện mẹ nói mẹ yêu con hay con nói con yêu mẹ. Mấy lời cằn nhằn nhẹ nhàng của mẹ chính là sự quan tâm gần gũi nhất của hai mẹ con. Nay đứa con…",
-      "ko": "베리류, 정원 샐러드 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Walnut Cranberry Bread",
-          "vi": "Quả mọng",
-          "ko": "베리류"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Salad Board",
-          "vi": "Rau trộn vườn",
-          "ko": "정원 샐러드"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep walnut cranberry bread along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch quả mọng cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "베리류와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "082",
-    "slug": "fresh-garden-radish-salad-botanical-bowl",
-    "orderIndex": 82,
-    "capturedDate": "2023-05-11",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Fresh Garden Radish Salad Botanical Bowl",
-      "vi": "Tô Thực Vật Củ cải trắng",
-      "ko": "무 보타니컬 보울"
-    },
-    "italicKeyword": {
-      "en": "Botanical Bowl",
-      "vi": "Củ cải trắng",
-      "ko": "보타니컬 보울"
-    },
-    "telemetry": {
-      "kcal": 410,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/082/editorial/DSCF6156.webp",
-        "fileCode": "DSCF6156"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing fresh garden radish salad. Journal note from @new_normal_vegan_lala: \"Bây giờ không còn là câu chuyện về rượu. Bây giờ tôi nói về tâm hồn khi ăn chay mà vẫn uống rượu. Đó là một tâm hồn ngây ngất giữa những cơn mưa mùa hè. Một tâm hồn hoang hoải hương thảo mộc trong buổi chiều trời nhiều mây. Và lặng. Một…\"",
-      "vi": "Bây giờ không còn là câu chuyện về rượu. Bây giờ tôi nói về tâm hồn khi ăn chay mà vẫn uống rượu. Đó là một tâm hồn ngây ngất giữa những cơn mưa mùa hè. Một tâm hồn hoang hoải hương thảo mộc trong buổi chiều trời nhiều mây. Và lặng. Một…",
-      "ko": "무 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Fresh Garden Radish Salad",
-          "vi": "Củ cải trắng",
-          "ko": "무"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep fresh garden radish salad along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch củ cải trắng cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "무와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "083",
     "slug": "glazed-tempeh-pumpkin",
-    "orderIndex": 83,
+    "orderIndex": 69,
     "capturedDate": "2023-05-12",
     "category": "platters",
     "platingType": "overhead",
@@ -7852,32 +6294,14 @@
       {
         "angleIndex": 1,
         "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/083/editorial/DSCF6210.webp",
-        "fileCode": "DSCF6210"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/083/editorial/DSCF6207.webp",
         "fileCode": "DSCF6207"
       },
       {
-        "angleIndex": 3,
+        "angleIndex": 2,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/083/editorial/DSCF6211.webp",
         "fileCode": "DSCF6211"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/083/editorial/DSCF6214.webp",
-        "fileCode": "DSCF6214"
-      },
-      {
-        "angleIndex": 5,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/083/editorial/DSCF6216.webp",
-        "fileCode": "DSCF6216"
       }
     ],
     "culinaryNote": {
@@ -7924,160 +6348,9 @@
     ]
   },
   {
-    "id": "084",
-    "slug": "miso-tofu-fried-rice",
-    "orderIndex": 84,
-    "capturedDate": "2023-05-13",
-    "category": "platters",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Miso Tofu & Fried Rice",
-      "vi": "Đậu hũ non & Cơm hạt dẻo",
-      "ko": "연두부 · 따뜻한 밥"
-    },
-    "italicKeyword": {
-      "en": "Fried Rice",
-      "vi": "Cơm hạt dẻo",
-      "ko": "따뜻한 밥"
-    },
-    "telemetry": {
-      "kcal": 400,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/084/editorial/DSCF6217.webp",
-        "fileCode": "DSCF6217"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring miso tofu, fried rice, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp đậu hũ non, cơm hạt dẻo, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "연두부, 따뜻한 밥 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Miso Tofu",
-          "vi": "Đậu hũ non",
-          "ko": "연두부"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Fried Rice",
-          "vi": "Cơm hạt dẻo",
-          "ko": "따뜻한 밥"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep miso tofu along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch đậu hũ non cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "연두부와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "085",
-    "slug": "ginkgo-nut-botanical-bowl",
-    "orderIndex": 85,
-    "capturedDate": "2023-05-13",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Ginkgo Nut Botanical Bowl",
-      "vi": "Tô Thực Vật Ginkgo nut (thực vật)",
-      "ko": "Ginkgo nut (식물성) 보타니컬 보울"
-    },
-    "italicKeyword": {
-      "en": "Botanical Bowl",
-      "vi": "Ginkgo nut (thực vật)",
-      "ko": "보타니컬 보울"
-    },
-    "telemetry": {
-      "kcal": 380,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/085/editorial/DSCF6220.webp",
-        "fileCode": "DSCF6220"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing ginkgo nut. Journal note from @new_normal_vegan_lala: \"Thêm giá trụng và đầu hành vào bát phở 😌\"",
-      "vi": "Thêm giá trụng và đầu hành vào bát phở 😌",
-      "ko": "Ginkgo nut (식물성) 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Ginkgo Nut",
-          "vi": "Ginkgo nut (thực vật)",
-          "ko": "Ginkgo nut (식물성)"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep ginkgo nut along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch ginkgo nut (thực vật) cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "Ginkgo nut (식물성)와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "086",
     "slug": "clear-tofu-chive-noodle-soup",
-    "orderIndex": 86,
+    "orderIndex": 70,
     "capturedDate": "2023-05-15",
     "category": "noodles",
     "platingType": "overhead",
@@ -8157,7 +6430,7 @@
   {
     "id": "087",
     "slug": "tet-lunar-new-year-composed-platter",
-    "orderIndex": 87,
+    "orderIndex": 71,
     "capturedDate": "2024-02-16",
     "category": "platters",
     "platingType": "overhead",
@@ -8195,12 +6468,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/087/editorial/DSCF9601.webp",
         "fileCode": "DSCF9601"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/087/editorial/DSCF9605.webp",
-        "fileCode": "DSCF9605"
       }
     ],
     "culinaryNote": {
@@ -8240,7 +6507,7 @@
   {
     "id": "088",
     "slug": "pan-seared-savory-rice-cake-botanical-bowl",
-    "orderIndex": 88,
+    "orderIndex": 72,
     "capturedDate": "2024-02-16",
     "category": "bowls",
     "platingType": "overhead",
@@ -8311,7 +6578,7 @@
   {
     "id": "089",
     "slug": "chili-glazed-fried-tofu-botanical-bowl",
-    "orderIndex": 89,
+    "orderIndex": 73,
     "capturedDate": "2024-02-16",
     "category": "bowls",
     "platingType": "overhead",
@@ -8382,7 +6649,7 @@
   {
     "id": "090",
     "slug": "braised-shiitake-goji",
-    "orderIndex": 90,
+    "orderIndex": 74,
     "capturedDate": "2024-02-16",
     "category": "bowls",
     "platingType": "overhead",
@@ -8462,7 +6729,7 @@
   {
     "id": "091",
     "slug": "stuffed-bitter-melon-soup-noodle-study",
-    "orderIndex": 91,
+    "orderIndex": 75,
     "capturedDate": "2024-02-16",
     "category": "noodles",
     "platingType": "overhead",
@@ -8533,7 +6800,7 @@
   {
     "id": "092",
     "slug": "tet-banchan-trio-composed-platter",
-    "orderIndex": 92,
+    "orderIndex": 76,
     "capturedDate": "2024-02-16",
     "category": "platters",
     "platingType": "overhead",
@@ -8604,7 +6871,7 @@
   {
     "id": "093",
     "slug": "tet-banquet-vertical-composed-platter",
-    "orderIndex": 93,
+    "orderIndex": 77,
     "capturedDate": "2024-02-16",
     "category": "platters",
     "platingType": "overhead",
@@ -8636,18 +6903,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/093/editorial/DSCF9653.webp",
         "fileCode": "DSCF9653"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/093/editorial/DSCF9652.webp",
-        "fileCode": "DSCF9652"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/093/editorial/DSCF9654.webp",
-        "fileCode": "DSCF9654"
       }
     ],
     "culinaryNote": {
@@ -8685,341 +6940,9 @@
     ]
   },
   {
-    "id": "094",
-    "slug": "roasted-root-mushroom",
-    "orderIndex": 94,
-    "capturedDate": "2024-02-17",
-    "category": "platters",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Roasted Root & Mushroom",
-      "vi": "Roasted root (thực vật) & Nấm tươi theo mùa",
-      "ko": "Roasted root (식물성) · 제철 버섯"
-    },
-    "italicKeyword": {
-      "en": "Mushroom",
-      "vi": "Nấm tươi theo mùa",
-      "ko": "제철 버섯"
-    },
-    "telemetry": {
-      "kcal": 400,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/094/editorial/DSCF9679.webp",
-        "fileCode": "DSCF9679"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing roasted root, mushroom. Journal note from @new_normal_vegan_lala: \"Sau Tết ăn gì. Nấm đông cô trưng tương, kỷ tử và gừng. Canh khổ qua nhồi nấm rơm, nấm đông cô, nấm mèo, tàu hũ. Chả tàu hũ ky kho nghệ. Nem chua vỏ bưởi chay ; quả mắc mật ; kim chi. #tet #veganlunarnewyear #vegan #chay #vietnamesevegan\"",
-      "vi": "Sau Tết ăn gì. Nấm đông cô trưng tương, kỷ tử và gừng. Canh khổ qua nhồi nấm rơm, nấm đông cô, nấm mèo, tàu hũ. Chả tàu hũ ky kho nghệ. Nem chua vỏ bưởi chay ; quả mắc mật ; kim chi. #tet #veganlunarnewyear #vegan #chay #vietnamesevegan",
-      "ko": "Roasted root (식물성), 제철 버섯 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Roasted Root",
-          "vi": "Roasted root (thực vật)",
-          "ko": "Roasted root (식물성)"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Mushroom",
-          "vi": "Nấm tươi theo mùa",
-          "ko": "제철 버섯"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep roasted root along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch roasted root (thực vật) cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "Roasted root (식물성)와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "095",
-    "slug": "toasted-nut-herb-salad",
-    "orderIndex": 95,
-    "capturedDate": "2024-02-17",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Toasted Nut & Herb Salad",
-      "vi": "Toasted nut (thực vật) & Rau trộn vườn",
-      "ko": "Toasted nut (식물성) · 정원 샐러드"
-    },
-    "italicKeyword": {
-      "en": "Herb Salad",
-      "vi": "Rau trộn vườn",
-      "ko": "정원 샐러드"
-    },
-    "telemetry": {
-      "kcal": 380,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/095/editorial/DSCF9680.webp",
-        "fileCode": "DSCF9680"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing toasted nut, herb salad. Journal note from @new_normal_vegan_lala: \"My Saturday brunch with the rice bran milk (you have to roast the rice bran before dissolve in warm water - my teacher’s recipe.) Garden salad with passion fruit sauce. Sauté shiitake mushrooms with little salt and olive oil. (thanks my…\"",
-      "vi": "My Saturday brunch with the rice bran milk (you have to roast the rice bran before dissolve in warm water - my teacher’s recipe.) Garden salad with passion fruit sauce. Sauté shiitake mushrooms with little salt and olive oil. (thanks my…",
-      "ko": "Toasted nut (식물성), 정원 샐러드 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Toasted Nut",
-          "vi": "Toasted nut (thực vật)",
-          "ko": "Toasted nut (식물성)"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Herb Salad",
-          "vi": "Rau trộn vườn",
-          "ko": "정원 샐러드"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep toasted nut along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch toasted nut (thực vật) cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "Toasted nut (식물성)와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "096",
-    "slug": "chili-herb-cucumber-passionfruit",
-    "orderIndex": 96,
-    "capturedDate": "2024-02-17",
-    "category": "platters",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Chili Herb Cucumber & Passionfruit",
-      "vi": "Dưa leo giòn & Passionfruit (thực vật)",
-      "ko": "아삭한 오이 · Passionfruit (식물성)"
-    },
-    "italicKeyword": {
-      "en": "Passionfruit",
-      "vi": "Passionfruit (thực vật)",
-      "ko": "Passionfruit (식물성)"
-    },
-    "telemetry": {
-      "kcal": 355,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/096/editorial/DSCF9681.webp",
-        "fileCode": "DSCF9681"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/096/editorial/DSCF9684.webp",
-        "fileCode": "DSCF9684"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing chili herb cucumber, passionfruit. Journal note from @new_normal_vegan_lala: \"Sau Tết ăn gì. Nấm đông cô trưng tương, kỷ tử và gừng. Canh khổ qua nhồi nấm rơm, nấm đông cô, nấm mèo, tàu hũ. Chả tàu hũ ky kho nghệ. Nem chua vỏ bưởi chay ; quả mắc mật ; kim chi. #tet #veganlunarnewyear #vegan #chay #vietnamesevegan\"",
-      "vi": "Sau Tết ăn gì. Nấm đông cô trưng tương, kỷ tử và gừng. Canh khổ qua nhồi nấm rơm, nấm đông cô, nấm mèo, tàu hũ. Chả tàu hũ ky kho nghệ. Nem chua vỏ bưởi chay ; quả mắc mật ; kim chi. #tet #veganlunarnewyear #vegan #chay #vietnamesevegan",
-      "ko": "아삭한 오이, Passionfruit (식물성) 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Chili Herb Cucumber",
-          "vi": "Dưa leo giòn",
-          "ko": "아삭한 오이"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Passionfruit",
-          "vi": "Passionfruit (thực vật)",
-          "ko": "Passionfruit (식물성)"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep chili herb cucumber along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch dưa leo giòn cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "아삭한 오이와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "097",
-    "slug": "purple-rice-crispy-mushroom",
-    "orderIndex": 97,
-    "capturedDate": "2024-02-18",
-    "category": "platters",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Purple Rice & Crispy Mushroom",
-      "vi": "Cơm gạo lứt tím & Nấm tươi theo mùa",
-      "ko": "흑미밥 · 제철 버섯"
-    },
-    "italicKeyword": {
-      "en": "Crispy Mushroom",
-      "vi": "Nấm tươi theo mùa",
-      "ko": "제철 버섯"
-    },
-    "telemetry": {
-      "kcal": 370,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/097/editorial/DSCF9888.webp",
-        "fileCode": "DSCF9888"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/097/editorial/DSCF9873.webp",
-        "fileCode": "DSCF9873"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Archive study pairing purple rice, crispy mushroom. Journal note from @new_normal_vegan_lala: \"My Saturday brunch with the rice bran milk (you have to roast the rice bran before dissolve in warm water - my teacher’s recipe.) Garden salad with passion fruit sauce. Sauté shiitake mushrooms with little salt and olive oil. (thanks my…\"",
-      "vi": "My Saturday brunch with the rice bran milk (you have to roast the rice bran before dissolve in warm water - my teacher’s recipe.) Garden salad with passion fruit sauce. Sauté shiitake mushrooms with little salt and olive oil. (thanks my…",
-      "ko": "흑미밥, 제철 버섯 조합의 계절 식물성 기록."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Purple Rice",
-          "vi": "Cơm gạo lứt tím",
-          "ko": "흑미밥"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Crispy Mushroom",
-          "vi": "Nấm tươi theo mùa",
-          "ko": "제철 버섯"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep purple rice along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch cơm gạo lứt tím cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "흑미밥와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "098",
     "slug": "golden-oyster-mushroom-noodle-soup-noodle-study",
-    "orderIndex": 98,
+    "orderIndex": 78,
     "capturedDate": "2024-04-04",
     "category": "noodles",
     "platingType": "overhead",
@@ -9063,12 +6986,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/098/editorial/DSCF3132.webp",
         "fileCode": "DSCF3132"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/098/editorial/DSCF3133.webp",
-        "fileCode": "DSCF3133"
       }
     ],
     "culinaryNote": {
@@ -9108,7 +7025,7 @@
   {
     "id": "099",
     "slug": "butterfly-pea-rice-lotus-root",
-    "orderIndex": 99,
+    "orderIndex": 79,
     "capturedDate": "2024-04-11",
     "category": "platters",
     "platingType": "overhead",
@@ -9137,12 +7054,6 @@
     "angles": [
       {
         "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/099/editorial/DSCF3226-3.webp",
-        "fileCode": "DSCF3226-3"
-      },
-      {
-        "angleIndex": 2,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/099/editorial/DSCF3225-2.webp",
         "fileCode": "DSCF3225-2"
@@ -9194,7 +7105,7 @@
   {
     "id": "100",
     "slug": "rainbow-garden-noodle-noodle-study",
-    "orderIndex": 100,
+    "orderIndex": 80,
     "capturedDate": "2024-04-26",
     "category": "noodles",
     "platingType": "overhead",
@@ -9226,24 +7137,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/100/editorial/DSCF3443.webp",
         "fileCode": "DSCF3443"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/100/editorial/DSCF3466.webp",
-        "fileCode": "DSCF3466"
-      },
-      {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/100/editorial/DSCF3474.webp",
-        "fileCode": "DSCF3474"
-      },
-      {
-        "angleIndex": 4,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/100/editorial/DSCF3479.webp",
-        "fileCode": "DSCF3479"
       }
     ],
     "culinaryNote": {
@@ -9283,7 +7176,7 @@
   {
     "id": "101",
     "slug": "vegan-char-siu-mushroom-noodle-soup-noodle-study",
-    "orderIndex": 101,
+    "orderIndex": 81,
     "capturedDate": "2024-06-27",
     "category": "noodles",
     "platingType": "overhead",
@@ -9396,7 +7289,7 @@
   {
     "id": "102",
     "slug": "red-broth-char-siu-noodle-soup-noodle-study",
-    "orderIndex": 102,
+    "orderIndex": 82,
     "capturedDate": "2024-06-27",
     "category": "noodles",
     "platingType": "overhead",
@@ -9497,7 +7390,7 @@
   {
     "id": "103",
     "slug": "dark-sesame-lotus-root-soba-noodle-study",
-    "orderIndex": 103,
+    "orderIndex": 83,
     "capturedDate": "2024-06-27",
     "category": "noodles",
     "platingType": "overhead",
@@ -9598,7 +7491,7 @@
   {
     "id": "104",
     "slug": "tomato-broth-tofu-herb-noodle-soup",
-    "orderIndex": 104,
+    "orderIndex": 84,
     "capturedDate": "2024-06-27",
     "category": "noodles",
     "platingType": "overhead",
@@ -9639,12 +7532,6 @@
       },
       {
         "angleIndex": 3,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/104/editorial/DSCF5593.webp",
-        "fileCode": "DSCF5593"
-      },
-      {
-        "angleIndex": 4,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/104/editorial/DSCF5594.webp",
         "fileCode": "DSCF5594"
@@ -9696,7 +7583,7 @@
   {
     "id": "105",
     "slug": "crispy-turmeric-vegan-banh-xeo-composed-platter",
-    "orderIndex": 105,
+    "orderIndex": 85,
     "capturedDate": "2024-06-27",
     "category": "platters",
     "platingType": "overhead",
@@ -9728,12 +7615,6 @@
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/105/editorial/DSCF5627.webp",
         "fileCode": "DSCF5627"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/105/editorial/DSCF5636.webp",
-        "fileCode": "DSCF5636"
       }
     ],
     "culinaryNote": {
@@ -9771,1076 +7652,9 @@
     ]
   },
   {
-    "id": "106",
-    "slug": "stir-fried-noodles-red-bell-pepper",
-    "orderIndex": 106,
-    "capturedDate": "2025-09-26",
-    "category": "noodles",
-    "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Stir-Fried Noodles & Red Bell Pepper",
-      "vi": "Mì tươi & Ớt chuông",
-      "ko": "생면 · 파프리카"
-    },
-    "italicKeyword": {
-      "en": "Red Bell Pepper",
-      "vi": "Ớt chuông",
-      "ko": "파프리카"
-    },
-    "telemetry": {
-      "kcal": 425,
-      "prepMinutes": 15,
-      "cookMinutes": 20,
-      "tempCelsius": 78,
-      "tags": [
-        "noodles",
-        "plant-based",
-        "aromatic"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/106/editorial/_DSF5665.webp",
-        "fileCode": "_DSF5665"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/106/editorial/_DSF5663.webp",
-        "fileCode": "_DSF5663"
-      },
-      {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/106/editorial/_DSF5664.webp",
-        "fileCode": "_DSF5664"
-      },
-      {
-        "angleIndex": 4,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/106/editorial/_DSF5669.webp",
-        "fileCode": "_DSF5669"
-      },
-      {
-        "angleIndex": 5,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/106/editorial/_DSF5670.webp",
-        "fileCode": "_DSF5670"
-      },
-      {
-        "angleIndex": 6,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/106/editorial/_DSF5671.webp",
-        "fileCode": "_DSF5671"
-      },
-      {
-        "angleIndex": 7,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/106/editorial/_DSF5672.webp",
-        "fileCode": "_DSF5672"
-      },
-      {
-        "angleIndex": 8,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/106/editorial/_DSF5673.webp",
-        "fileCode": "_DSF5673"
-      },
-      {
-        "angleIndex": 9,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/106/editorial/_DSF5674.webp",
-        "fileCode": "_DSF5674"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring stir-fried noodles, red bell pepper, green beans, thai basil, lemon, sesame seeds, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp mì tươi, ớt chuông, đậu hạt, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "생면, 파프리카, 콩류 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Stir-Fried Noodles",
-          "vi": "Mì tươi",
-          "ko": "생면"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Red Bell Pepper",
-          "vi": "Ớt chuông",
-          "ko": "파프리카"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Green Beans",
-          "vi": "Đậu hạt",
-          "ko": "콩류"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Thai Basil",
-          "vi": "Thai basil (thực vật)",
-          "ko": "Thai basil (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Lemon",
-          "vi": "Chanh vàng",
-          "ko": "레몬"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Sesame Seeds",
-          "vi": "Mè rang",
-          "ko": "볶은 참깨"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep stir-fried noodles along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch mì tươi cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "생면와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced noodle study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "107",
-    "slug": "avocado-thai-basil",
-    "orderIndex": 107,
-    "capturedDate": "2025-09-26",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Avocado & Thai Basil",
-      "vi": "Quả bơ chín & Thai basil (thực vật)",
-      "ko": "숙성 아보카도 · Thai basil (식물성)"
-    },
-    "italicKeyword": {
-      "en": "Thai Basil",
-      "vi": "Thai basil (thực vật)",
-      "ko": "Thai basil (식물성)"
-    },
-    "telemetry": {
-      "kcal": 410,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/107/editorial/_DSF5682.webp",
-        "fileCode": "_DSF5682"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/107/editorial/_DSF5680.webp",
-        "fileCode": "_DSF5680"
-      },
-      {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/107/editorial/_DSF5681.webp",
-        "fileCode": "_DSF5681"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/107/editorial/_DSF5683.webp",
-        "fileCode": "_DSF5683"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring avocado, thai basil, cashews, almonds, dark greens, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp quả bơ chín, thai basil (thực vật), cashews (thực vật), giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "숙성 아보카도, Thai basil (식물성), Cashews (식물성) 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Avocado",
-          "vi": "Quả bơ chín",
-          "ko": "숙성 아보카도"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Thai Basil",
-          "vi": "Thai basil (thực vật)",
-          "ko": "Thai basil (식물성)"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Cashews",
-          "vi": "Cashews (thực vật)",
-          "ko": "Cashews (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Almonds",
-          "vi": "Almonds (thực vật)",
-          "ko": "Almonds (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Dark Greens",
-          "vi": "Dark greens (thực vật)",
-          "ko": "Dark greens (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep avocado along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch quả bơ chín cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "숙성 아보카도와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "108",
-    "slug": "white-rice-black-sesame",
-    "orderIndex": 108,
-    "capturedDate": "2025-09-28",
-    "category": "platters",
-    "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "White Rice & Black Sesame",
-      "vi": "Cơm hạt dẻo & Mè rang",
-      "ko": "따뜻한 밥 · 볶은 참깨"
-    },
-    "italicKeyword": {
-      "en": "Black Sesame",
-      "vi": "Mè rang",
-      "ko": "볶은 참깨"
-    },
-    "telemetry": {
-      "kcal": 385,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/108/editorial/_DSF5702.webp",
-        "fileCode": "_DSF5702"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/108/editorial/_DSF5686.webp",
-        "fileCode": "_DSF5686"
-      },
-      {
-        "angleIndex": 3,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/108/editorial/_DSF5687.webp",
-        "fileCode": "_DSF5687"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/108/editorial/_DSF5688.webp",
-        "fileCode": "_DSF5688"
-      },
-      {
-        "angleIndex": 5,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/108/editorial/_DSF5694.webp",
-        "fileCode": "_DSF5694"
-      },
-      {
-        "angleIndex": 6,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/108/editorial/_DSF5698.webp",
-        "fileCode": "_DSF5698"
-      },
-      {
-        "angleIndex": 7,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/108/editorial/_DSF5699.webp",
-        "fileCode": "_DSF5699"
-      },
-      {
-        "angleIndex": 8,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/108/editorial/_DSF5700.webp",
-        "fileCode": "_DSF5700"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring white rice, black sesame, wakame seaweed soup, braised tofu, chayote, thai basil, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp cơm hạt dẻo, mè rang, rong biển, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "따뜻한 밥, 볶은 참깨, 김과 해초 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "White Rice",
-          "vi": "Cơm hạt dẻo",
-          "ko": "따뜻한 밥"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Black Sesame",
-          "vi": "Mè rang",
-          "ko": "볶은 참깨"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Wakame Seaweed Soup",
-          "vi": "Rong biển",
-          "ko": "김과 해초"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Braised Tofu",
-          "vi": "Đậu hũ non",
-          "ko": "연두부"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Chayote",
-          "vi": "Chayote (thực vật)",
-          "ko": "Chayote (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Thai Basil",
-          "vi": "Thai basil (thực vật)",
-          "ko": "Thai basil (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep white rice along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch cơm hạt dẻo cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "따뜻한 밥와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "109",
-    "slug": "noodles-carrot-flower",
-    "orderIndex": 109,
-    "capturedDate": "2025-10-06",
-    "category": "noodles",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Noodles & Carrot Flower",
-      "vi": "Mì tươi & Cà rốt",
-      "ko": "생면 · 당근"
-    },
-    "italicKeyword": {
-      "en": "Carrot Flower",
-      "vi": "Cà rốt",
-      "ko": "당근"
-    },
-    "telemetry": {
-      "kcal": 470,
-      "prepMinutes": 15,
-      "cookMinutes": 20,
-      "tempCelsius": 78,
-      "tags": [
-        "noodles",
-        "plant-based",
-        "aromatic"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/109/editorial/_DSF5941.webp",
-        "fileCode": "_DSF5941"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/109/editorial/_DSF5933.webp",
-        "fileCode": "_DSF5933"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/109/editorial/_DSF5934.webp",
-        "fileCode": "_DSF5934"
-      },
-      {
-        "angleIndex": 4,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/109/editorial/_DSF5937.webp",
-        "fileCode": "_DSF5937"
-      },
-      {
-        "angleIndex": 5,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/109/editorial/_DSF5938.webp",
-        "fileCode": "_DSF5938"
-      },
-      {
-        "angleIndex": 6,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/109/editorial/_DSF5940.webp",
-        "fileCode": "_DSF5940"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring noodles, carrot flower, mushrooms, tofu, peanuts, thai basil, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp mì tươi, cà rốt, nấm tươi theo mùa, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "생면, 당근, 제철 버섯 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Noodles",
-          "vi": "Mì tươi",
-          "ko": "생면"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Carrot Flower",
-          "vi": "Cà rốt",
-          "ko": "당근"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Mushrooms",
-          "vi": "Nấm tươi theo mùa",
-          "ko": "제철 버섯"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Tofu",
-          "vi": "Đậu hũ non",
-          "ko": "연두부"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Peanuts",
-          "vi": "Đậu phộng rang",
-          "ko": "볶은 땅콩"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Thai Basil",
-          "vi": "Thai basil (thực vật)",
-          "ko": "Thai basil (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep noodles along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch mì tươi cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "생면와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced noodle study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "110",
-    "slug": "turmeric-rice-black-sesame",
-    "orderIndex": 110,
-    "capturedDate": "2025-11-12",
-    "category": "platters",
-    "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Turmeric Rice & Black Sesame",
-      "vi": "Cơm hạt dẻo & Mè rang",
-      "ko": "따뜻한 밥 · 볶은 참깨"
-    },
-    "italicKeyword": {
-      "en": "Black Sesame",
-      "vi": "Mè rang",
-      "ko": "볶은 참깨"
-    },
-    "telemetry": {
-      "kcal": 340,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6510.webp",
-        "fileCode": "DSCF6510"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6499.webp",
-        "fileCode": "DSCF6499"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6500.webp",
-        "fileCode": "DSCF6500"
-      },
-      {
-        "angleIndex": 4,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6501.webp",
-        "fileCode": "DSCF6501"
-      },
-      {
-        "angleIndex": 5,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6502.webp",
-        "fileCode": "DSCF6502"
-      },
-      {
-        "angleIndex": 6,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6503.webp",
-        "fileCode": "DSCF6503"
-      },
-      {
-        "angleIndex": 7,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6504.webp",
-        "fileCode": "DSCF6504"
-      },
-      {
-        "angleIndex": 8,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6506.webp",
-        "fileCode": "DSCF6506"
-      },
-      {
-        "angleIndex": 9,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6507.webp",
-        "fileCode": "DSCF6507"
-      },
-      {
-        "angleIndex": 10,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/110/editorial/DSCF6509.webp",
-        "fileCode": "DSCF6509"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring turmeric rice, black sesame, braised tofu, shimeji mushrooms, cabbage slaw, leafy greens, soybeans, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp cơm hạt dẻo, mè rang, đậu hũ non, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "따뜻한 밥, 볶은 참깨, 연두부 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Turmeric Rice",
-          "vi": "Cơm hạt dẻo",
-          "ko": "따뜻한 밥"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Black Sesame",
-          "vi": "Mè rang",
-          "ko": "볶은 참깨"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Braised Tofu",
-          "vi": "Đậu hũ non",
-          "ko": "연두부"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Shimeji Mushrooms",
-          "vi": "Nấm tươi theo mùa",
-          "ko": "제철 버섯"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Cabbage Slaw",
-          "vi": "Bắp cải",
-          "ko": "양배추"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Leafy Greens",
-          "vi": "Leafy greens (thực vật)",
-          "ko": "Leafy greens (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Soybeans",
-          "vi": "Đậu hạt",
-          "ko": "콩류"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep turmeric rice along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch cơm hạt dẻo cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "따뜻한 밥와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "111",
-    "slug": "pumpkin-potato",
-    "orderIndex": 111,
-    "capturedDate": "2025-11-13",
-    "category": "platters",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Pumpkin & Potato",
-      "vi": "Bí đỏ & Potato (thực vật)",
-      "ko": "단호박 · Potato (식물성)"
-    },
-    "italicKeyword": {
-      "en": "Potato",
-      "vi": "Potato (thực vật)",
-      "ko": "Potato (식물성)"
-    },
-    "telemetry": {
-      "kcal": 355,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/111/editorial/DSCF6515.webp",
-        "fileCode": "DSCF6515"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/111/editorial/DSCF6516.webp",
-        "fileCode": "DSCF6516"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/111/editorial/DSCF6517.webp",
-        "fileCode": "DSCF6517"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/111/editorial/DSCF6527.webp",
-        "fileCode": "DSCF6527"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring pumpkin, potato, black sesame, baked pastry, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp bí đỏ, potato (thực vật), mè rang, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "단호박, Potato (식물성), 볶은 참깨 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Pumpkin",
-          "vi": "Bí đỏ",
-          "ko": "단호박"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Potato",
-          "vi": "Potato (thực vật)",
-          "ko": "Potato (식물성)"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Black Sesame",
-          "vi": "Mè rang",
-          "ko": "볶은 참깨"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Baked Pastry",
-          "vi": "Baked pastry (thực vật)",
-          "ko": "Baked pastry (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep pumpkin along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch bí đỏ cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "단호박와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "112",
-    "slug": "white-rice-lotus-root",
-    "orderIndex": 112,
-    "capturedDate": "2025-11-13",
-    "category": "platters",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "White Rice & Lotus Root",
-      "vi": "Cơm hạt dẻo & Củ sen",
-      "ko": "따뜻한 밥 · 연근"
-    },
-    "italicKeyword": {
-      "en": "Lotus Root",
-      "vi": "Củ sen",
-      "ko": "연근"
-    },
-    "telemetry": {
-      "kcal": 370,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6529.webp",
-        "fileCode": "DSCF6529"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6528.webp",
-        "fileCode": "DSCF6528"
-      },
-      {
-        "angleIndex": 3,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6530.webp",
-        "fileCode": "DSCF6530"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6531.webp",
-        "fileCode": "DSCF6531"
-      },
-      {
-        "angleIndex": 5,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6532.webp",
-        "fileCode": "DSCF6532"
-      },
-      {
-        "angleIndex": 6,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6533.webp",
-        "fileCode": "DSCF6533"
-      },
-      {
-        "angleIndex": 7,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6534.webp",
-        "fileCode": "DSCF6534"
-      },
-      {
-        "angleIndex": 8,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6535.webp",
-        "fileCode": "DSCF6535"
-      },
-      {
-        "angleIndex": 9,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6536.webp",
-        "fileCode": "DSCF6536"
-      },
-      {
-        "angleIndex": 10,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/112/editorial/DSCF6561.webp",
-        "fileCode": "DSCF6561"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring white rice, lotus root, tofu, green beans, pickled radish, olives, black sesame, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp cơm hạt dẻo, củ sen, đậu hũ non, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "따뜻한 밥, 연근, 연두부 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "White Rice",
-          "vi": "Cơm hạt dẻo",
-          "ko": "따뜻한 밥"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Lotus Root",
-          "vi": "Củ sen",
-          "ko": "연근"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Tofu",
-          "vi": "Đậu hũ non",
-          "ko": "연두부"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Green Beans",
-          "vi": "Đậu hạt",
-          "ko": "콩류"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Pickled Radish",
-          "vi": "Củ cải trắng",
-          "ko": "무"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Olives",
-          "vi": "Olives (thực vật)",
-          "ko": "Olives (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Black Sesame",
-          "vi": "Mè rang",
-          "ko": "볶은 참깨"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep white rice along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch cơm hạt dẻo cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "따뜻한 밥와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "113",
     "slug": "turmeric-cake-okra",
-    "orderIndex": 113,
+    "orderIndex": 86,
     "capturedDate": "2025-11-13",
     "category": "platters",
     "platingType": "overhead",
@@ -10870,26 +7684,8 @@
       {
         "angleIndex": 1,
         "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/113/editorial/DSCF6554.webp",
-        "fileCode": "DSCF6554"
-      },
-      {
-        "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/113/editorial/DSCF6548.webp",
-        "fileCode": "DSCF6548"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/113/editorial/DSCF6550.webp",
         "fileCode": "DSCF6550"
-      },
-      {
-        "angleIndex": 4,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/113/editorial/DSCF6557.webp",
-        "fileCode": "DSCF6557"
       }
     ],
     "culinaryNote": {
@@ -10963,152 +7759,9 @@
     ]
   },
   {
-    "id": "114",
-    "slug": "white-rice-mushroom-soup",
-    "orderIndex": 114,
-    "capturedDate": "2025-11-15",
-    "category": "platters",
-    "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "White Rice & Mushroom Soup",
-      "vi": "Cơm hạt dẻo & Nấm tươi theo mùa",
-      "ko": "따뜻한 밥 · 제철 버섯"
-    },
-    "italicKeyword": {
-      "en": "Mushroom Soup",
-      "vi": "Nấm tươi theo mùa",
-      "ko": "제철 버섯"
-    },
-    "telemetry": {
-      "kcal": 400,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/114/editorial/DSCF6562.webp",
-        "fileCode": "DSCF6562"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/114/editorial/DSCF6563.webp",
-        "fileCode": "DSCF6563"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/114/editorial/DSCF6564.webp",
-        "fileCode": "DSCF6564"
-      },
-      {
-        "angleIndex": 4,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/114/editorial/DSCF6567.webp",
-        "fileCode": "DSCF6567"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring white rice, mushroom soup, seaweed, lotus root, tofu, pickled radish, soybeans, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp cơm hạt dẻo, nấm tươi theo mùa, rong biển, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "따뜻한 밥, 제철 버섯, 김과 해초 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "White Rice",
-          "vi": "Cơm hạt dẻo",
-          "ko": "따뜻한 밥"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Mushroom Soup",
-          "vi": "Nấm tươi theo mùa",
-          "ko": "제철 버섯"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Seaweed",
-          "vi": "Rong biển",
-          "ko": "김과 해초"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Lotus Root",
-          "vi": "Củ sen",
-          "ko": "연근"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Tofu",
-          "vi": "Đậu hũ non",
-          "ko": "연두부"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Pickled Radish",
-          "vi": "Củ cải trắng",
-          "ko": "무"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Soybeans",
-          "vi": "Đậu hạt",
-          "ko": "콩류"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep white rice along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch cơm hạt dẻo cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "따뜻한 밥와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "115",
     "slug": "purple-noodles-mushrooms",
-    "orderIndex": 115,
+    "orderIndex": 87,
     "capturedDate": "2025-11-19",
     "category": "noodles",
     "platingType": "low_angle",
@@ -11137,42 +7790,12 @@
     "angles": [
       {
         "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/115/editorial/DSCF6596.webp",
-        "fileCode": "DSCF6596"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/115/editorial/DSCF6594.webp",
-        "fileCode": "DSCF6594"
-      },
-      {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/115/editorial/DSCF6597.webp",
-        "fileCode": "DSCF6597"
-      },
-      {
-        "angleIndex": 4,
         "type": "overhead",
         "posterUrl": "https://img.thuyvux.site/dishes/115/editorial/DSCF6599.webp",
         "fileCode": "DSCF6599"
       },
       {
-        "angleIndex": 5,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/115/editorial/DSCF6600.webp",
-        "fileCode": "DSCF6600"
-      },
-      {
-        "angleIndex": 6,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/115/editorial/DSCF6603.webp",
-        "fileCode": "DSCF6603"
-      },
-      {
-        "angleIndex": 7,
+        "angleIndex": 2,
         "type": "angle_45",
         "posterUrl": "https://img.thuyvux.site/dishes/115/editorial/DSCF6604.webp",
         "fileCode": "DSCF6604"
@@ -11267,581 +7890,9 @@
     ]
   },
   {
-    "id": "116",
-    "slug": "leafy-greens-apple",
-    "orderIndex": 116,
-    "capturedDate": "2025-11-23",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Leafy Greens & Apple",
-      "vi": "Leafy greens (thực vật) & Táo giòn",
-      "ko": "Leafy greens (식물성) · 사과"
-    },
-    "italicKeyword": {
-      "en": "Apple",
-      "vi": "Táo giòn",
-      "ko": "사과"
-    },
-    "telemetry": {
-      "kcal": 395,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/116/editorial/DSCF6610.webp",
-        "fileCode": "DSCF6610"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/116/editorial/DSCF6605.webp",
-        "fileCode": "DSCF6605"
-      },
-      {
-        "angleIndex": 3,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/116/editorial/DSCF6606.webp",
-        "fileCode": "DSCF6606"
-      },
-      {
-        "angleIndex": 4,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/116/editorial/DSCF6607.webp",
-        "fileCode": "DSCF6607"
-      },
-      {
-        "angleIndex": 5,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/116/editorial/DSCF6608.webp",
-        "fileCode": "DSCF6608"
-      },
-      {
-        "angleIndex": 6,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/116/editorial/DSCF6609.webp",
-        "fileCode": "DSCF6609"
-      },
-      {
-        "angleIndex": 7,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/116/editorial/DSCF6611.webp",
-        "fileCode": "DSCF6611"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring leafy greens, apple, avocado, parsley, pine nuts, herb dressing, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp leafy greens (thực vật), táo giòn, quả bơ chín, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "Leafy greens (식물성), 사과, 숙성 아보카도 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Leafy Greens",
-          "vi": "Leafy greens (thực vật)",
-          "ko": "Leafy greens (식물성)"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Apple",
-          "vi": "Táo giòn",
-          "ko": "사과"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Avocado",
-          "vi": "Quả bơ chín",
-          "ko": "숙성 아보카도"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Parsley",
-          "vi": "Parsley (thực vật)",
-          "ko": "Parsley (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Pine Nuts",
-          "vi": "Hạt dinh dưỡng",
-          "ko": "견과류"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Herb Dressing",
-          "vi": "Herb dressing (thực vật)",
-          "ko": "Herb dressing (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep leafy greens along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch leafy greens (thực vật) cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "Leafy greens (식물성)와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "117",
-    "slug": "white-rice-pumpkin",
-    "orderIndex": 117,
-    "capturedDate": "2025-11-27",
-    "category": "platters",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "White Rice & Pumpkin",
-      "vi": "Cơm hạt dẻo & Bí đỏ",
-      "ko": "따뜻한 밥 · 단호박"
-    },
-    "italicKeyword": {
-      "en": "Pumpkin",
-      "vi": "Bí đỏ",
-      "ko": "단호박"
-    },
-    "telemetry": {
-      "kcal": 370,
-      "prepMinutes": 20,
-      "cookMinutes": 22,
-      "tempCelsius": 42,
-      "tags": [
-        "platter",
-        "plant-based",
-        "composed"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/117/editorial/DSCF6641.webp",
-        "fileCode": "DSCF6641"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/117/editorial/DSCF6640.webp",
-        "fileCode": "DSCF6640"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring white rice, pumpkin, chickpeas, braised greens, pickled radish, thai basil, black sesame, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp cơm hạt dẻo, bí đỏ, chickpeas (thực vật), giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "따뜻한 밥, 단호박, Chickpeas (식물성) 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "White Rice",
-          "vi": "Cơm hạt dẻo",
-          "ko": "따뜻한 밥"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Pumpkin",
-          "vi": "Bí đỏ",
-          "ko": "단호박"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Chickpeas",
-          "vi": "Chickpeas (thực vật)",
-          "ko": "Chickpeas (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Braised Greens",
-          "vi": "Braised greens (thực vật)",
-          "ko": "Braised greens (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Pickled Radish",
-          "vi": "Củ cải trắng",
-          "ko": "무"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Thai Basil",
-          "vi": "Thai basil (thực vật)",
-          "ko": "Thai basil (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Black Sesame",
-          "vi": "Mè rang",
-          "ko": "볶은 참깨"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep white rice along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch cơm hạt dẻo cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "따뜻한 밥와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced platter study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "118",
-    "slug": "leafy-greens-avocado",
-    "orderIndex": 118,
-    "capturedDate": "2025-12-16",
-    "category": "bowls",
-    "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Leafy Greens & Avocado",
-      "vi": "Leafy greens (thực vật) & Quả bơ chín",
-      "ko": "Leafy greens (식물성) · 숙성 아보카도"
-    },
-    "italicKeyword": {
-      "en": "Avocado",
-      "vi": "Quả bơ chín",
-      "ko": "숙성 아보카도"
-    },
-    "telemetry": {
-      "kcal": 425,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/_DSF6710.webp",
-        "fileCode": "_DSF6710"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/_DSF6709.webp",
-        "fileCode": "_DSF6709"
-      },
-      {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/_DSF6711.webp",
-        "fileCode": "_DSF6711"
-      },
-      {
-        "angleIndex": 4,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/DSCF6712.webp",
-        "fileCode": "DSCF6712"
-      },
-      {
-        "angleIndex": 5,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/DSCF6713.webp",
-        "fileCode": "DSCF6713"
-      },
-      {
-        "angleIndex": 6,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/DSCF6714.webp",
-        "fileCode": "DSCF6714"
-      },
-      {
-        "angleIndex": 7,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/DSCF6715.webp",
-        "fileCode": "DSCF6715"
-      },
-      {
-        "angleIndex": 8,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/DSCF6716.webp",
-        "fileCode": "DSCF6716"
-      },
-      {
-        "angleIndex": 9,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/DSCF6717.webp",
-        "fileCode": "DSCF6717"
-      },
-      {
-        "angleIndex": 10,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/118/editorial/DSCF6718.webp",
-        "fileCode": "DSCF6718"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring leafy greens, avocado, apple, thai basil, parsley, pine nuts, herb dressing, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp leafy greens (thực vật), quả bơ chín, táo giòn, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "Leafy greens (식물성), 숙성 아보카도, 사과 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Leafy Greens",
-          "vi": "Leafy greens (thực vật)",
-          "ko": "Leafy greens (식물성)"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Avocado",
-          "vi": "Quả bơ chín",
-          "ko": "숙성 아보카도"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Apple",
-          "vi": "Táo giòn",
-          "ko": "사과"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Thai Basil",
-          "vi": "Thai basil (thực vật)",
-          "ko": "Thai basil (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Parsley",
-          "vi": "Parsley (thực vật)",
-          "ko": "Parsley (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Pine Nuts",
-          "vi": "Hạt dinh dưỡng",
-          "ko": "견과류"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Herb Dressing",
-          "vi": "Herb dressing (thực vật)",
-          "ko": "Herb dressing (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep leafy greens along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch leafy greens (thực vật) cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "Leafy greens (식물성)와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
-    "id": "119",
-    "slug": "thai-basil-mandarin-orange",
-    "orderIndex": 119,
-    "capturedDate": "2025-12-30",
-    "category": "bowls",
-    "platingType": "overhead",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-    "title": {
-      "en": "Thai Basil & Mandarin Orange",
-      "vi": "Thai basil (thực vật) & Mandarin orange (thực vật)",
-      "ko": "Thai basil (식물성) · Mandarin orange (식물성)"
-    },
-    "italicKeyword": {
-      "en": "Mandarin Orange",
-      "vi": "Mandarin orange (thực vật)",
-      "ko": "Mandarin orange (식물성)"
-    },
-    "telemetry": {
-      "kcal": 440,
-      "prepMinutes": 18,
-      "cookMinutes": 25,
-      "tempCelsius": 68,
-      "tags": [
-        "bowl",
-        "plant-based",
-        "seasonal"
-      ]
-    },
-    "angles": [
-      {
-        "angleIndex": 1,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/119/editorial/DSCF6748.webp",
-        "fileCode": "DSCF6748"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/119/editorial/DSCF6745.webp",
-        "fileCode": "DSCF6745"
-      },
-      {
-        "angleIndex": 3,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/119/editorial/DSCF6749.webp",
-        "fileCode": "DSCF6749"
-      }
-    ],
-    "culinaryNote": {
-      "en": "Quiet seasonal study featuring thai basil, mandarin orange, cherry tomatoes, dark leafy greens, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp thai basil (thực vật), mandarin orange (thực vật), cà chua bi, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "Thai basil (식물성), Mandarin orange (식물성), 방울토마토 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
-    },
-    "ingredients": [
-      {
-        "name": {
-          "en": "Thai Basil",
-          "vi": "Thai basil (thực vật)",
-          "ko": "Thai basil (식물성)"
-        },
-        "baseQty": 120,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Mandarin Orange",
-          "vi": "Mandarin orange (thực vật)",
-          "ko": "Mandarin orange (식물성)"
-        },
-        "baseQty": 60,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Cherry Tomatoes",
-          "vi": "Cà chua bi",
-          "ko": "방울토마토"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Dark Leafy Greens",
-          "vi": "Dark leafy greens (thực vật)",
-          "ko": "Dark leafy greens (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      }
-    ],
-    "steps": [
-      {
-        "en": "Clean and prep thai basil along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch thai basil (thực vật) cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "Thai basil (식물성)와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
-      },
-      {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
-      },
-      {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced bowl study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
-      }
-    ]
-  },
-  {
     "id": "120",
     "slug": "soba-noodles-lotus-root",
-    "orderIndex": 120,
+    "orderIndex": 88,
     "capturedDate": "2026-04-04",
     "category": "noodles",
     "platingType": "low_angle",
@@ -11870,39 +7921,9 @@
     "angles": [
       {
         "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/120/editorial/DSCF6911.webp",
-        "fileCode": "DSCF6911"
-      },
-      {
-        "angleIndex": 2,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/120/editorial/DSCF6901.webp",
-        "fileCode": "DSCF6901"
-      },
-      {
-        "angleIndex": 3,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/120/editorial/DSCF6902.webp",
-        "fileCode": "DSCF6902"
-      },
-      {
-        "angleIndex": 4,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/120/editorial/DSCF6903.webp",
-        "fileCode": "DSCF6903"
-      },
-      {
-        "angleIndex": 5,
         "type": "macro",
         "posterUrl": "https://img.thuyvux.site/dishes/120/editorial/DSCF6908.webp",
         "fileCode": "DSCF6908"
-      },
-      {
-        "angleIndex": 6,
-        "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/120/editorial/DSCF6912.webp",
-        "fileCode": "DSCF6912"
       }
     ],
     "culinaryNote": {
@@ -11995,139 +8016,518 @@
   },
   {
     "id": "121",
-    "slug": "glass-noodles-tofu",
-    "orderIndex": 121,
-    "capturedDate": "2026-07-27",
+    "slug": "beetroot-spaghetti",
+    "orderIndex": 89,
+    "capturedDate": "2026-10-12",
+    "season": "autumn",
     "category": "noodles",
     "platingType": "low_angle",
-    "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
     "title": {
-      "en": "Glass Noodles & Tofu",
-      "vi": "Mì tươi & Đậu hũ non",
-      "ko": "생면 · 연두부"
-    },
-    "italicKeyword": {
-      "en": "Tofu",
-      "vi": "Đậu hũ non",
-      "ko": "연두부"
+      "en": "Beetroot Spaghetti & Toasted Walnuts",
+      "vi": "Mì Ý Củ Dền & Hạt Óc Chó Nướng",
+      "ko": "비트루트 스파게티와 구운 호두"
     },
     "telemetry": {
-      "kcal": 425,
+      "kcal": 410,
       "prepMinutes": 15,
       "cookMinutes": 20,
-      "tempCelsius": 78,
+      "tempCelsius": 72,
       "tags": [
-        "noodles",
-        "plant-based",
-        "aromatic"
+        "autumn",
+        "beetroot",
+        "walnut",
+        "pasta"
       ]
     },
     "angles": [
       {
         "angleIndex": 1,
-        "type": "angle_45",
-        "posterUrl": "https://img.thuyvux.site/dishes/121/editorial/DSCF7103.webp",
-        "fileCode": "DSCF7103"
+        "type": "overhead",
+        "posterUrl": "/images/dishes/beetroot-spaghetti/angle_01.webp",
+        "fileCode": "17956892840539689"
       },
       {
         "angleIndex": 2,
-        "type": "overhead",
-        "posterUrl": "https://img.thuyvux.site/dishes/121/editorial/DSCF7104.webp",
-        "fileCode": "DSCF7104"
+        "type": "angle_45",
+        "posterUrl": "/images/dishes/beetroot-spaghetti/angle_02.webp",
+        "fileCode": "17986736747029498"
       },
       {
         "angleIndex": 3,
         "type": "macro",
-        "posterUrl": "https://img.thuyvux.site/dishes/121/editorial/DSCF7105.webp",
-        "fileCode": "DSCF7105"
+        "posterUrl": "/images/dishes/beetroot-spaghetti/angle_03.webp",
+        "fileCode": "18174768676285889"
+      },
+      {
+        "angleIndex": 4,
+        "type": "angle_45",
+        "posterUrl": "/images/dishes/beetroot-spaghetti/angle_04.webp",
+        "fileCode": "18190310182265690"
       }
     ],
     "culinaryNote": {
-      "en": "Quiet seasonal study featuring glass noodles, tofu, peanuts, red bell pepper, seaweed, mint, black sesame, composed to balance natural texture, warmth, and clean botanical aroma without refined oils.",
-      "vi": "Nghiên cứu thực vật theo mùa kết hợp mì tươi, đậu hũ non, đậu phộng rang, giữ trọn kết cấu tự nhiên và hương thảo mộc thanh dịu.",
-      "ko": "생면, 연두부, 볶은 땅콩 본연의 식감과 은은한 향을 살린 계절 식물성 플레이팅."
+      "en": "Slow-roasted crimson beetroot blended velvety smooth wraps al dente spaghetti, brightened with lemon thyme, curly garden parsley, and warm toasted walnuts against matte black stoneware.",
+      "vi": "Củ dền đỏ nướng chậm xay mịn óng ả áo đều từng sợi mì Ý dai vừa, điểm lá xạ hương chanh, ngò tây xoăn tươi và hạt óc chó rang thơm trên đĩa gốm đen mờ.",
+      "ko": "천천히 구운 붉은 비트를 부드럽게 갈아 알 덴테 스파게티에 감고, 레몬 타임과 컬리 파슬리, 구운 호두를 곁들여 무광 흑유 접시에 담아냈습니다."
     },
     "ingredients": [
       {
         "name": {
-          "en": "Glass Noodles",
-          "vi": "Mì tươi",
-          "ko": "생면"
+          "en": "Durum wheat spaghetti",
+          "vi": "Mì Ý lúa mì cứng",
+          "ko": "듀럼밀 스파게티면"
         },
         "baseQty": 120,
         "unit": "g"
       },
       {
         "name": {
-          "en": "Tofu",
-          "vi": "Đậu hũ non",
-          "ko": "연두부"
+          "en": "Roasted beetroot",
+          "vi": "Củ dền đỏ nướng",
+          "ko": "구운 비트"
         },
-        "baseQty": 60,
+        "baseQty": 150,
         "unit": "g"
       },
       {
         "name": {
-          "en": "Peanuts",
-          "vi": "Đậu phộng rang",
-          "ko": "볶은 땅콩"
+          "en": "Toasted walnut halves",
+          "vi": "Hạt óc chó rang",
+          "ko": "구운 호두"
         },
         "baseQty": 25,
         "unit": "g"
       },
       {
         "name": {
-          "en": "Red Bell Pepper",
-          "vi": "Ớt chuông",
-          "ko": "파프리카"
+          "en": "Curly parsley & thyme",
+          "vi": "Ngò tây xoăn & xạ hương",
+          "ko": "컬리 파슬리와 타임"
         },
-        "baseQty": 25,
+        "baseQty": 10,
         "unit": "g"
       },
       {
         "name": {
-          "en": "Seaweed",
-          "vi": "Rong biển",
-          "ko": "김과 해초"
+          "en": "Extra-virgin olive oil",
+          "vi": "Dầu ô liu nguyên chất",
+          "ko": "엑스트라 버진 올리브유"
         },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Mint",
-          "vi": "Mint (thực vật)",
-          "ko": "Mint (식물성)"
-        },
-        "baseQty": 25,
-        "unit": "g"
-      },
-      {
-        "name": {
-          "en": "Black Sesame",
-          "vi": "Mè rang",
-          "ko": "볶은 참깨"
-        },
-        "baseQty": 25,
-        "unit": "g"
+        "baseQty": 15,
+        "unit": "ml"
       }
     ],
     "steps": [
       {
-        "en": "Clean and prep glass noodles along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
-        "vi": "Sơ chế sạch mì tươi cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-        "ko": "생면와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다."
+        "en": "Roast wrapped beetroot until tender; reserve two thin raw-cut medallions and blend the rest with olive oil and a splash of pasta water into a silk emulsion.",
+        "vi": "Nướng củ dền bọc kín đến khi mềm; giữ lại hai lát mỏng trang trí rồi xay nhuyễn phần còn lại với dầu ô liu và chút nước luộc mì.",
+        "ko": "비트를 부드럽게 굽고, 장식용 얇은 슬라이스 두 장을 남긴 뒤 올리브유와 면수를 더해 실크처럼 곱게 갈아줍니다."
       },
       {
-        "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
-        "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-        "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다."
+        "en": "Boil spaghetti until al dente, then toss gently off-heat in the warm beetroot emulsion until every strand glistens crimson.",
+        "vi": "Luộc mì vừa chín tới rồi đảo nhẹ ngoài lửa với sốt củ dền ấm cho đến khi sợi mì thấm đều sắc đỏ thẫm.",
+        "ko": "알 덴테로 삶은 스파게티를 불을 끈 상태에서 따뜻한 비트 소스에 부드럽게 버무립니다."
       },
       {
-        "en": "Compose directly onto a dark stoneware vessel as a balanced noodle study and serve immediately.",
-        "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-        "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다."
+        "en": "Nest on a matte black plate and finish with crushed toasted walnuts, lemon thyme sprigs, parsley, and crisp beetroot discs.",
+        "vi": "Cuộn gọn trên đĩa đen mờ, hoàn thiện cùng hạt óc chó rang giập, nhánh xạ hương chanh, ngò tây và lát củ dền mỏng.",
+        "ko": "무광 흑유 접시에 둥글게 담아 구운 호두, 타임, 파슬리, 얇은 비트 슬라이스로 마무리합니다."
       }
-    ]
+    ],
+    "italicKeyword": {
+      "en": "Beetroot",
+      "vi": "Củ Dền",
+      "ko": "비트루트"
+    }
+  },
+  {
+    "id": "122",
+    "slug": "butterfly-pea-flower-noodles-with-vegetable-broth",
+    "orderIndex": 90,
+    "capturedDate": "2026-10-18",
+    "season": "autumn",
+    "category": "noodles",
+    "platingType": "overhead",
+    "title": {
+      "en": "Butterfly Pea Noodles & Star Anise Broth",
+      "vi": "Mì Hoa Đậu Biếc & Nước Dùng Hoa Hồi",
+      "ko": "버터플라이피 누들과 팔각 채수"
+    },
+    "telemetry": {
+      "kcal": 340,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "tempCelsius": 80,
+      "tags": [
+        "autumn",
+        "butterfly-pea",
+        "star-anise",
+        "lotus-root"
+      ]
+    },
+    "angles": [
+      {
+        "angleIndex": 1,
+        "type": "overhead",
+        "posterUrl": "/images/dishes/butterfly-pea-flower-noodles-with-vegetable-broth/angle_01.webp",
+        "fileCode": "17867854625993291"
+      },
+      {
+        "angleIndex": 2,
+        "type": "angle_45",
+        "posterUrl": "/images/dishes/butterfly-pea-flower-noodles-with-vegetable-broth/angle_02.webp",
+        "fileCode": "17984516261242447"
+      },
+      {
+        "angleIndex": 3,
+        "type": "macro",
+        "posterUrl": "/images/dishes/butterfly-pea-flower-noodles-with-vegetable-broth/angle_03.webp",
+        "fileCode": "17996244410224842"
+      },
+      {
+        "angleIndex": 4,
+        "type": "angle_45",
+        "posterUrl": "/images/dishes/butterfly-pea-flower-noodles-with-vegetable-broth/angle_04.webp",
+        "fileCode": "18385180261039201"
+      }
+    ],
+    "culinaryNote": {
+      "en": "Rice vermicelli steeped in dried butterfly pea petals shifts to twilight violet beneath a fragrant broth of star anise, king oyster and shimeji mushrooms, crisp lotus root, and charred red pepper.",
+      "vi": "Sợi bún gạo nhuộm hoa đậu biếc mang sắc tím chạng vạng nổi bật giữa nước dùng hoa hồi thơm dịu, nấm đùi gà, nấm linh chi nâu, lát củ sen giòn và ớt chuông đỏ.",
+      "ko": "말린 버터플라이피 꽃잎으로 물들인 보랏빛 쌀국수에 팔각 향 채수, 새송이와 만가닥 버섯, 아삭한 연근, 붉은 파프리카를 올린 가을 면 요리입니다."
+    },
+    "ingredients": [
+      {
+        "name": {
+          "en": "Rice vermicelli",
+          "vi": "Bún gạo sợi mảnh",
+          "ko": "쌀국수 면"
+        },
+        "baseQty": 100,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Dried butterfly pea flowers",
+          "vi": "Hoa đậu biếc khô",
+          "ko": "말린 버터플라이피 꽃"
+        },
+        "baseQty": 6,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "King oyster & shimeji mushrooms",
+          "vi": "Nấm đùi gà & nấm linh chi",
+          "ko": "새송이 및 만가닥 버섯"
+        },
+        "baseQty": 90,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Sliced lotus root",
+          "vi": "Củ sen thái lát",
+          "ko": "연근 슬라이스"
+        },
+        "baseQty": 40,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Whole star anise",
+          "vi": "Hoa hồi nguyên bông",
+          "ko": "통팔각"
+        },
+        "baseQty": 2,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      {
+        "en": "Simmer vegetable trimmings with whole star anise into a clear amber broth, poaching the king oyster and shimeji mushrooms until tender.",
+        "vi": "Ninh nước dùng rau củ cùng hoa hồi cho trong thơm, chần nấm đùi gà và nấm linh chi đến khi vừa chín ngọt.",
+        "ko": "채소 육수에 통팔각을 넣어 맑게 끓인 뒤 새송이와 만가닥 버섯을 살짝 데쳐 건집니다."
+      },
+      {
+        "en": "Steep rice noodles in warm butterfly pea infusion until luminous violet, drain well, and coil in the center of a wave-patterned ceramic bowl.",
+        "vi": "Ngâm bún gạo trong nước hoa đậu biếc ấm cho lên sắc tím xanh tự nhiên, để ráo rồi cuộn tròn giữa tô gốm họa tiết sóng.",
+        "ko": "따뜻한 버터플라이피 우림물에 면을 담가 보랏빛으로 물들인 뒤 물기를 빼고 그릇 가운데 담습니다."
+      },
+      {
+        "en": "Arrange mushrooms, red bell pepper petals, star anise, and blanched lotus root crowned with fresh herbs; ladle warm broth gently around the edge.",
+        "vi": "Xếp nấm, ớt chuông đỏ, hoa hồi và lát củ sen điểm rau thơm lên trên; chan nhẹ nước dùng ấm quanh viền tô.",
+        "ko": "버섯, 붉은 파프리카, 팔각, 연근과 허브를 정갈히 올린 뒤 따뜻한 채수를 가장자리로 천천히 붓습니다."
+      }
+    ],
+    "italicKeyword": {
+      "en": "Butterfly Pea",
+      "vi": "Hoa Đậu Biếc",
+      "ko": "버터플라이피"
+    }
+  },
+  {
+    "id": "123",
+    "slug": "persimmon-salad",
+    "orderIndex": 91,
+    "capturedDate": "2026-10-24",
+    "season": "autumn",
+    "category": "bowls",
+    "platingType": "overhead",
+    "title": {
+      "en": "Autumn Persimmon & Pine Nut Salad",
+      "vi": "Salad Hồng Giòn Mùa Thu & Hạt Thông",
+      "ko": "가을 단감과 잣 샐러드"
+    },
+    "telemetry": {
+      "kcal": 245,
+      "prepMinutes": 12,
+      "cookMinutes": 0,
+      "tempCelsius": 16,
+      "tags": [
+        "autumn",
+        "persimmon",
+        "pine-nut",
+        "raw"
+      ]
+    },
+    "angles": [
+      {
+        "angleIndex": 1,
+        "type": "overhead",
+        "posterUrl": "/images/dishes/persimmon-salad/angle_05.webp",
+        "fileCode": "18025163449855025"
+      },
+      {
+        "angleIndex": 2,
+        "type": "overhead",
+        "posterUrl": "/images/dishes/persimmon-salad/angle_01.webp",
+        "fileCode": "17912711807854625"
+      },
+      {
+        "angleIndex": 3,
+        "type": "angle_45",
+        "posterUrl": "/images/dishes/persimmon-salad/angle_02.webp",
+        "fileCode": "18004323455219340"
+      },
+      {
+        "angleIndex": 4,
+        "type": "macro",
+        "posterUrl": "/images/dishes/persimmon-salad/angle_03.webp",
+        "fileCode": "18009398441498749"
+      },
+      {
+        "angleIndex": 5,
+        "type": "angle_45",
+        "posterUrl": "/images/dishes/persimmon-salad/angle_04.webp",
+        "fileCode": "18024673216852796"
+      },
+      {
+        "angleIndex": 6,
+        "type": "overhead",
+        "posterUrl": "/images/dishes/persimmon-salad/angle_06.webp",
+        "fileCode": "18062438095486966"
+      }
+    ],
+    "culinaryNote": {
+      "en": "Ripe golden persimmon slices meet halved heirloom dark cherry tomatoes, red-veined sorrel, curly parsley, and toasted pine nuts beside a tart cranberry-persimmon dressing.",
+      "vi": "Những lát hồng chín vàng ngọt dịu hòa cùng cà chua bi sẫm màu, lá chua gân đỏ, ngò tây xoăn và hạt thông rang thơm bên chén sốt nam việt quất chua thanh.",
+      "ko": "잘 익은 가을 단감 슬라이스에 흑방울토마토, 붉은 잎 소렐, 컬리 파슬리, 구운 잣을 어우르고 상큼한 크랜베리 감 드레싱을 곁들였습니다."
+    },
+    "ingredients": [
+      {
+        "name": {
+          "en": "Ripe autumn persimmon",
+          "vi": "Hồng mùa thu chín vừa",
+          "ko": "잘 익은 단감"
+        },
+        "baseQty": 140,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Dark heirloom cherry tomatoes",
+          "vi": "Cà chua bi cổ sẫm màu",
+          "ko": "흑방울토마토"
+        },
+        "baseQty": 80,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Baby spinach & red-veined sorrel",
+          "vi": "Cải bó xôi non & lá chua gân đỏ",
+          "ko": "어린 시금치와 소렐"
+        },
+        "baseQty": 45,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Toasted pine nuts",
+          "vi": "Hạt thông rang",
+          "ko": "구운 잣"
+        },
+        "baseQty": 15,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Cranberry-persimmon dressing",
+          "vi": "Sốt nam việt quất & hồng",
+          "ko": "크랜베리 단감 드레싱"
+        },
+        "baseQty": 30,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      {
+        "en": "Slice firm ripe persimmons into thin half-moons and halve heirloom cherry tomatoes cleanly.",
+        "vi": "Thái hồng chín giòn thành lát bán nguyệt mỏng và bổ đôi cà chua bi sẫm màu.",
+        "ko": "단감을 얇은 반달 모양으로 썰고 흑방울토마토는 반으로 자릅니다."
+      },
+      {
+        "en": "Layer chilled baby spinach, curly parsley, and red-veined sorrel in a matte black coupe bowl, tucking in persimmon and tomatoes.",
+        "vi": "Xếp cải bó xôi non, ngò tây xoăn và lá chua gân đỏ trong tô đen mờ, xen kẽ lát hồng và cà chua bi.",
+        "ko": "무광 흑유 볼에 어린 시금치와 컬리 파슬리, 소렐을 깔고 단감과 토마토를 사이사이 담습니다."
+      },
+      {
+        "en": "Scatter toasted pine nuts across the surface and serve the tart cranberry-persimmon dressing on the side.",
+        "vi": "Rắc hạt thông rang lên mặt và dọn kèm chén sốt nam việt quất – hồng riêng bên cạnh.",
+        "ko": "구운 잣을 흩뿌리고 새콤한 크랜베리 단감 드레싱을 곁들여 냅니다."
+      }
+    ],
+    "italicKeyword": {
+      "en": "Persimmon",
+      "vi": "Hồng Giòn",
+      "ko": "단감"
+    }
+  },
+  {
+    "id": "124",
+    "slug": "pho-viet-nam",
+    "orderIndex": 92,
+    "capturedDate": "2026-04-20",
+    "season": "spring",
+    "category": "noodles",
+    "platingType": "overhead",
+    "title": {
+      "en": "Vietnamese Botanical Phở",
+      "vi": "Phở Việt Nam Chay",
+      "ko": "베트남 채소 쌀국수 (포)"
+    },
+    "telemetry": {
+      "kcal": 350,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "tempCelsius": 85,
+      "tags": [
+        "spring",
+        "pho",
+        "shiitake",
+        "bok-choy"
+      ]
+    },
+    "angles": [
+      {
+        "angleIndex": 1,
+        "type": "overhead",
+        "posterUrl": "/images/dishes/pho-viet-nam/angle_01.webp",
+        "fileCode": "17942030513551455"
+      },
+      {
+        "angleIndex": 2,
+        "type": "angle_45",
+        "posterUrl": "/images/dishes/pho-viet-nam/angle_02.webp",
+        "fileCode": "17992410202696854"
+      },
+      {
+        "angleIndex": 3,
+        "type": "macro",
+        "posterUrl": "/images/dishes/pho-viet-nam/angle_03.webp",
+        "fileCode": "18048775171392166"
+      },
+      {
+        "angleIndex": 4,
+        "type": "angle_45",
+        "posterUrl": "/images/dishes/pho-viet-nam/angle_04.webp",
+        "fileCode": "18273233119113549"
+      }
+    ],
+    "culinaryNote": {
+      "en": "Clear amber broth simmered slowly with charred aromatics, scored shiitake caps, and sliced oyster mushrooms ladled over silky flat rice noodles, crisp bok choy, green chili rings, fresh mint, and bright lime.",
+      "vi": "Nước dùng hổ phách trong thanh ninh chậm cùng hương thảo mộc nướng, nấm đông cô khía hoa và nấm mỡ thái lát chan nóng lên bánh phở mềm, cải thìa xanh, ớt xanh thái khoanh, bạc hà và chanh tươi.",
+      "ko": "맑은 호박빛 채수에 칼집 낸 표고버섯과 슬라이스 버섯, 부드러운 쌀국수 면, 아삭한 청경채, 청고추, 민트와 라임을 곁들여 정갈하게 담아낸 베트남 비건 쌀국수입니다."
+    },
+    "ingredients": [
+      {
+        "name": {
+          "en": "Flat rice phở noodles",
+          "vi": "Bánh phở tươi",
+          "ko": "쌀국수 포 면"
+        },
+        "baseQty": 130,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Shiitake & button mushrooms",
+          "vi": "Nấm đông cô & nấm mỡ",
+          "ko": "표고 및 양송이버섯"
+        },
+        "baseQty": 110,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Baby bok choy",
+          "vi": "Cải thìa non",
+          "ko": "청경채"
+        },
+        "baseQty": 80,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Green chili, mint & chives",
+          "vi": "Ớt xanh, bạc hà & hành lá",
+          "ko": "청고추, 민트, 부추"
+        },
+        "baseQty": 20,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Fresh lime wedges",
+          "vi": "Chanh tươi cắt múi",
+          "ko": "라임 웨지"
+        },
+        "baseQty": 2,
+        "unit": "pcs"
+      }
+    ],
+    "steps": [
+      {
+        "en": "Simmer charred ginger, shallot, cinnamon, and star anise with dried mushrooms into a crystal-clear amber broth.",
+        "vi": "Ninh gừng nướng, hành tím, quế và hoa hồi cùng nấm khô cho đến khi nước dùng trong thanh màu hổ phách.",
+        "ko": "구운 생강과 샬롯, 시나몬, 팔각을 말린 버섯과 함께 천천히 우려 맑은 호박빛 채수를 만듭니다."
+      },
+      {
+        "en": "Blanch bok choy and flat rice noodles briefly, then nest them in a deep blue-and-white porcelain bowl.",
+        "vi": "Chần nhanh cải thìa và bánh phở rồi xếp gọn vào tô gốm viền xanh trắng.",
+        "ko": "청경채와 쌀국수 면을 가볍게 데쳐 청화 백자 그릇에 단정히 담습니다."
+      },
+      {
+        "en": "Top with scored shiitake, sliced mushrooms, green chili rings, mint, and chives; pour piping-hot broth over and serve with lime.",
+        "vi": "Xếp nấm đông cô khía hoa, nấm thái lát, ớt xanh, bạc hà và hành lá; chan nước dùng nóng và dùng kèm chanh tươi.",
+        "ko": "표고버섯과 슬라이스 버섯, 청고추, 민트, 부추를 올린 뒤 뜨거운 채수를 붓고 라임과 함께 냅니다."
+      }
+    ],
+    "italicKeyword": {
+      "en": "Phở",
+      "vi": "Phở",
+      "ko": "쌀국수"
+    }
   }
 ]

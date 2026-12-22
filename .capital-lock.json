@@ -22,6 +22,17 @@
       "metaFile": "src/sub_assemblies/motion/HorizontalSpotlightTrack.meta.json",
       "sha256": "99c4ad5c6fcc3c168f4cbd2fcf1f534ef208f3e34141e3eb46c4d3235e46573a",
       "updatedAt": "2026-12-19T12:14:03.986Z"
+    },
+    "3d.VeganGlassLogo3D": {
+      "id": "3d.VeganGlassLogo3D",
+      "domain": "3d",
+      "slug": "VeganGlassLogo3D",
+      "adapter": "ssot",
+      "file": "src/components/3d/capital/VeganGlassLogo3D.tsx",
+      "installedPath": "src/components/3d/capital/VeganGlassLogo3D.tsx",
+      "metaFile": "src/components/3d/capital/VeganGlassLogo3D.meta.json",
+      "sha256": "9dfc4a984d9be3ccec51750d647cc0d572c541eb28baa5aba9d5e878fb4cff38",
+      "updatedAt": "2026-12-21T11:33:16.921Z"
     }
   }
 }
