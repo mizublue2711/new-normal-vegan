@@ -19,6 +19,9 @@ const CanopyGlassLogoOverlay = dynamic(
 );
 import { UdonIntroRevealContext } from '@/components/stages/UdonIntroRevealContext';
 import { PedestalDebugOverlay } from '@/components/debug/PedestalDebugOverlay';
+import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { UI_COPY } from '@/data/ui-copy';
+import { useEditorialStore } from '@/store/useEditorialStore';
 import {
   computeBackdropLayout,
   computeCanvasBoxSize,
@@ -104,6 +107,8 @@ function mapProgressToUnifiedSequence(
 }
 
 export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
+  const { lang } = useEditorialStore();
+  const copy = UI_COPY[lang];
   const wrapperRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLElement>(null);
   const stageTrackRef = useRef<HTMLDivElement>(null);
@@ -112,6 +117,7 @@ export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
   const [sequenceProgress, setSequenceProgress] = useState(0);
   const [breakpoints, setBreakpoints] = useState<PhaseBreakpoints>(DEFAULT_BREAKPOINTS);
   const [viewport, setViewport] = useState({ w: 1280, h: 800 });
+  const [showEntryCue, setShowEntryCue] = useState(true);
 
   // Query-gated ?debug=pedestal sandbox (SSR/static-safe via useEffect).
   const [debugPedestal, setDebugPedestal] = useState(false);
@@ -221,6 +227,7 @@ export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
   const introBowlScaleMultiplier = useTransform(introProgress, [0, 0.25, 1], [0.78, 0.78, 1]);
   const introBgZoomOffset = useTransform(introProgress, [0, 0.25, 1], [0, 0, 0.08]);
   const introHeroReveal = useTransform(introProgress, [0, 0.72, 1], [0, 0, 1]);
+  const entryCueOpacity = useTransform(introProgress, [0, 0.18], [1, 0]);
   // Softly conceal and dim the Udon bowl behind the closed foliage gate & mist (0.00 -> 0.35),
   // then smoothly clarify across 0.35 -> 0.85 so Hero sees full native sharpness with zero idle filter cost.
   const introBowlFilter = useTransform(introProgress, (intro) => {
@@ -238,6 +245,8 @@ export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
     setSequenceProgress(
       mapProgressToUnifiedSequence(latestIntro, scrollYProgress.get(), breakpoints)
     );
+    const shouldShow = latestIntro < 0.25;
+    setShowEntryCue((prev) => (prev === shouldShow ? prev : shouldShow));
   });
 
   useMotionValueEvent(scrollYProgress, 'change', (latestStage) => {
@@ -517,6 +526,23 @@ export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
 
         {/* z-[28]: Interactive refractive VeganGlassLogo3D (unmounts cleanly at introProgress >= 0.70) */}
         <CanopyGlassLogoOverlay introProgress={introProgress} />
+
+        {/* z-[29]: Scroll-only canopy gate indicator (fades 1 -> 0 across introProgress 0.00 -> 0.18; unmounts >= 0.25) */}
+        {showEntryCue ? (
+          <motion.div
+            id="canopy-entry-cue"
+            data-slot="canopy-entry-cue"
+            aria-hidden="true"
+            style={{ opacity: entryCueOpacity }}
+            className="fixed inset-x-0 bottom-0 z-[29] flex justify-center px-gutter-md pb-16 sm:pb-10 pointer-events-none select-none"
+          >
+            <div className="border border-moss/70 bg-abyss/70 backdrop-blur-sm px-gutter-md py-gutter-sm whitespace-nowrap">
+              <TelemetryTag tone="sage" className="motion-safe:animate-pulse">
+                {copy.canopyEntryCue}
+              </TelemetryTag>
+            </div>
+          </motion.div>
+        ) : null}
 
         {/* Isolated #canopy-intro scroll track */}
         <section

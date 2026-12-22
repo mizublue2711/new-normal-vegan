@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "new-normal-vegan",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "new-normal-vegan.thuyvux.site",
+      "custom_domain": true
+    }
+  ]
+}

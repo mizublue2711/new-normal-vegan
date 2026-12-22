@@ -14,6 +14,7 @@ export const UI_COPY: Record<
     heroHeadline: string;
     heroHeadlineItalic: string;
     heroSub: string;
+    canopyEntryCue: string;
     scrollCue: string;
     platingTelemetry: string;
     platingTitle: string;
@@ -67,6 +68,7 @@ export const UI_COPY: Record<
     heroHeadlineItalic: 'botanical broth',
     heroSub:
       'One hundred percent plant-based noodle composition suspended in shadow — hand-cut udon, shiitake mushroom, enoki bundles, flower-carved carrot, halved okra, and fresh greens over a blue-and-white ceramic bowl.',
+    canopyEntryCue: '[ SCROLL TO EXPLORE THE GARDEN ↓ ]',
     scrollCue: '[ SCROLL TO PREPARE ]',
     platingTelemetry: '[ 01 // 320 KCAL • SHIITAKE & UDON ]',
     platingTitle: 'Vegetable Udon & Shiitake Broth',
@@ -144,6 +146,7 @@ export const UI_COPY: Record<
     heroHeadlineItalic: 'thảo mộc',
     heroSub:
       'Bố cục thuần thực vật 100% giữa nền tối — sợi mì udon cắt tay, nấm đông cô, nấm kim châm, cà rốt tỉa hoa, đậu bắp xanh và rau tươi phía trên tô gốm hoa lam.',
+    canopyEntryCue: '[ CUỘN ĐỂ KHÁM PHÁ KHU VƯỜN ↓ ]',
     scrollCue: '[ CUỘN ĐỂ BẮT ĐẦU ]',
     platingTelemetry: '[ 01 // 320 KCAL • NẤM ĐÔNG CÔ & UDON ]',
     platingTitle: 'Mì Udon Rau Củ & Nước Dùng Nấm Đông Cô',
@@ -221,6 +224,7 @@ export const UI_COPY: Record<
     heroHeadlineItalic: '호박빛 채수',
     heroSub:
       '어둠 속에 떠오르는 100% 식물성 면 요리 — 수타 우동면, 표고버섯, 팽이버섯, 꽃당근, 반으로 가른 오크라, 신선한 잎채소가 청화 백자 그릇 위에 담깁니다.',
+    canopyEntryCue: '[ 스크롤하여 정원 탐험하기 ↓ ]',
     scrollCue: '[ 스크롤하여 조리 시작 ]',
     platingTelemetry: '[ 01 // 320 KCAL • 표고 & 우동 ]',
     platingTitle: '채소 우동과 표고 채수 육수',
