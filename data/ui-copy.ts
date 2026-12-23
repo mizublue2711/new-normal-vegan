@@ -4,61 +4,78 @@ export const HERO_INGREDIENT_IMAGE = '/frames/loop_360/frame_0001.webp';
 
 export const PLATING_STAGE_IMAGE = '/frames/motion_end/frame_0001.webp';
 
-export const UI_COPY: Record<
-  Locale,
-  {
-    headerBrand: string;
-    headerBrandMobile: string;
-    headerArchive: string;
-    heroKicker: string;
-    heroHeadline: string;
-    heroHeadlineItalic: string;
-    heroSub: string;
-    canopyEntryCue: string;
-    scrollCue: string;
-    platingTelemetry: string;
-    platingTitle: string;
-    platingTitleItalic: string;
-    platingBody: string;
-    platingTemp: string;
-    platingCta: string;
-    storiesChapterTelemetry: string;
-    storiesChapterHeadline: string;
-    storiesChapterHeadlineItalic: string;
-    storiesChapterCue: string;
-    finaleTelemetry: string;
-    finaleTitle: string;
-    finaleTitleItalic: string;
-    finaleSub: string;
-    finaleCta: string;
-    storiesMasthead: string;
-    storiesCount: string;
-    storyLabel: string;
-    minRead: string;
-    liveShotLabel: string;
-    corridorMasthead: string;
-    corridorHint: string;
-    seasonStrips: Record<SeasonKey, { masthead: string; hint: string }>;
-    viewRecipe: string;
-    viewRecipeShort: string;
-    activeLabel: string;
-    indexTriggerPrefix: string;
-    indexDrawerTitle: string;
-    closeEsc: string;
-    searchPlaceholder: string;
-    emptySearch: string;
-    recipePrefix: string;
-    prepLabel: string;
-    cookLabel: string;
-    kcalUnit: string;
-    culinaryNoteLabel: string;
-    ingredientsLabel: string;
-    preparationLabel: string;
-    stepLabel: string;
-    backToTop: string;
-    categories: Record<DishCategoryFilter, string>;
-  }
-> = {
+export interface SeasonShowcaseCopy {
+  seasonTag: string;
+  phase1Tag: string;
+  phase2Tag: string;
+  phase3Tag: string;
+  title: string;
+  italicKeyword: string;
+  subtitle: string;
+  ingredientsTelemetry?: string;
+}
+
+export interface UiCopyEntry {
+  headerBrand: string;
+  headerBrandMobile: string;
+  headerArchive: string;
+  heroKicker: string;
+  heroHeadline: string;
+  heroHeadlineItalic: string;
+  heroSub: string;
+  canopyEntryCue: string;
+  scrollCue: string;
+  platingTelemetry: string;
+  platingTitle: string;
+  platingTitleItalic: string;
+  platingBody: string;
+  platingTemp: string;
+  platingCta: string;
+  storiesChapterTelemetry: string;
+  storiesChapterHeadline: string;
+  storiesChapterHeadlineItalic: string;
+  storiesChapterCue: string;
+  finaleTelemetry: string;
+  finaleTitle: string;
+  finaleTitleItalic: string;
+  finaleSub: string;
+  finaleCta: string;
+  storiesMasthead: string;
+  storiesCount: string;
+  storiesCountShort: string;
+  storyLabel: string;
+  minRead: string;
+  liveShotLabel: string;
+  corridorMasthead: string;
+  corridorHint: string;
+  seasons: {
+    summer: SeasonShowcaseCopy;
+    autumn: SeasonShowcaseCopy;
+    winter: SeasonShowcaseCopy;
+  };
+  seasonStrips: Record<SeasonKey, { masthead: string; hint: string }>;
+  viewRecipe: string;
+  viewRecipeShort: string;
+  activeLabel: string;
+  indexTriggerPrefix: string;
+  indexDrawerTitle: string;
+  closeEsc: string;
+  searchPlaceholder: string;
+  emptySearch: string;
+  recipePrefix: string;
+  plantBasedBadge: string;
+  prepLabel: string;
+  cookLabel: string;
+  kcalUnit: string;
+  culinaryNoteLabel: string;
+  ingredientsLabel: string;
+  preparationLabel: string;
+  stepLabel: string;
+  backToTop: string;
+  categories: Record<DishCategoryFilter, string>;
+}
+
+export const UI_COPY: Record<Locale, UiCopyEntry> = {
   en: {
     headerBrand: '[ NEW NORMAL // VEGAN EDITORIAL ]',
     headerBrandMobile: '[ NEW NORMAL // VEGAN ]',
@@ -89,11 +106,46 @@ export const UI_COPY: Record<
     finaleCta: '[ ENTER CORRIDOR ↓ ]',
     storiesMasthead: '[ FIELD NOTES // DAILY PLANT-BASED LIVING ]',
     storiesCount: '3 STORIES • WINTER ARCHIVE',
+    storiesCountShort: 'STORIES',
     storyLabel: 'STORY',
     minRead: 'MIN READ',
     liveShotLabel: '[ LIVE SHOT ]',
     corridorMasthead: '[ STAGE 02 // DUAL-AXIS DISH CORRIDOR ]',
     corridorHint: 'SCROLL OR SELECT DISH TO INSPECT',
+    seasons: {
+      summer: {
+        seasonTag: '[ SEASON 02 // SUMMER ]',
+        phase1Tag: '[ 01 // SOLO ORBIT ]',
+        phase2Tag: '[ 02 // ISLAND LANDING ]',
+        phase3Tag: '[ 03 // FINAL ASCENT ]',
+        title: 'Summer botanical bowl',
+        italicKeyword: 'botanical',
+        subtitle:
+          'Golden mango, creamy hummus, red & white beans, purple & green kale, cherry tomatoes, crisp tortilla & lime descending onto a mossy stone island.',
+        ingredientsTelemetry: 'MANGO · HUMMUS · BEANS · KALE · TOMATO · TORTILLA · LIME',
+      },
+      autumn: {
+        seasonTag: '[ SEASON 03 // AUTUMN ]',
+        phase1Tag: '[ 01 // PERSIMMON CANOPY ]',
+        phase2Tag: '[ 02 // MOONLIT MEADOW ]',
+        phase3Tag: '[ 03 // MEADOW HEARTH ]',
+        title: 'Under the autumn moon',
+        italicKeyword: 'autumn',
+        subtitle:
+          'Charred cedar pedestal, ripe persimmons, and fragrant wild herbs beneath the full moon.',
+      },
+      winter: {
+        seasonTag: '[ SEASON 04 // WINTER ]',
+        phase1Tag: '[ 01 // MULLED INFUSION ]',
+        phase2Tag: '[ 02 // HEARTH LANDING ]',
+        phase3Tag: '[ 03 // WINTER TABLE ]',
+        title: 'Warmth, spice & mulled wine',
+        italicKeyword: 'mulled',
+        subtitle:
+          'Red wine poured over orange slices, crisp apples, cinnamon bark, star anise, cloves & rosemary beside the rainy window and burning hearth.',
+        ingredientsTelemetry: 'RED WINE · ORANGE · APPLE · CINNAMON · STAR ANISE · ROSEMARY',
+      },
+    },
     seasonStrips: {
       spring: {
         masthead: '[ SEASON 01 // SPRING DISH STRIP ]',
@@ -121,6 +173,7 @@ export const UI_COPY: Record<
     searchPlaceholder: 'SEARCH INGREDIENT OR CODE...',
     emptySearch: 'NO MATCHING STUDIES IN ARCHIVE',
     recipePrefix: 'RECIPE',
+    plantBasedBadge: '100% PLANT-BASED',
     prepLabel: 'PREP',
     cookLabel: 'COOK',
     kcalUnit: 'KCAL / SERVING',
@@ -167,11 +220,46 @@ export const UI_COPY: Record<
     finaleCta: '[ VÀO HÀNH LANG ↓ ]',
     storiesMasthead: '[ GHI CHÉP // LỐI SỐNG THỰC VẬT HÀNG NGÀY ]',
     storiesCount: '3 BÀI VIẾT • LƯU TRỮ MÙA ĐÔNG',
+    storiesCountShort: 'BÀI VIẾT',
     storyLabel: 'BÀI',
     minRead: 'PHÚT ĐỌC',
     liveShotLabel: '[ GHI HÌNH ]',
     corridorMasthead: '[ PHẦN 02 // HÀNH LANG MÓN ĂN ]',
     corridorHint: 'CHỌN MÓN HOẶC CUỘN ĐỂ XEM CHI TIẾT',
+    seasons: {
+      summer: {
+        seasonTag: '[ MÙA 02 // HẠ ]',
+        phase1Tag: '[ 01 // QUỸ ĐẠO ĐƠN ]',
+        phase2Tag: '[ 02 // ĐÁP ĐẢO RÊU ]',
+        phase3Tag: '[ 03 // NÂNG BÁT HOÀN THIỆN ]',
+        title: 'Bát thảo mộc mùa hạ',
+        italicKeyword: 'thảo mộc',
+        subtitle:
+          'Xoài vàng, hummus mịn, đậu đỏ & trắng, cải xoăn tím & xanh, cà chua bi, bánh tortilla giòn và chanh tươi hạ cánh xuống đảo đá rêu.',
+        ingredientsTelemetry: 'XOÀI · HUMMUS · ĐẬU · KALE · CÀ CHUA · TORTILLA · CHANH',
+      },
+      autumn: {
+        seasonTag: '[ MÙA 03 // THU ]',
+        phase1Tag: '[ 01 // TÁN HỒNG ĐÊM TRĂNG ]',
+        phase2Tag: '[ 02 // ĐỒNG CỎ ÁNH TRĂNG ]',
+        phase3Tag: '[ 03 // BÀN TIỆC ĐỒNG CỎ ]',
+        title: 'Bàn tiệc mùa thu',
+        italicKeyword: 'mùa thu',
+        subtitle:
+          'Đế gỗ trầm, hồng chín mọng và vườn thảo mộc tỏa hương dưới ánh trăng rằm.',
+      },
+      winter: {
+        seasonTag: '[ MÙA 04 // ĐÔNG ]',
+        phase1Tag: '[ 01 // RÓT RƯỢU & THẢO MỘC ]',
+        phase2Tag: '[ 02 // HẠ CÁNH BÊN LÒ SƯỞI ]',
+        phase3Tag: '[ 03 // BÀN TIỆC MÙA ĐÔNG ]',
+        title: 'Hơi ấm, gia vị & rượu vang nóng',
+        italicKeyword: 'vang nóng',
+        subtitle:
+          'Rượu vang đỏ rót vào nồi cùng cam vàng, táo giòn, vỏ quế, hoa hồi, đinh hương và hương thảo bên khung cửa mưa và bếp lửa ấm.',
+        ingredientsTelemetry: 'VANG ĐỎ · CAM · TÁO · QUẾ · HOA HỒI · HƯƠNG THẢO',
+      },
+    },
     seasonStrips: {
       spring: {
         masthead: '[ MÙA 01 // DẢI MÓN MÙA XUÂN ]',
@@ -199,6 +287,7 @@ export const UI_COPY: Record<
     searchPlaceholder: 'TÌM NGUYÊN LIỆU HOẶC MÃ MÓN...',
     emptySearch: 'KHÔNG TÌM THẤY MÓN PHÙ HỢP',
     recipePrefix: 'CÔNG THỨC',
+    plantBasedBadge: '100% THỰC VẬT',
     prepLabel: 'SƠ CHẾ',
     cookLabel: 'NẤU',
     kcalUnit: 'KCAL / KHẨU PHẦN',
@@ -215,82 +304,118 @@ export const UI_COPY: Record<
       sweets: 'TRÁNG MIỆNG',
     },
   },
-  ko: {
-    headerBrand: '[ NEW NORMAL // 비건 에디토리얼 ]',
+  zh: {
+    headerBrand: '[ NEW NORMAL // 植物美学刊 ]',
     headerBrandMobile: '[ NEW NORMAL // VEGAN ]',
-    headerArchive: '[ 아카이브: 1,000 ]',
-    heroKicker: '[ 제014호 // 채소 우동 아카이브 ]',
-    heroHeadline: '수타 우동, 호박빛 채수',
-    heroHeadlineItalic: '호박빛 채수',
+    headerArchive: '[ 档案: 1,000 ]',
+    heroKicker: '[ 第014期 // 蔬菜乌冬档案 ]',
+    heroHeadline: '手工乌冬，草本高汤',
+    heroHeadlineItalic: '草本高汤',
     heroSub:
-      '어둠 속에 떠오르는 100% 식물성 면 요리 — 수타 우동면, 표고버섯, 팽이버섯, 꽃당근, 반으로 가른 오크라, 신선한 잎채소가 청화 백자 그릇 위에 담깁니다.',
-    canopyEntryCue: '[ 스크롤하여 정원 탐험하기 ↓ ]',
-    scrollCue: '[ 스크롤하여 조리 시작 ]',
-    platingTelemetry: '[ 01 // 320 KCAL • 표고 & 우동 ]',
-    platingTitle: '채소 우동과 표고 채수 육수',
-    platingTitleItalic: '표고 채수 육수',
+      '浮现于暗影之中的 100% 植物性面食构图 — 手工乌冬面、香菇、金针菇、雕花胡萝卜、对半秋葵与鲜嫩时蔬，盛于青花瓷碗之上。',
+    canopyEntryCue: '[ 向下滚动探索庭院 ↓ ]',
+    scrollCue: '[ 向下滚动开始料理 ]',
+    platingTelemetry: '[ 01 // 320 KCAL • 香菇 & 乌冬 ]',
+    platingTitle: '蔬菜乌冬与香菇高汤',
+    platingTitleItalic: '香菇高汤',
     platingBody:
-      '건표고버섯과 달큰한 무, 구운 당근을 은은하게 우려내 맑은 호박빛 채수를 완성했습니다. 쫄깃한 수타 우동면 위로 표고버섯, 팽이버섯, 꽃모양 당근, 푸른 오크라가 청화 백자 그릇 안에서 고요한 조화를 이룹니다.',
-    platingTemp: '온도: 82°C // 무정제 오일',
-    platingCta: '[ 스토리 탐색 ↓ ]',
-    storiesChapterTelemetry: '[ 03 // 캐노피 연구 • 보태니컬 누아르 ]',
-    storiesChapterHeadline: '고요한 물결, 푸른 이끼와 따뜻한 김',
-    storiesChapterHeadlineItalic: '푸른 이끼와',
-    storiesChapterCue: '[ 석대 위로 안착 ↓ ]',
-    finaleTelemetry: '[ 아카이브 프렐류드 // 92개 연구 대기 중 ↓ ]',
-    finaleTitle: '따뜻한 김과 함께, 고요한 완성',
-    finaleTitleItalic: '고요한 완성',
+      '干香菇、清甜白萝卜与烤胡萝卜小火慢熬出澄澈琥珀色高汤，静谧而富有层次。弹润的手工乌冬与天鹅绒般的香菇伞盖、爽脆金针菇、雕花胡萝卜和翠绿秋葵在青花瓷碗中悄然相融。',
+    platingTemp: '温度: 82°C // 零精炼油',
+    platingCta: '[ 探索故事 ↓ ]',
+    storiesChapterTelemetry: '[ 03 // 树冠研究 • 暗调植物学 ]',
+    storiesChapterHeadline: '静水、青苔与袅袅热气',
+    storiesChapterHeadlineItalic: '青苔',
+    storiesChapterCue: '[ 落于石台 ↓ ]',
+    finaleTelemetry: '[ 档案序章 // 前方 92 项植物研究 ↓ ]',
+    finaleTitle: '趁热呈上，定格于静谧之中',
+    finaleTitleItalic: '静谧之中',
     finaleSub:
-      '완성된 채소 우동 위로 피어오르는 김이 92개 식물성 미식 아카이브로 이어집니다.',
-    finaleCta: '[ 코리도어 진입 ↓ ]',
-    storiesMasthead: '[ 필드 노트 // 데일리 비건 라이프 ]',
-    storiesCount: '3개 스토리 • 겨울 아카이브',
-    storyLabel: '스토리',
-    minRead: '분 읽기',
-    liveShotLabel: '[ 라이브 샷 ]',
-    corridorMasthead: '[ 스테이지 02 // 디쉬 코리도어 ]',
-    corridorHint: '스크롤하거나 요리를 선택해 확인하세요',
-    seasonStrips: {
-      spring: {
-        masthead: '[ 계절 01 // 봄 디시 스트립 ]',
-        hint: '스크롤하거나 봄 요리를 선택하세요',
-      },
+      '一碗完成的蔬菜乌冬升起袅袅轻烟，引出后方 92 项植物性饮食美学档案。',
+    finaleCta: '[ 进入画廊 ↓ ]',
+    storiesMasthead: '[ 田野笔记 // 日常植物生活 ]',
+    storiesCount: '3 篇故事 • 冬日档案',
+    storiesCountShort: '篇故事',
+    storyLabel: '故事',
+    minRead: '分钟阅读',
+    liveShotLabel: '[ 实拍影像 ]',
+    corridorMasthead: '[ 阶段 02 // 双轴菜品画廊 ]',
+    corridorHint: '滚动或选择菜品查看详情',
+    seasons: {
       summer: {
-        masthead: '[ 계절 02 // 여름 디시 스트립 ]',
-        hint: '스크롤하거나 여름 요리를 선택하세요',
+        seasonTag: '[ 季节 02 // 夏 ]',
+        phase1Tag: '[ 01 // 独立环绕 ]',
+        phase2Tag: '[ 02 // 落于苔岛 ]',
+        phase3Tag: '[ 03 // 最终升起 ]',
+        title: '夏日植萃钵',
+        italicKeyword: '植萃',
+        subtitle:
+          '金黄芒果、绵密鹰嘴豆泥、红白芸豆、紫绿羽衣甘蓝、樱桃番茄、酥脆玉米饼与青柠缓缓落于青苔石岛之上。',
+        ingredientsTelemetry: '芒果 · 鹰嘴豆泥 · 豆类 · 羽衣甘蓝 · 番茄 · 玉米饼 · 青柠',
       },
       autumn: {
-        masthead: '[ 계절 03 // 가을 디시 스트립 ]',
-        hint: '스크롤하거나 가을 요리를 선택하세요',
+        seasonTag: '[ 季节 03 // 秋 ]',
+        phase1Tag: '[ 01 // 月下柿影 ]',
+        phase2Tag: '[ 02 // 月光草甸 ]',
+        phase3Tag: '[ 03 // 草甸秋席 ]',
+        title: '秋月之下的盛宴',
+        italicKeyword: '秋月',
+        subtitle:
+          '炭烧雪松木台、熟透秋柿与芬芳野香草，静卧于满月之下。',
       },
       winter: {
-        masthead: '[ 계절 04 // 겨울 디시 스트립 ]',
-        hint: '스크롤하거나 겨울 요리를 선택하세요',
+        seasonTag: '[ 季节 04 // 冬 ]',
+        phase1Tag: '[ 01 // 热红酒浸润 ]',
+        phase2Tag: '[ 02 // 炉畔落桌 ]',
+        phase3Tag: '[ 03 // 冬日餐桌 ]',
+        title: '暖意、香料与热红酒',
+        italicKeyword: '热红酒',
+        subtitle:
+          '红酒倾入锅中，与甜橙片、脆苹果、肉桂皮、八角、丁香及迷迭香在雨窗与暖炉旁缓缓交融。',
+        ingredientsTelemetry: '红酒 · 甜橙 · 苹果 · 肉桂 · 八角 · 迷迭香',
       },
     },
-    viewRecipe: '[ 레시피 보기 → ]',
-    viewRecipeShort: '[ 레시피 → ]',
-    activeLabel: '선택됨',
-    indexTriggerPrefix: '인덱스',
-    indexDrawerTitle: '[ 아카이브 인덱스 // 92개 식물성 연구 ]',
-    closeEsc: '[ 닫기 ESC ]',
-    searchPlaceholder: '재료 또는 코드 검색...',
-    emptySearch: '검색 결과가 없습니다',
-    recipePrefix: '레시피',
-    prepLabel: '손질',
-    cookLabel: '조리',
-    kcalUnit: 'KCAL / 1인분',
-    culinaryNoteLabel: '[ 셰프 노트 ]',
-    ingredientsLabel: '[ 재료 ]',
-    preparationLabel: '[ 조리 과정 ]',
-    stepLabel: '단계',
-    backToTop: '[ ↑ 맨 위로 ]',
+    seasonStrips: {
+      spring: {
+        masthead: '[ 季节 01 // 春季菜品卷 ]',
+        hint: '滚动或选择春季菜品',
+      },
+      summer: {
+        masthead: '[ 季节 02 // 夏季菜品卷 ]',
+        hint: '滚动或选择夏季菜品',
+      },
+      autumn: {
+        masthead: '[ 季节 03 // 秋季菜品卷 ]',
+        hint: '滚动或选择秋季菜品',
+      },
+      winter: {
+        masthead: '[ 季节 04 // 冬季菜品卷 ]',
+        hint: '滚动或选择冬季菜品',
+      },
+    },
+    viewRecipe: '[ 查看食谱 → ]',
+    viewRecipeShort: '[ 食谱 → ]',
+    activeLabel: '当前',
+    indexTriggerPrefix: '索引',
+    indexDrawerTitle: '[ 档案索引 // 92 项植物研究 ]',
+    closeEsc: '[ 关闭 ESC ]',
+    searchPlaceholder: '搜索食材或编号...',
+    emptySearch: '档案中未找到匹配菜品',
+    recipePrefix: '食谱',
+    plantBasedBadge: '100% 植物基',
+    prepLabel: '备菜',
+    cookLabel: '烹调',
+    kcalUnit: 'KCAL / 份',
+    culinaryNoteLabel: '[ 主厨手记 ]',
+    ingredientsLabel: '[ 食材 ]',
+    preparationLabel: '[ 制作步骤 ]',
+    stepLabel: '步骤',
+    backToTop: '[ ↑ 返回顶部 ]',
     categories: {
-      all: '전체',
-      bowls: '보울',
-      noodles: '면 요리',
-      platters: '플래터',
-      sweets: '디저트',
+      all: '全部',
+      bowls: '碗装',
+      noodles: '面食',
+      platters: '拼盘',
+      sweets: '甜品',
     },
   },
 };

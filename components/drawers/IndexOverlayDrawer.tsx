@@ -62,13 +62,13 @@ export function IndexOverlayDrawer() {
         dish.slug,
         dish.title.en,
         dish.title.vi,
-        dish.title.ko,
+        dish.title.zh,
         dish.category,
         ...(dish.telemetry.tags ?? []),
         ...dish.ingredients.flatMap((ing) => [
           ing.name.en,
           ing.name.vi,
-          ing.name.ko,
+          ing.name.zh,
         ]),
       ]
         .join(' ')
@@ -93,10 +93,10 @@ export function IndexOverlayDrawer() {
             duration: BotanicalNoirTheme.motion.duration.drawerEnter,
             ease: BotanicalNoirTheme.motion.easing.drawerEnter,
           }}
-          className="fixed inset-0 z-50 glass-corridor flex flex-col overflow-hidden"
+          className="fixed inset-0 z-50 bg-abyss/95 backdrop-blur-md flex flex-col overflow-hidden"
         >
           {/* Drawer Header */}
-          <div className="h-14 border-b border-moss px-gutter-md md:px-gutter-lg flex items-center justify-between gap-gutter-sm shrink-0">
+          <div className="h-14 bg-abyss border-b border-moss px-gutter-md md:px-gutter-lg flex items-center justify-between gap-gutter-sm shrink-0">
             <TelemetryTag tone="cream" className="truncate">
               {copy.indexDrawerTitle}
             </TelemetryTag>

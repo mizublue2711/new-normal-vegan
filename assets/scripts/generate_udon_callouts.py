@@ -46,7 +46,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Shiitake Mushroom",
             "vi": "Nấm đông cô",
-            "ko": "표고버섯",
+            "zh": "香菇",
         },
         "color": "#68A357",
         "min_vis": 0.35,
@@ -57,7 +57,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Hand-Cut Udon",
             "vi": "Mì Udon thủ công",
-            "ko": "수타 우동면",
+            "zh": "手工乌冬面",
         },
         "color": "#68A357",
         "min_vis": 0.55,
@@ -68,7 +68,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Flower-Cut Carrot",
             "vi": "Cà rốt tỉa hoa",
-            "ko": "꽃당근",
+            "zh": "雕花胡萝卜",
         },
         "color": "#68A357",
         "min_vis": 0.35,
@@ -79,7 +79,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Halved Green Okra",
             "vi": "Đậu bắp xanh",
-            "ko": "오크라",
+            "zh": "翠绿秋葵",
         },
         "color": "#68A357",
         "min_vis": 0.35,
@@ -90,7 +90,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Amber Botanical Broth",
             "vi": "Nước dùng thảo mộc",
-            "ko": "호박빛 채수 육수",
+            "zh": "琥珀草本高汤",
         },
         "color": "#68A357",
         "min_vis": 0.90,

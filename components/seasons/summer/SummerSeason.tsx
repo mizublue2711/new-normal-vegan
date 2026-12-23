@@ -43,45 +43,9 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-const SUMMER_COPY = {
-  en: {
-    seasonTag: '[ SEASON 02 // SUMMER ]',
-    phase1Tag: '[ 01 // SOLO ORBIT ]',
-    phase2Tag: '[ 02 // ISLAND LANDING ]',
-    phase3Tag: '[ 03 // FINAL ASCENT ]',
-    title: 'Summer botanical bowl',
-    italicKeyword: 'botanical',
-    subtitle:
-      'Golden mango, creamy hummus, red & white beans, purple & green kale, cherry tomatoes, crisp tortilla & lime descending onto a mossy stone island.',
-    ingredientsTelemetry: 'MANGO · HUMMUS · BEANS · KALE · TOMATO · TORTILLA · LIME',
-  },
-  vi: {
-    seasonTag: '[ MÙA 02 // HẠ ]',
-    phase1Tag: '[ 01 // QUỸ ĐẠO ĐƠN ]',
-    phase2Tag: '[ 02 // ĐÁP ĐẢO RÊU ]',
-    phase3Tag: '[ 03 // NÂNG BÁT HOÀN THIỆN ]',
-    title: 'Bát thảo mộc mùa hạ',
-    italicKeyword: 'thảo mộc',
-    subtitle:
-      'Xoài vàng, hummus mịn, đậu đỏ & trắng, cải xoăn tím & xanh, cà chua bi, bánh tortilla giòn và chanh tươi hạ cánh xuống đảo đá rêu.',
-    ingredientsTelemetry: 'XOÀI · HUMMUS · ĐẬU · KALE · CÀ CHUA · TORTILLA · CHANH',
-  },
-  ko: {
-    seasonTag: '[ 계절 02 // 여름 ]',
-    phase1Tag: '[ 01 // 솔로 오빗 ]',
-    phase2Tag: '[ 02 // 이끼 섬 착륙 ]',
-    phase3Tag: '[ 03 // 파이널 리프트 ]',
-    title: '여름 보태니컬 보울',
-    italicKeyword: '보태니컬',
-    subtitle:
-      '황금 망고, 크리미 후무스, 강낭콩·흰콩, 보라·초록 케일, 방울토마토, 바삭한 토르티야와 라임이 이끼 낀 바위 섬 위로 내려앉습니다.',
-    ingredientsTelemetry: '망고 · 후무스 · 콩 · 케일 · 토마토 · 토르티야 · 라임',
-  },
-} as const;
-
 function SummerSeasonContent() {
   const { dishesBySeason, lang } = useEditorialStore();
-  const copy = SUMMER_COPY[lang];
+  const copy = UI_COPY[lang].seasons.summer;
   const stageRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = Boolean(useReducedMotion());

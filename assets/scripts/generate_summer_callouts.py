@@ -27,7 +27,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Crispy Tortilla",
             "vi": "Bánh tortilla giòn",
-            "ko": "바삭한 토르티야",
+            "zh": "脆玉米饼",
         },
         "color": "#68A357",
     },
@@ -36,7 +36,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Fresh Lime Wedge",
             "vi": "Chanh tươi",
-            "ko": "신선한 라임",
+            "zh": "新鲜青柠",
         },
         "color": "#68A357",
     },
@@ -45,7 +45,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Golden Mango",
             "vi": "Xoài vàng",
-            "ko": "황금 망고",
+            "zh": "金黄芒果",
         },
         "color": "#68A357",
     },
@@ -54,7 +54,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Cherry Tomatoes",
             "vi": "Cà chua bi",
-            "ko": "방울토마토",
+            "zh": "樱桃番茄",
         },
         "color": "#68A357",
     },
@@ -63,7 +63,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Creamy Hummus",
             "vi": "Hummus mịn",
-            "ko": "크리미 후무스",
+            "zh": "绵密鹰嘴豆泥",
         },
         "color": "#68A357",
     },
@@ -72,7 +72,7 @@ INGREDIENTS = [
         "labels": {
             "en": "Purple & Green Kale",
             "vi": "Cải xoăn tím & xanh",
-            "ko": "보라·초록 케일",
+            "zh": "紫绿羽衣甘蓝",
         },
         "color": "#68A357",
     },

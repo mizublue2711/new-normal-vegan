@@ -45,45 +45,9 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-const WINTER_COPY = {
-  en: {
-    seasonTag: '[ SEASON 04 // WINTER ]',
-    phase1Tag: '[ 01 // MULLED INFUSION ]',
-    phase2Tag: '[ 02 // HEARTH LANDING ]',
-    phase3Tag: '[ 03 // WINTER TABLE ]',
-    title: 'Warmth, spice & mulled wine',
-    italicKeyword: 'mulled',
-    subtitle:
-      'Red wine poured over orange slices, crisp apples, cinnamon bark, star anise, cloves & rosemary beside the rainy window and burning hearth.',
-    ingredientsTelemetry: 'RED WINE · ORANGE · APPLE · CINNAMON · STAR ANISE · ROSEMARY',
-  },
-  vi: {
-    seasonTag: '[ MÙA 04 // ĐÔNG ]',
-    phase1Tag: '[ 01 // RÓT RƯỢU & THẢO MỘC ]',
-    phase2Tag: '[ 02 // HẠ CÁNH BÊN LÒ SƯỞI ]',
-    phase3Tag: '[ 03 // BÀN TIỆC MÙA ĐÔNG ]',
-    title: 'Hơi ấm, gia vị & rượu vang nóng',
-    italicKeyword: 'vang nóng',
-    subtitle:
-      'Rượu vang đỏ rót vào nồi cùng cam vàng, táo giòn, vỏ quế, hoa hồi, đinh hương và hương thảo bên khung cửa mưa và bếp lửa ấm.',
-    ingredientsTelemetry: 'VANG ĐỎ · CAM · TÁO · QUẾ · HOA HỒI · HƯƠNG THẢO',
-  },
-  ko: {
-    seasonTag: '[ 계절 04 // 겨울 ]',
-    phase1Tag: '[ 01 // 멀드 인퓨전 ]',
-    phase2Tag: '[ 02 // 벽난로 착륙 ]',
-    phase3Tag: '[ 03 // 겨울 식탁 ]',
-    title: '온기, 향신료 그리고 뱅쇼',
-    italicKeyword: '뱅쇼',
-    subtitle:
-      '비 내리는 창가와 타오르는 벽난로 곁에서 레드 와인에 오렌지, 사과, 시나몬, 팔각, 정향과 로즈마리를 천천히 우려냅니다.',
-    ingredientsTelemetry: '레드 와인 · 오렌지 · 사과 · 시나몬 · 팔각 · 로즈마리',
-  },
-} as const;
-
 function WinterSeasonContent() {
   const { dishesBySeason, lang } = useEditorialStore();
-  const copy = WINTER_COPY[lang];
+  const copy = UI_COPY[lang].seasons.winter;
   const stageRef = useRef<HTMLElement>(null);
   const stripWrapperRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);

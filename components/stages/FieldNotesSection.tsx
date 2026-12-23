@@ -30,7 +30,7 @@ export function FieldNotesSection() {
           {copy.storiesCount}
         </TelemetryTag>
         <TelemetryTag tone="sage" className="sm:hidden">
-          {stories.length} STORIES
+          {`${stories.length} ${copy.storiesCountShort}`}
         </TelemetryTag>
       </div>
 

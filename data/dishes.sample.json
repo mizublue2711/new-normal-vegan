@@ -10,19 +10,23 @@
     "title": {
       "en": "Shiitake Herb Pho",
       "vi": "Phở Nấm Đông Cô Thảo Mộc",
-      "ko": "표고 허브 쌀국수"
+      "zh": "Shiitake Herb Pho"
     },
     "italicKeyword": {
       "en": "Herb Pho",
       "vi": "Thảo Mộc",
-      "ko": "쌀국수"
+      "zh": "Herb Pho"
     },
     "telemetry": {
       "kcal": 340,
       "prepMinutes": 20,
       "cookMinutes": 45,
       "tempCelsius": 82,
-      "tags": ["broth", "aromatic", "no-refined-oil"]
+      "tags": [
+        "broth",
+        "aromatic",
+        "no-refined-oil"
+      ]
     },
     "angles": [
       {
@@ -59,14 +63,14 @@
     "culinaryNote": {
       "en": "Dried mountain shiitake caps steeped slowly with charred shallots, toasted coriander seed, and cinnamon bark create a crystalline broth lifted by crisp rice noodles and wild sawtooth herb.",
       "vi": "Nấm đông cô rừng phơi khô ủ chậm cùng hành tím nướng, hạt ngò rang và vỏ quế tạo nên nước dùng trong vắt, nâng đỡ sợi phở mềm mượt và rau ngò gai tươi.",
-      "ko": "건표고버섯과 구운 샬롯, 볶은 고수 씨앗, 계피를 은근하게 우려낸 맑은 육수에 쫄깃한 쌀면과 야생 허브를 얹어 완성했습니다."
+      "zh": "Dried mountain shiitake caps steeped slowly with charred shallots, toasted coriander seed, and cinnamon bark create a crystalline broth lifted by crisp rice noodles and wild sawtooth herb."
     },
     "ingredients": [
       {
         "name": {
           "en": "Flat Rice Noodles (Fresh)",
           "vi": "Bánh phở tươi bản mảnh",
-          "ko": "생 쌀국수 면"
+          "zh": "Flat Rice Noodles (Fresh)"
         },
         "baseQty": 140,
         "unit": "g"
@@ -75,7 +79,7 @@
         "name": {
           "en": "Dried Shiitake Caps",
           "vi": "Nấm đông cô khô",
-          "ko": "건표고버섯"
+          "zh": "Dried Shiitake Caps"
         },
         "baseQty": 60,
         "unit": "g"
@@ -84,7 +88,7 @@
         "name": {
           "en": "Charred Ginger & Shallot",
           "vi": "Gừng & hành tím nướng cháy cạnh",
-          "ko": "구운 생강과 샬롯"
+          "zh": "Charred Ginger & Shallot"
         },
         "baseQty": 45,
         "unit": "g"
@@ -93,7 +97,7 @@
         "name": {
           "en": "Mountain Spring Broth",
           "vi": "Nước dùng rau củ trong",
-          "ko": "채소 맑은 육수"
+          "zh": "Mountain Spring Broth"
         },
         "baseQty": 450,
         "unit": "ml"
@@ -102,7 +106,7 @@
         "name": {
           "en": "Thai Basil & Sawtooth Herb",
           "vi": "Húng quế & ngò gai tươi",
-          "ko": "타이 바질과 고수 허브"
+          "zh": "Thai Basil & Sawtooth Herb"
         },
         "baseQty": 20,
         "unit": "g"
@@ -112,17 +116,17 @@
       {
         "en": "Char unpeeled ginger and shallots directly over dry cast iron until fragrant and blistered along the edges.",
         "vi": "Nướng gừng và hành tím nguyên vỏ trên chảo gang khô đến khi dậy mùi thơm và cháy xém nhẹ.",
-        "ko": "껍질째 생강과 샬롯을 마른 무쇠팬에 올려 가장자리가 그을리고 향이 올라올 때까지 굽습니다."
+        "zh": "Char unpeeled ginger and shallots directly over dry cast iron until fragrant and blistered along the edges."
       },
       {
         "en": "Toast star anise, clove, and coriander seeds for 60 seconds, then steep with rehydrated shiitake in spring water below a boil for 40 minutes.",
         "vi": "Rang hoa hồi, đinh hương và hạt ngò 60 giây, sau đó ủ cùng nấm đông cô ngâm nở trong 40 phút không sôi bùng.",
-        "ko": "팔각, 정향, 고수 씨앗을 60초간 볶은 뒤 불린 표고버섯과 함께 끓기 직전 온도로 40분간 우려냅니다."
+        "zh": "Toast star anise, clove, and coriander seeds for 60 seconds, then steep with rehydrated shiitake in spring water below a boil for 40 minutes."
       },
       {
         "en": "Blanch rice noodles quickly, nest inside a pre-warmed matte black bowl, ladle clear aromatic broth over the top, and finish with fresh herbs.",
         "vi": "Chần nhanh bánh phở, xếp vào tô gốm đen đã làm ấm, chan nước dùng nóng và phủ rau thơm tươi.",
-        "ko": "쌀국수를 가볍게 데쳐 따뜻하게 데운 무광 블랙 볼에 담고 맑은 육수를 부은 뒤 신선한 허브로 마무리합니다."
+        "zh": "Blanch rice noodles quickly, nest inside a pre-warmed matte black bowl, ladle clear aromatic broth over the top, and finish with fresh herbs."
       }
     ]
   },
@@ -137,19 +141,23 @@
     "title": {
       "en": "Crimson Lotus Noodle",
       "vi": "Nước Dùng Hồi Quế & Ngó Sen Vàng",
-      "ko": "홍국 육수와 연근 메달리온"
+      "zh": "Crimson Lotus Noodle"
     },
     "italicKeyword": {
       "en": "Lotus Noodle",
       "vi": "Ngó Sen Vàng",
-      "ko": "연근 메달리온"
+      "zh": "Lotus Noodle"
     },
     "telemetry": {
       "kcal": 320,
       "prepMinutes": 18,
       "cookMinutes": 30,
       "tempCelsius": 78,
-      "tags": ["signature", "crimson-broth", "no-refined-oil"]
+      "tags": [
+        "signature",
+        "crimson-broth",
+        "no-refined-oil"
+      ]
     },
     "angles": [
       {
@@ -192,14 +200,14 @@
     "culinaryNote": {
       "en": "Before a single herb touches the rim, roasted star anise and charred ginger steep for four hours in mountain spring water. Crisp turmeric-stained lotus root and sweet basil arrive last, preserving the quiet tension between heat and raw botanical crunch.",
       "vi": "Trước khi lá húng quế chạm miệng bát, hoa hồi nướng và gừng cháy cạnh được ủ suốt bốn giờ trong nước suối mát. Củ sen giòn ướp nghệ và nấm đông cô giữ trọn sự cân bằng giữa vị ấm nồng và độ tươi mộc mạc.",
-      "ko": "바질 잎이 그릇 가장자리에 닿기 전, 구운 팔각과 생강이 맑은 물에 네 시간 동안 우러납니다. 강황으로 물든 아삭한 연근과 표고버섯이 마지막에 더해져 온기와 생동감의 균형을 이룹니다."
+      "zh": "Before a single herb touches the rim, roasted star anise and charred ginger steep for four hours in mountain spring water. Crisp turmeric-stained lotus root and sweet basil arrive last, preserving the quiet tension between heat and raw botanical crunch."
     },
     "ingredients": [
       {
         "name": {
           "en": "Red Yeast Rice Noodles",
           "vi": "Bún gạo lứt đỏ hồng",
-          "ko": "홍국 쌀국수"
+          "zh": "Red Yeast Rice Noodles"
         },
         "baseQty": 130,
         "unit": "g"
@@ -208,7 +216,7 @@
         "name": {
           "en": "Turmeric Lotus Root Medallions",
           "vi": "Củ sen cắt lát ướp nghệ",
-          "ko": "강황 연근 메달리온"
+          "zh": "Turmeric Lotus Root Medallions"
         },
         "baseQty": 75,
         "unit": "g"
@@ -217,7 +225,7 @@
         "name": {
           "en": "Scored Shiitake Mushrooms",
           "vi": "Nấm đông cô khía hoa",
-          "ko": "칼집 낸 표고버섯"
+          "zh": "Scored Shiitake Mushrooms"
         },
         "baseQty": 90,
         "unit": "g"
@@ -226,7 +234,7 @@
         "name": {
           "en": "Star Anise & Ginger Infusion",
           "vi": "Nước dùng hoa hồi gừng nướng",
-          "ko": "팔각 생강 인퓨전 육수"
+          "zh": "Star Anise & Ginger Infusion"
         },
         "baseQty": 400,
         "unit": "ml"
@@ -235,7 +243,7 @@
         "name": {
           "en": "Sweet Thai Basil Leaves",
           "vi": "Lá húng quế tươi",
-          "ko": "스위트 타이 바질"
+          "zh": "Sweet Thai Basil Leaves"
         },
         "baseQty": 15,
         "unit": "g"
@@ -245,17 +253,17 @@
       {
         "en": "Steep roasted star anise, charred ginger slices, and dried beetroot ribbons in mountain spring water held at 78°C for four hours.",
         "vi": "Ủ hoa hồi nướng, gừng cháy cạnh và lát củ dền khô trong nước suối ở 78°C suốt bốn giờ.",
-        "ko": "구운 팔각과 생강, 건비트를 78°C의 맑은 물에 넣고 네 시간 동안 은근하게 우립니다."
+        "zh": "Steep roasted star anise, charred ginger slices, and dried beetroot ribbons in mountain spring water held at 78°C for four hours."
       },
       {
         "en": "Stain thin lotus root slices in fresh turmeric tea for 10 minutes, then pan-sear dry until lightly crisp.",
         "vi": "Ngâm lát củ sen mỏng trong trà nghệ tươi 10 phút rồi áp chảo khô cho cạnh hơi giòn.",
-        "ko": "얇게 썬 연근을 강황 우린 물에 10분간 담근 뒤 마른 팬에 가볍게 구워냅니다."
+        "zh": "Stain thin lotus root slices in fresh turmeric tea for 10 minutes, then pan-sear dry until lightly crisp."
       },
       {
         "en": "Coil cooked crimson noodles in a dark stoneware bowl, crown with shiitake and golden lotus medallions, and pour broth gently around the rim.",
         "vi": "Cuộn sợi bún đỏ vào tô gốm đen, xếp nấm đông cô cùng lát củ sen vàng và rót nước dùng quanh viền tô.",
-        "ko": "삶은 홍국 면을 흑유 그릇에 단정히 말고 표고와 연근을 올린 뒤 가장자리로 육수를 조용히 붓습니다."
+        "zh": "Coil cooked crimson noodles in a dark stoneware bowl, crown with shiitake and golden lotus medallions, and pour broth gently around the rim."
       }
     ]
   },
@@ -270,19 +278,23 @@
     "title": {
       "en": "Indigo Lotus Platter",
       "vi": "Đĩa Sen Chàm & Xôi Hoa Đậu Biếc",
-      "ko": "인디고 연근 플래터"
+      "zh": "靛蓝莲藕拼盘"
     },
     "italicKeyword": {
       "en": "Platter",
       "vi": "Đậu Biếc",
-      "ko": "플래터"
+      "zh": "拼盘"
     },
     "telemetry": {
       "kcal": 380,
       "prepMinutes": 15,
       "cookMinutes": 25,
       "tempCelsius": 54,
-      "tags": ["gluten-free", "botanical-dye", "active-study"]
+      "tags": [
+        "gluten-free",
+        "botanical-dye",
+        "active-study"
+      ]
     },
     "angles": [
       {
@@ -325,14 +337,14 @@
     "culinaryNote": {
       "en": "Steamed glutinous rice steeped in dried butterfly pea blossoms forms a vivid indigo mound, framed by crisp lotus root medallions, crispy shredded oyster mushrooms, and blanched sugar snap peas.",
       "vi": "Xôi nếp ngâm nước hoa đậu biếc tạo nên khối sắc chàm trầm lắng, được bao quanh bởi củ sen giòn, nấm bào ngư xé sợi áp chảo và đậu Hà Lan xanh mướt.",
-      "ko": "말린 버터플라이피 꽃잎에 우린 찹쌀을 쪄 낸 선명한 쪽빛 밥을 중심으로 바삭한 연근, 구운 느타리버섯, 데친 스냅피를 둘렀습니다."
+      "zh": "Steamed glutinous rice steeped in dried butterfly pea blossoms forms a vivid indigo mound, framed by crisp lotus root medallions, crispy shredded oyster mushrooms, and blanched sugar snap peas."
     },
     "ingredients": [
       {
         "name": {
           "en": "Glutinous Rice (Butterfly Pea Steeped)",
           "vi": "Gạo nếp ngâm hoa đậu biếc",
-          "ko": "버터플라이피 찹쌀"
+          "zh": "Glutinous Rice (Butterfly Pea Steeped)"
         },
         "baseQty": 150,
         "unit": "g"
@@ -341,7 +353,7 @@
         "name": {
           "en": "Shredded Oyster Mushroom",
           "vi": "Nấm bào ngư xé sợi",
-          "ko": "잘게 찢은 느타리버섯"
+          "zh": "Shredded Oyster Mushroom"
         },
         "baseQty": 120,
         "unit": "g"
@@ -350,7 +362,7 @@
         "name": {
           "en": "Fresh Lotus Root (Thinly Sliced)",
           "vi": "Củ sen tươi cắt lát mỏng",
-          "ko": "생 연근 (얇게 슬라이스)"
+          "zh": "Fresh Lotus Root (Thinly Sliced)"
         },
         "baseQty": 80,
         "unit": "g"
@@ -359,7 +371,7 @@
         "name": {
           "en": "Tamari & Toasted Sesame Reduction",
           "vi": "Sốt tamari mè rang cô đặc",
-          "ko": "타마리 참깨 리덕션"
+          "zh": "Tamari & Toasted Sesame Reduction"
         },
         "baseQty": 25,
         "unit": "ml"
@@ -368,7 +380,7 @@
         "name": {
           "en": "Sugar Snap Peas & Julienned Carrot",
           "vi": "Đậu Hà Lan & cà rốt thái sợi",
-          "ko": "스냅피와 채 썬 당근"
+          "zh": "Sugar Snap Peas & Julienned Carrot"
         },
         "baseQty": 90,
         "unit": "g"
@@ -378,17 +390,17 @@
       {
         "en": "Infuse warm filtered water with 8 dried butterfly pea flowers for ten minutes. Soak washed glutinous rice in the indigo liquor, then steam over bamboo for 20 minutes until glossy.",
         "vi": "Hãm 8 bông hoa đậu biếc khô trong nước ấm suốt 10 phút. Ngâm gạo nếp đã vo sạch rồi hấp xửng tre 20 phút đến khi hạt nếp bóng mềm.",
-        "ko": "따뜻한 정수에 말린 버터플라이피 꽃 8송이를 10분간 우린 뒤 씻은 찹쌀을 담가 대나무 찜기에 20분간 쪄냅니다."
+        "zh": "Infuse warm filtered water with 8 dried butterfly pea flowers for ten minutes. Soak washed glutinous rice in the indigo liquor, then steam over bamboo for 20 minutes until glossy."
       },
       {
         "en": "Tear oyster mushrooms into fine strands, dust lightly with tapioca starch, and crisp in a dry cast-iron skillet with tamari reduction and shallots until golden brown.",
         "vi": "Xé nấm bào ngư thành sợi mảnh, áo mỏng bột năng và áp chảo gang khô cùng sốt tamari, hành tím cho đến khi vàng giòn.",
-        "ko": "느타리버섯을 결대로 가늘게 찢어 타피오카 전분을 얇게 묻히고 타마리 소스와 샬롯을 넣어 마른 무쇠팬에 노릇하게 볶습니다."
+        "zh": "Tear oyster mushrooms into fine strands, dust lightly with tapioca starch, and crisp in a dry cast-iron skillet with tamari reduction and shallots until golden brown."
       },
       {
         "en": "Blanch lotus root medallions and snap peas for 45 seconds, shock in ice water, and arrange clockwise around the warm indigo rice on matte black stoneware.",
         "vi": "Chần củ sen và đậu Hà Lan trong 45 giây, ngâm nước đá rồi xếp vòng quanh đĩa xôi hoa đậu biếc trên gốm đen mờ.",
-        "ko": "연근과 스냅피를 45초간 데쳐 얼음물에 식힌 뒤 무광 흑유 접시에 따뜻한 쪽빛 밥을 중심으로 시계 방향으로 담아냅니다."
+        "zh": "Blanch lotus root medallions and snap peas for 45 seconds, shock in ice water, and arrange clockwise around the warm indigo rice on matte black stoneware."
       }
     ]
   },
@@ -403,19 +415,23 @@
     "title": {
       "en": "Heirloom Tomato Spaghetti",
       "vi": "Mì Ý Cà Chua Cổ & Húng Quế",
-      "ko": "에어룸 토마토 바질 스파게티"
+      "zh": "Heirloom Tomato Spaghetti"
     },
     "italicKeyword": {
       "en": "Spaghetti",
       "vi": "Húng Quế",
-      "ko": "스파게티"
+      "zh": "Spaghetti"
     },
     "telemetry": {
       "kcal": 410,
       "prepMinutes": 12,
       "cookMinutes": 18,
       "tempCelsius": 68,
-      "tags": ["olive-oil", "herbaceous", "whole-grain"]
+      "tags": [
+        "olive-oil",
+        "herbaceous",
+        "whole-grain"
+      ]
     },
     "angles": [
       {
@@ -452,14 +468,14 @@
     "culinaryNote": {
       "en": "Blistered heirloom cherry tomatoes collapse directly into starchy bronze-die pasta water and cold-pressed olive oil, emulsifying into a glossy botanical glaze scented with torn basil and cracked black pepper.",
       "vi": "Cà chua bi cổ chín mọng áp chảo vỡ nhẹ hòa cùng nước luộc mì giàu tinh bột và dầu ô liu ép lạnh, tạo lớp sốt bóng nhẹ thơm mùi húng quế xé tay.",
-      "ko": "살짝 그을린 에어룸 방울토마토를 전분기가 머문 면수와 냉압착 올리브유로 유화시켜 찢은 바질과 갓 간 흑후추 향을 입혔습니다."
+      "zh": "Blistered heirloom cherry tomatoes collapse directly into starchy bronze-die pasta water and cold-pressed olive oil, emulsifying into a glossy botanical glaze scented with torn basil and cracked black pepper."
     },
     "ingredients": [
       {
         "name": {
           "en": "Bronze-Die Spaghetti",
           "vi": "Mì ý spaghetti ép khuôn đồng",
-          "ko": "브론즈 다이 스파게티"
+          "zh": "Bronze-Die Spaghetti"
         },
         "baseQty": 110,
         "unit": "g"
@@ -468,7 +484,7 @@
         "name": {
           "en": "Heirloom Cherry Tomatoes",
           "vi": "Cà chua bi giống cổ",
-          "ko": "에어룸 방울토마토"
+          "zh": "Heirloom Cherry Tomatoes"
         },
         "baseQty": 160,
         "unit": "g"
@@ -477,7 +493,7 @@
         "name": {
           "en": "Cold-Pressed Olive Oil",
           "vi": "Dầu ô liu ép lạnh",
-          "ko": "냉압착 올리브 오일"
+          "zh": "Cold-Pressed Olive Oil"
         },
         "baseQty": 20,
         "unit": "ml"
@@ -486,7 +502,7 @@
         "name": {
           "en": "Shaved Garlic Confit",
           "vi": "Tỏi confit thái lát mỏng",
-          "ko": "저민 마늘 콩피"
+          "zh": "Shaved Garlic Confit"
         },
         "baseQty": 15,
         "unit": "g"
@@ -495,7 +511,7 @@
         "name": {
           "en": "Fresh Genovese Basil",
           "vi": "Lá húng quế Tây tươi",
-          "ko": "생 제노베제 바질"
+          "zh": "Fresh Genovese Basil"
         },
         "baseQty": 12,
         "unit": "g"
@@ -505,17 +521,17 @@
       {
         "en": "Warm shaved garlic slowly in olive oil until translucent, then blister halved heirloom tomatoes cut-side down.",
         "vi": "Làm ấm lát tỏi trong dầu ô liu đến khi trong nhẹ, sau đó áp chảo cà chua cắt đôi úp mặt xuống.",
-        "ko": "올리브 오일에 마늘을 약불로 천천히 익힌 뒤 반으로 자른 토마토 단면을 아래로 향하게 해 구워냅니다."
+        "zh": "Warm shaved garlic slowly in olive oil until translucent, then blister halved heirloom tomatoes cut-side down."
       },
       {
         "en": "Transfer al-dente spaghetti straight into the skillet with two ladles of pasta water and swirl until glossy.",
         "vi": "Chuyển mì luộc vừa chín tới vào chảo cùng hai vá nước luộc mì, đảo đều tay cho sốt bóng mượt.",
-        "ko": "알덴테로 삶은 스파게티와 면수 두 국자를 팬에 넣고 윤기가 돌 때까지 빠르게 유화시킵니다."
+        "zh": "Transfer al-dente spaghetti straight into the skillet with two ladles of pasta water and swirl until glossy."
       },
       {
         "en": "Fold in hand-torn basil off the heat and finish with flaky sea salt and freshly cracked Tellicherry pepper.",
         "vi": "Tắt bếp, trộn húng quế xé tay rồi rắc muối biển vảy và tiêu đen xay thô.",
-        "ko": "불을 끄고 손으로 찢은 바질을 버무려 플레이크 소금과 갓 간 흑후추로 마무리합니다."
+        "zh": "Fold in hand-torn basil off the heat and finish with flaky sea salt and freshly cracked Tellicherry pepper."
       }
     ]
   },
@@ -530,19 +546,23 @@
     "title": {
       "en": "Mushroom & Herb Tartines",
       "vi": "Bộ Ba Bánh Mì Nấm & Bơ Tươi",
-      "ko": "머쉬룸 아보카도 타르틴"
+      "zh": "Mushroom & Herb Tartines"
     },
     "italicKeyword": {
       "en": "Tartines",
       "vi": "Nấm & Bơ",
-      "ko": "타르틴"
+      "zh": "Tartines"
     },
     "telemetry": {
       "kcal": 395,
       "prepMinutes": 15,
       "cookMinutes": 12,
       "tempCelsius": 32,
-      "tags": ["sourdough", "afternoon", "raw-accent"]
+      "tags": [
+        "sourdough",
+        "afternoon",
+        "raw-accent"
+      ]
     },
     "angles": [
       {
@@ -579,14 +599,14 @@
     "culinaryNote": {
       "en": "Sourdough toasted in olive oil forms the base for whipped avocado with lime zest, thyme-caramelized button mushrooms, and halved heirloom cherry tomatoes with paper-thin radish.",
       "vi": "Bánh mì men tự nhiên nướng dầu ô liu nâng đỡ bơ nghiền vỏ chanh, nấm mỡ áp chảo lá xạ hương và cà chua bi cổ thái đôi kèm củ cải đỏ mỏng.",
-      "ko": "올리브유에 구운 사워도우 위에 라임 제스트를 더한 아보카도, 타임 향 버섯, 에어룸 토마토와 얇게 썬 래디쉬를 얹은 세 가지 구성입니다."
+      "zh": "Sourdough toasted in olive oil forms the base for whipped avocado with lime zest, thyme-caramelized button mushrooms, and halved heirloom cherry tomatoes with paper-thin radish."
     },
     "ingredients": [
       {
         "name": {
           "en": "Country Sourdough Slices",
           "vi": "Lát bánh mì men tự nhiên",
-          "ko": "컨트리 사워도우 슬라이스"
+          "zh": "Country Sourdough Slices"
         },
         "baseQty": 120,
         "unit": "g"
@@ -595,7 +615,7 @@
         "name": {
           "en": "Ripe Avocado & Lime Zest",
           "vi": "Bơ chín & vỏ chanh xanh",
-          "ko": "잘 익은 아보카도와 라임"
+          "zh": "Ripe Avocado & Lime Zest"
         },
         "baseQty": 95,
         "unit": "g"
@@ -604,7 +624,7 @@
         "name": {
           "en": "Caramelized Button Mushrooms",
           "vi": "Nấm mỡ áp chảo xạ hương",
-          "ko": "타임 양송이 버섯"
+          "zh": "Caramelized Button Mushrooms"
         },
         "baseQty": 110,
         "unit": "g"
@@ -613,7 +633,7 @@
         "name": {
           "en": "Heirloom Cherry Tomatoes",
           "vi": "Cà chua bi cổ",
-          "ko": "에어룸 방울토마토"
+          "zh": "Heirloom Cherry Tomatoes"
         },
         "baseQty": 85,
         "unit": "g"
@@ -623,17 +643,17 @@
       {
         "en": "Brush thick sourdough slices with olive oil and toast over medium heat until the crust turns deep bronze.",
         "vi": "Quét dầu ô liu lên lát bánh mì dày rồi nướng trên chảo vừa lửa cho đến khi vỏ vàng giòn.",
-        "ko": "두툼하게 썬 사워도우에 올리브유를 발라 겉면이 노릇한 갈색이 될 때까지 구워냅니다."
+        "zh": "Brush thick sourdough slices with olive oil and toast over medium heat until the crust turns deep bronze."
       },
       {
         "en": "Whip ripe avocado with fresh lime zest and parsley; separately sear sliced button mushrooms with lemon thyme.",
         "vi": "Đánh mịn bơ chín cùng vỏ chanh xanh và ngò tây; riêng nấm mỡ áp chảo với xạ hương chanh.",
-        "ko": "아보카도에 라임 제스트와 파슬리를 넣어 으깨고, 양송이 버섯은 레몬 타임과 함께 굽습니다."
+        "zh": "Whip ripe avocado with fresh lime zest and parsley; separately sear sliced button mushrooms with lemon thyme."
       },
       {
         "en": "Build each slice distinctly—avocado, mushroom, and tomato-radish—then serve immediately on matte slate.",
         "vi": "Trình bày riêng từng lát bánh theo ba sắc thái bơ, nấm và cà chua củ cải rồi dùng ngay trên đá đen mờ.",
-        "ko": "아보카도, 버섯, 토마토·래디쉬를 각각 다른 빵 조각에 올려 무광 슬레이트 접시에 바로 내어냅니다."
+        "zh": "Build each slice distinctly—avocado, mushroom, and tomato-radish—then serve immediately on matte slate."
       }
     ]
   },
@@ -648,19 +668,23 @@
     "title": {
       "en": "Kombu & Chive Broth",
       "vi": "Canh Phổ Tai & Hẹ Rừng Sáng Sớm",
-      "ko": "다시마와 야생 부추 맑은 국"
+      "zh": "Kombu & Chive Broth"
     },
     "italicKeyword": {
       "en": "Chive Broth",
       "vi": "Hẹ Rừng",
-      "ko": "맑은 국"
+      "zh": "Chive Broth"
     },
     "telemetry": {
       "kcal": 210,
       "prepMinutes": 10,
       "cookMinutes": 20,
       "tempCelsius": 85,
-      "tags": ["morning-ritual", "kombu", "steam-study"]
+      "tags": [
+        "morning-ritual",
+        "kombu",
+        "steam-study"
+      ]
     },
     "angles": [
       {
@@ -697,14 +721,14 @@
     "culinaryNote": {
       "en": "Twenty unhurried minutes of dried kelp, toasted daikon peels, and scored shiitake caps steeped in quiet darkness, poured scalding over chilled mung bean sprouts and garden chives.",
       "vi": "Hai mươi phút tĩnh lặng cùng phổ tai khô, vỏ củ cải trắng nướng và nấm đông cô khía hoa, chan nóng lên giá đỗ lạnh và lá hẹ vườn.",
-      "ko": "말린 다시마, 구운 무 껍질, 칼집 낸 표고버섯을 20분간 고요히 우려내 차가운 숙주와 정원 부추 위로 뜨겁게 부어 완성합니다."
+      "zh": "Twenty unhurried minutes of dried kelp, toasted daikon peels, and scored shiitake caps steeped in quiet darkness, poured scalding over chilled mung bean sprouts and garden chives."
     },
     "ingredients": [
       {
         "name": {
           "en": "Dried Hokkaido Kombu",
           "vi": "Phổ tai khô Hokkaido",
-          "ko": "건다시마"
+          "zh": "Dried Hokkaido Kombu"
         },
         "baseQty": 18,
         "unit": "g"
@@ -713,7 +737,7 @@
         "name": {
           "en": "Toasted Daikon Peels",
           "vi": "Vỏ củ cải trắng nướng",
-          "ko": "구운 무 껍질"
+          "zh": "Toasted Daikon Peels"
         },
         "baseQty": 55,
         "unit": "g"
@@ -722,7 +746,7 @@
         "name": {
           "en": "Chilled Mung Bean Sprouts",
           "vi": "Giá đỗ ướp lạnh",
-          "ko": "차가운 숙주나물"
+          "zh": "Chilled Mung Bean Sprouts"
         },
         "baseQty": 70,
         "unit": "g"
@@ -731,7 +755,7 @@
         "name": {
           "en": "Garden Chives (Snipped)",
           "vi": "Hẹ vườn cắt khúc",
-          "ko": "야생 부추"
+          "zh": "Garden Chives (Snipped)"
         },
         "baseQty": 25,
         "unit": "g"
@@ -741,17 +765,17 @@
       {
         "en": "Cold-steep kombu overnight, then bring gently to 85°C with toasted daikon peels and remove kelp before boiling.",
         "vi": "Ngâm lạnh phổ tai qua đêm, sau đó đun nhẹ đến 85°C cùng vỏ củ cải nướng và vớt phổ tai trước khi nước sôi.",
-        "ko": "다시마를 하룻밤 냉침한 뒤 구운 무 껍질을 넣고 85°C까지 은근히 데워 끓기 직전 건져냅니다."
+        "zh": "Cold-steep kombu overnight, then bring gently to 85°C with toasted daikon peels and remove kelp before boiling."
       },
       {
         "en": "Arrange rice noodles, chilled bean sprouts, and scored shiitake caps inside a deep ceramic vessel.",
         "vi": "Xếp bún gạo, giá đỗ lạnh và nấm đông cô khía hoa vào tô gốm sâu lòng.",
-        "ko": "깊은 도자기 볼에 쌀국수, 차가운 숙주, 칼집 낸 표고버섯을 차곡차곡 담습니다."
+        "zh": "Arrange rice noodles, chilled bean sprouts, and scored shiitake caps inside a deep ceramic vessel."
       },
       {
         "en": "Pour clear steaming broth tableside and finish with hand-snipped garden chives.",
         "vi": "Chan nước dùng nóng bốc khói tại bàn và rắc hẹ vườn cắt tay.",
-        "ko": "김이 피어오르는 맑은 육수를 붓고 손으로 자른 부추를 올려 마무리합니다."
+        "zh": "Pour clear steaming broth tableside and finish with hand-snipped garden chives."
       }
     ]
   },
@@ -766,19 +790,23 @@
     "title": {
       "en": "Kimchi & Enoki Noodles",
       "vi": "Mì Kiều Mạch Kim Chi & Nấm Kim Châm",
-      "ko": "묵은지 팽이버섯 메밀국수"
+      "zh": "Kimchi & Enoki Noodles"
     },
     "italicKeyword": {
       "en": "Enoki Noodles",
       "vi": "Kim Chi",
-      "ko": "메밀국수"
+      "zh": "Enoki Noodles"
     },
     "telemetry": {
       "kcal": 360,
       "prepMinutes": 14,
       "cookMinutes": 18,
       "tempCelsius": 62,
-      "tags": ["fermented", "cast-iron", "spicy"]
+      "tags": [
+        "fermented",
+        "cast-iron",
+        "spicy"
+      ]
     },
     "angles": [
       {
@@ -815,14 +843,14 @@
     "culinaryNote": {
       "en": "Three-week aged vegan kimchi brings bright acidity to buckwheat noodles without a drop of fish sauce, crowned with dry-seared enoki clusters crisped like lace in cast iron.",
       "vi": "Kim chi thuần chay ủ ba tuần mang vị chua thanh sắc nét cho sợi mì kiều mạch, kết hợp cụm nấm kim châm ép áp chảo gang giòn tan như ren.",
-      "ko": "젓갈 없이 3주간 숙성한 비건 김치가 메밀국수에 산뜻한 산미를 더하고, 무쇠팬에 바삭하게 눌러 구운 팽이버섯이 고소한 식감을 완성합니다."
+      "zh": "Three-week aged vegan kimchi brings bright acidity to buckwheat noodles without a drop of fish sauce, crowned with dry-seared enoki clusters crisped like lace in cast iron."
     },
     "ingredients": [
       {
         "name": {
           "en": "Buckwheat Noodles",
           "vi": "Mì kiều mạch",
-          "ko": "메밀국수"
+          "zh": "Buckwheat Noodles"
         },
         "baseQty": 120,
         "unit": "g"
@@ -831,7 +859,7 @@
         "name": {
           "en": "Aged Vegan Kimchi",
           "vi": "Kim chi thuần chay ủ 3 tuần",
-          "ko": "숙성 비건 김치"
+          "zh": "Aged Vegan Kimchi"
         },
         "baseQty": 95,
         "unit": "g"
@@ -840,7 +868,7 @@
         "name": {
           "en": "Enoki Mushroom Clusters",
           "vi": "Cụm nấm kim châm tươi",
-          "ko": "팽이버섯 송이"
+          "zh": "Enoki Mushroom Clusters"
         },
         "baseQty": 100,
         "unit": "g"
@@ -849,7 +877,7 @@
         "name": {
           "en": "Pan-Crisped Golden Tofu",
           "vi": "Đậu hũ áp chảo vàng",
-          "ko": "노릇하게 구운 두부"
+          "zh": "Pan-Crisped Golden Tofu"
         },
         "baseQty": 85,
         "unit": "g"
@@ -859,17 +887,17 @@
       {
         "en": "Press enoki clusters firmly in a dry cast-iron pan until moisture evaporates and edges crisp like golden lace.",
         "vi": "Ép chặt cụm nấm kim châm trên chảo gang khô đến khi bay hơi nước và rìa nấm vàng giòn.",
-        "ko": "마른 무쇠팬에 팽이버섯 송이를 꾹 눌러 수분을 날리며 가장자리가 레이스처럼 바삭해질 때까지 굽습니다."
+        "zh": "Press enoki clusters firmly in a dry cast-iron pan until moisture evaporates and edges crisp like golden lace."
       },
       {
         "en": "Toss chilled buckwheat noodles with finely chopped fermented kimchi, brine, and toasted perilla oil.",
         "vi": "Trộn mì kiều mạch nguội cùng kim chi băm nhỏ, nước ngâm chua và dầu tía tô rang.",
-        "ko": "찬물에 헹군 메밀면을 잘게 썬 비건 김치와 국물, 들기름에 고루 버무립니다."
+        "zh": "Toss chilled buckwheat noodles with finely chopped fermented kimchi, brine, and toasted perilla oil."
       },
       {
         "en": "Stack golden tofu and crispy enoki on matte black stoneware, letting natural ochre and crimson pigments speak cleanly.",
         "vi": "Xếp đậu hũ vàng và nấm kim châm giòn lên gốm đen mờ để sắc đỏ cam tự nhiên nổi bật.",
-        "ko": "무광 블랙 그릇에 두부와 바삭한 팽이버섯을 얹어 자연스러운 붉은빛과 황토빛을 강조해 담아냅니다."
+        "zh": "Stack golden tofu and crispy enoki on matte black stoneware, letting natural ochre and crimson pigments speak cleanly."
       }
     ]
   },
@@ -884,19 +912,23 @@
     "title": {
       "en": "Truffle & Sage Study",
       "vi": "Nấm Truffle Đen & Lá Xô Thơm",
-      "ko": "블랙 트러플과 세이지 스터디"
+      "zh": "Truffle & Sage Study"
     },
     "italicKeyword": {
       "en": "Sage Study",
       "vi": "Xô Thơm",
-      "ko": "세이지 스터디"
+      "zh": "Sage Study"
     },
     "telemetry": {
       "kcal": 245,
       "prepMinutes": 10,
       "cookMinutes": 15,
       "tempCelsius": 42,
-      "tags": ["savory-sweet", "truffle", "winter-archive"]
+      "tags": [
+        "savory-sweet",
+        "truffle",
+        "winter-archive"
+      ]
     },
     "angles": [
       {
@@ -933,14 +965,14 @@
     "culinaryNote": {
       "en": "A quiet closing study marrying dark cacao ganache infused with fresh garden sage, roasted hazelnut oil, and paper-thin shavings of winter black truffle.",
       "vi": "Một nghiên cứu kết thúc trầm lắng kết hợp ganache cacao đen ủ lá xô thơm tươi, dầu hạt phỉ rang và lát nấm truffle đen mùa đông thái mỏng.",
-      "ko": "신선한 정원 세이지를 우린 다크 카카오 가나슈에 구운 헤이즐넛 오일과 얇게 저민 겨울 블랙 트러플을 더한 고요한 피날레입니다."
+      "zh": "A quiet closing study marrying dark cacao ganache infused with fresh garden sage, roasted hazelnut oil, and paper-thin shavings of winter black truffle."
     },
     "ingredients": [
       {
         "name": {
           "en": "Dark Cacao Paste (75%)",
           "vi": "Cacao đen nguyên chất (75%)",
-          "ko": "다크 카카오 페이스트 (75%)"
+          "zh": "Dark Cacao Paste (75%)"
         },
         "baseQty": 90,
         "unit": "g"
@@ -949,7 +981,7 @@
         "name": {
           "en": "Fresh Garden Sage Leaves",
           "vi": "Lá xô thơm tươi",
-          "ko": "생 세이지 잎"
+          "zh": "Fresh Garden Sage Leaves"
         },
         "baseQty": 10,
         "unit": "g"
@@ -958,7 +990,7 @@
         "name": {
           "en": "Winter Black Truffle",
           "vi": "Nấm truffle đen mùa đông",
-          "ko": "겨울 블랙 트러플"
+          "zh": "Winter Black Truffle"
         },
         "baseQty": 12,
         "unit": "g"
@@ -967,7 +999,7 @@
         "name": {
           "en": "Roasted Hazelnut Milk",
           "vi": "Sữa hạt phỉ rang",
-          "ko": "구운 헤이즐넛 밀크"
+          "zh": "Roasted Hazelnut Milk"
         },
         "baseQty": 120,
         "unit": "ml"
@@ -977,17 +1009,17 @@
       {
         "en": "Steep bruised sage leaves in gently warmed roasted hazelnut milk for fifteen minutes, then strain cleanly.",
         "vi": "Ủ lá xô thơm vò nhẹ trong sữa hạt phỉ ấm suốt 15 phút rồi lọc kỹ.",
-        "ko": "으깬 세이지 잎을 따뜻하게 데운 헤이즐넛 밀크에 15분간 우린 뒤 곱게 거릅니다."
+        "zh": "Steep bruised sage leaves in gently warmed roasted hazelnut milk for fifteen minutes, then strain cleanly."
       },
       {
         "en": "Emulsify over finely chopped 75% dark cacao paste until satin smooth, resting chilled for two hours.",
         "vi": "Đổ sữa nóng lên cacao đen cắt nhỏ, khuấy nhũ hóa mượt mịn rồi để lạnh hai giờ.",
-        "ko": "곱게 다진 75% 다크 카카오에 부어 매끄럽게 유화시킨 후 두 시간 동안 차갑게 굳힙니다."
+        "zh": "Emulsify over finely chopped 75% dark cacao paste until satin smooth, resting chilled for two hours."
       },
       {
         "en": "Spoon onto dark ceramic, crown with one crisp sage leaf, and shave black truffle directly before serving.",
         "vi": "Múc lên gốm đen, điểm một lá xô thơm giòn và bào mỏng nấm truffle đen ngay trước khi thưởng thức.",
-        "ko": "어두운 세라믹 플레이트에 담아 바삭한 세이지 잎을 올리고 서빙 직전 블랙 트러플을 얇게 저며 얹습니다."
+        "zh": "Spoon onto dark ceramic, crown with one crisp sage leaf, and shave black truffle directly before serving."
       }
     ]
   }

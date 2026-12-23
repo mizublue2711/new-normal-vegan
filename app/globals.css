@@ -20,9 +20,9 @@
   --spacing-section: 64px;
   --spacing-page-margin: 24px;
 
-  --font-display: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
-  --font-headline: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
-  --font-body: "Pretendard", var(--font-noto-sans-kr), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-newsreader), var(--font-noto-serif-sc), Georgia, serif;
+  --font-headline: var(--font-newsreader), var(--font-noto-serif-sc), Georgia, serif;
+  --font-body: "Pretendard", var(--font-noto-sans-sc), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-telemetry: var(--font-jetbrains-mono), monospace;
 
   --radius-none: 0px;
@@ -112,7 +112,7 @@ body {
 
 /* Semantic Multilingual Editorial Typography */
 .type-display-hero {
-  font-family: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
+  font-family: var(--font-newsreader), var(--font-noto-serif-sc), Georgia, serif;
   font-size: clamp(2.15rem, 6vw, 5.5rem);
   line-height: 1.14;
   font-weight: 400;
@@ -126,7 +126,7 @@ body {
 }
 
 .type-display-dish {
-  font-family: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
+  font-family: var(--font-newsreader), var(--font-noto-serif-sc), Georgia, serif;
   font-size: clamp(1.75rem, 2.6vw, 2.5rem);
   line-height: 1.18;
   font-weight: 400;
@@ -140,14 +140,14 @@ body {
 }
 
 .type-headline-story {
-  font-family: var(--font-newsreader), var(--font-noto-serif-kr), Georgia, serif;
+  font-family: var(--font-newsreader), var(--font-noto-serif-sc), Georgia, serif;
   font-size: clamp(1.5rem, 2vw, 1.75rem);
   line-height: 1.2;
   font-weight: 400;
 }
 
 .type-body-narrative {
-  font-family: "Pretendard", var(--font-noto-sans-kr), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Pretendard", var(--font-noto-sans-sc), -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16.5px;
   line-height: 1.75;
   color: rgba(242, 239, 233, 0.85);
@@ -159,8 +159,9 @@ body {
   }
 }
 
-:lang(ko) {
-  word-break: keep-all;
+:lang(zh-CN),
+:lang(zh) {
+  line-break: strict;
 }
 
 .type-telemetry-tag {

@@ -10,7 +10,7 @@ import { TelemetryTag } from '@/components/primitives/TelemetryTag';
 const LANG_OPTIONS: Array<{ code: Locale; label: string }> = [
   { code: 'en', label: 'EN' },
   { code: 'vi', label: 'VI' },
-  { code: 'ko', label: 'KR' },
+  { code: 'zh', label: 'CN' },
 ];
 
 export function HudHeader() {

@@ -30,6 +30,64 @@ interface WordToken {
   dir: -1 | 1;
 }
 
+const CJK_REGEX = /[\u4e00-\u9fff]/;
+const PUNCT_ONLY_REGEX = /^[\s,，、。：；！？·—–\-&]+$/;
+
+function chunkCjkFallback(text: string): string[] {
+  const chars = Array.from(text.trim());
+  if (chars.length <= 2) return chars.length ? [chars.join('')] : [];
+  const targetSize = chars.length <= 5 ? 2 : chars.length <= 9 ? 3 : 4;
+  const chunks: string[] = [];
+  for (let i = 0; i < chars.length; i += targetSize) {
+    chunks.push(chars.slice(i, i + targetSize).join(''));
+  }
+  // Avoid an orphan 1-char trailing chunk by merging it into the previous chunk
+  if (chunks.length > 1 && Array.from(chunks[chunks.length - 1]).length === 1) {
+    const last = chunks.pop()!;
+    chunks[chunks.length - 1] += last;
+  }
+  return chunks;
+}
+
+function segmentTextToTokens(text: string, isCjk: boolean): string[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  if (!isCjk) {
+    return trimmed.split(/\s+/).filter(Boolean);
+  }
+
+  let rawTokens: string[] = [];
+  const IntlWithSegmenter = Intl as typeof Intl & {
+    Segmenter?: new (
+      locale?: string,
+      options?: { granularity?: 'grapheme' | 'word' | 'sentence' }
+    ) => { segment(input: string): Iterable<{ segment: string; isWordLike?: boolean }> };
+  };
+
+  if (typeof IntlWithSegmenter.Segmenter === 'function') {
+    const segmenter = new IntlWithSegmenter.Segmenter('zh-CN', {
+      granularity: 'word',
+    });
+    for (const part of segmenter.segment(trimmed)) {
+      const seg = part.segment.trim();
+      if (!seg) continue;
+      if (PUNCT_ONLY_REGEX.test(seg) && rawTokens.length > 0) {
+        rawTokens[rawTokens.length - 1] += seg;
+      } else {
+        rawTokens.push(seg);
+      }
+    }
+  } else {
+    rawTokens = chunkCjkFallback(trimmed);
+  }
+
+  // If Intl.Segmenter returned a single long token (or empty), split it balanced for smooth parting
+  if (rawTokens.length === 1 && Array.from(rawTokens[0]).length >= 4) {
+    return chunkCjkFallback(rawTokens[0]);
+  }
+  return rawTokens;
+}
+
 function smoothstep(edge0: number, edge1: number, x: number): number {
   const t = Math.min(1, Math.max(0, (x - edge0) / Math.max(0.0001, edge1 - edge0)));
   return t * t * (3 - 2 * t);
@@ -115,6 +173,8 @@ export function ScrollPartingHeadline({
     offset: ['start end', 'end start'],
   });
 
+  const isCjk = useMemo(() => CJK_REGEX.test(title), [title]);
+
   const tokens = useMemo<WordToken[]>(() => {
     const { before, italic, after } = splitTitleByKeyword(title, italicKeyword);
     const segments: Array<{ text: string; isItalic: boolean }> = [
@@ -125,7 +185,7 @@ export function ScrollPartingHeadline({
 
     const flat: Array<{ text: string; isItalic: boolean }> = [];
     for (const seg of segments) {
-      const parts = seg.text.trim().split(/\s+/).filter(Boolean);
+      const parts = segmentTextToTokens(seg.text, isCjk);
       for (const part of parts) {
         flat.push({ text: part, isItalic: seg.isItalic });
       }
@@ -139,7 +199,7 @@ export function ScrollPartingHeadline({
       isItalic: item.isItalic,
       dir: idx < mid ? -1 : 1,
     }));
-  }, [title, italicKeyword]);
+  }, [title, italicKeyword, isCjk]);
 
   return (
     <div ref={localRef} className="w-full overflow-x-clip px-6 sm:px-10 md:px-16">
@@ -148,7 +208,8 @@ export function ScrollPartingHeadline({
         className={cn(
           'font-display font-normal tracking-[-0.02em] text-cream text-center text-balance',
           'text-[clamp(1.65rem,4.2vw,4.1rem)] leading-[1.18] py-[0.08em]',
-          'flex flex-wrap items-baseline justify-center gap-x-[0.3em] gap-y-[0.08em]',
+          'flex flex-wrap items-baseline justify-center gap-y-[0.08em]',
+          isCjk ? 'gap-x-[0.06em]' : 'gap-x-[0.3em]',
           className
         )}
       >

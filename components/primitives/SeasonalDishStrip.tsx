@@ -487,7 +487,7 @@ export function SeasonalDishStrip({
         </div>
 
         {/* Bottom Timeline Ruler: full-width cleared above pill on mobile; right-cleared beside pill on sm/md+ */}
-        <div className="px-gutter-md md:px-gutter-lg pt-gutter-sm pb-16 sm:pb-gutter-md md:pb-gutter-lg bg-botanical/90 backdrop-blur-[2px] border-t border-moss shrink-0">
+        <div className="relative z-10 px-gutter-md md:px-gutter-lg pt-gutter-sm pb-20 sm:pb-gutter-md md:pb-gutter-lg bg-botanical/95 backdrop-blur-[2px] border-t border-moss shrink-0">
           <div
             data-slot="timeline-ruler"
             aria-label={`${mastheadLabel} timeline ${firstId} to ${lastId}`}

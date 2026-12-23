@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import {
   Newsreader,
-  Noto_Serif_KR,
-  Noto_Sans_KR,
+  Noto_Serif_SC,
+  Noto_Sans_SC,
   JetBrains_Mono,
 } from 'next/font/google';
 import './globals.css';
@@ -15,23 +15,22 @@ const newsreader = Newsreader({
   display: 'swap',
 });
 
-const notoSerifKR = Noto_Serif_KR({
+const notoSerifSC = Noto_Serif_SC({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-noto-serif-kr',
+  variable: '--font-noto-serif-sc',
   display: 'swap',
 });
 
-const notoSansKR = Noto_Sans_KR({
+const notoSansSC = Noto_Sans_SC({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-noto-sans-kr',
+  variable: '--font-noto-sans-sc',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
 });
@@ -62,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${newsreader.variable} ${notoSerifKR.variable} ${notoSansKR.variable} ${jetbrainsMono.variable}`}
+      className={`dark scroll-smooth ${newsreader.variable} ${notoSerifSC.variable} ${notoSansSC.variable} ${jetbrainsMono.variable}`}
     >
       <body
         suppressHydrationWarning

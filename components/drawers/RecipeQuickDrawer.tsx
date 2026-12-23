@@ -50,12 +50,12 @@ export function RecipeQuickDrawer() {
             duration: BotanicalNoirTheme.motion.duration.drawerEnter,
             ease: BotanicalNoirTheme.motion.easing.drawerEnter,
           }}
-          className="fixed inset-0 z-50 glass-corridor flex flex-col overflow-hidden"
+          className="fixed inset-0 z-50 bg-abyss/95 backdrop-blur-md flex flex-col overflow-hidden"
         >
           {/* Drawer Top Bar */}
-          <div className="h-14 border-b border-moss px-gutter-md md:px-gutter-lg flex items-center justify-between gap-gutter-sm shrink-0">
+          <div className="h-14 bg-abyss border-b border-moss px-gutter-md md:px-gutter-lg flex items-center justify-between gap-gutter-sm shrink-0">
             <TelemetryTag tone="chlorophyll">
-              {`[ ${copy.recipePrefix} // #${activeDish.id} • 100% PLANT-BASED ]`}
+              {`[ ${copy.recipePrefix} // #${activeDish.id} • ${copy.plantBasedBadge} ]`}
             </TelemetryTag>
             <button
               type="button"

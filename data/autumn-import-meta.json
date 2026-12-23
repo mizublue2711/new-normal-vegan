@@ -6,47 +6,92 @@
     "title": {
       "en": "Beetroot Spaghetti & Toasted Walnuts",
       "vi": "Mì Ý Củ Dền & Hạt Óc Chó Nướng",
-      "ko": "비트루트 스파게티와 구운 호두"
+      "zh": "甜菜根意面与烤核桃"
     },
     "italicKeyword": {
       "en": "Beetroot",
       "vi": "Củ Dền",
-      "ko": "비트루트"
+      "zh": "甜菜根"
     },
     "telemetry": {
       "kcal": 410,
       "prepMinutes": 15,
       "cookMinutes": 20,
       "tempCelsius": 72,
-      "tags": ["autumn", "beetroot", "walnut", "pasta"]
+      "tags": [
+        "autumn",
+        "beetroot",
+        "walnut",
+        "pasta"
+      ]
     },
     "culinaryNote": {
       "en": "Slow-roasted crimson beetroot blended velvety smooth wraps al dente spaghetti, brightened with lemon thyme, curly garden parsley, and warm toasted walnuts against matte black stoneware.",
       "vi": "Củ dền đỏ nướng chậm xay mịn óng ả áo đều từng sợi mì Ý dai vừa, điểm lá xạ hương chanh, ngò tây xoăn tươi và hạt óc chó rang thơm trên đĩa gốm đen mờ.",
-      "ko": "천천히 구운 붉은 비트를 부드럽게 갈아 알 덴테 스파게티에 감고, 레몬 타임과 컬리 파슬리, 구운 호두를 곁들여 무광 흑유 접시에 담아냈습니다."
+      "zh": "慢烤绯红甜菜根搅打至丝绒般绵密，均匀裹住弹牙意面，佐以柠檬百里香、皱叶欧芹与香烤核桃仁，盛于哑光黑釉盘中。"
     },
     "ingredients": [
-      { "name": { "en": "Durum wheat spaghetti", "vi": "Mì Ý lúa mì cứng", "ko": "듀럼밀 스파게티면" }, "baseQty": 120, "unit": "g" },
-      { "name": { "en": "Roasted beetroot", "vi": "Củ dền đỏ nướng", "ko": "구운 비트" }, "baseQty": 150, "unit": "g" },
-      { "name": { "en": "Toasted walnut halves", "vi": "Hạt óc chó rang", "ko": "구운 호두" }, "baseQty": 25, "unit": "g" },
-      { "name": { "en": "Curly parsley & thyme", "vi": "Ngò tây xoăn & xạ hương", "ko": "컬리 파슬리와 타임" }, "baseQty": 10, "unit": "g" },
-      { "name": { "en": "Extra-virgin olive oil", "vi": "Dầu ô liu nguyên chất", "ko": "엑스트라 버진 올리브유" }, "baseQty": 15, "unit": "ml" }
+      {
+        "name": {
+          "en": "Durum wheat spaghetti",
+          "vi": "Mì Ý lúa mì cứng",
+          "zh": "杜兰小麦意面"
+        },
+        "baseQty": 120,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Roasted beetroot",
+          "vi": "Củ dền đỏ nướng",
+          "zh": "慢烤甜菜根"
+        },
+        "baseQty": 150,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Toasted walnut halves",
+          "vi": "Hạt óc chó rang",
+          "zh": "烤核桃仁"
+        },
+        "baseQty": 25,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Curly parsley & thyme",
+          "vi": "Ngò tây xoăn & xạ hương",
+          "zh": "皱叶欧芹与百里香"
+        },
+        "baseQty": 10,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Extra-virgin olive oil",
+          "vi": "Dầu ô liu nguyên chất",
+          "zh": "特级初榨橄榄油"
+        },
+        "baseQty": 15,
+        "unit": "ml"
+      }
     ],
     "steps": [
       {
         "en": "Roast wrapped beetroot until tender; reserve two thin raw-cut medallions and blend the rest with olive oil and a splash of pasta water into a silk emulsion.",
         "vi": "Nướng củ dền bọc kín đến khi mềm; giữ lại hai lát mỏng trang trí rồi xay nhuyễn phần còn lại với dầu ô liu và chút nước luộc mì.",
-        "ko": "비트를 부드럽게 굽고, 장식용 얇은 슬라이스 두 장을 남긴 뒤 올리브유와 면수를 더해 실크처럼 곱게 갈아줍니다."
+        "zh": "将甜菜根包裹烤至软嫩；预留两片薄切装饰，其余与橄榄油和少许煮面水搅打成丝绒般顺滑的酱汁。"
       },
       {
         "en": "Boil spaghetti until al dente, then toss gently off-heat in the warm beetroot emulsion until every strand glistens crimson.",
         "vi": "Luộc mì vừa chín tới rồi đảo nhẹ ngoài lửa với sốt củ dền ấm cho đến khi sợi mì thấm đều sắc đỏ thẫm.",
-        "ko": "알 덴테로 삶은 스파게티를 불을 끈 상태에서 따뜻한 비트 소스에 부드럽게 버무립니다."
+        "zh": "将意面煮至弹牙，离火后拌入温热的甜菜根酱汁中，使每根面条均匀裹上绯红色泽。"
       },
       {
         "en": "Nest on a matte black plate and finish with crushed toasted walnuts, lemon thyme sprigs, parsley, and crisp beetroot discs.",
         "vi": "Cuộn gọn trên đĩa đen mờ, hoàn thiện cùng hạt óc chó rang giập, nhánh xạ hương chanh, ngò tây và lát củ dền mỏng.",
-        "ko": "무광 흑유 접시에 둥글게 담아 구운 호두, 타임, 파슬리, 얇은 비트 슬라이스로 마무리합니다."
+        "zh": "将意面盘于哑光黑盘中，点缀烤核桃碎、柠檬百里香嫩枝、欧芹与脆甜菜根圆片。"
       }
     ]
   },
@@ -57,47 +102,92 @@
     "title": {
       "en": "Butterfly Pea Noodles & Star Anise Broth",
       "vi": "Mì Hoa Đậu Biếc & Nước Dùng Hoa Hồi",
-      "ko": "버터플라이피 누들과 팔각 채수"
+      "zh": "蝶豆花面与八角清汤"
     },
     "italicKeyword": {
       "en": "Butterfly Pea",
       "vi": "Hoa Đậu Biếc",
-      "ko": "버터플라이피"
+      "zh": "蝶豆花"
     },
     "telemetry": {
       "kcal": 340,
       "prepMinutes": 15,
       "cookMinutes": 25,
       "tempCelsius": 80,
-      "tags": ["autumn", "butterfly-pea", "star-anise", "lotus-root"]
+      "tags": [
+        "autumn",
+        "butterfly-pea",
+        "star-anise",
+        "lotus-root"
+      ]
     },
     "culinaryNote": {
       "en": "Rice vermicelli steeped in dried butterfly pea petals shifts to twilight violet beneath a fragrant broth of star anise, king oyster and shimeji mushrooms, crisp lotus root, and charred red pepper.",
       "vi": "Sợi bún gạo nhuộm hoa đậu biếc mang sắc tím chạng vạng nổi bật giữa nước dùng hoa hồi thơm dịu, nấm đùi gà, nấm linh chi nâu, lát củ sen giòn và ớt chuông đỏ.",
-      "ko": "말린 버터플라이피 꽃잎으로 물들인 보랏빛 쌀국수에 팔각 향 채수, 새송이와 만가닥 버섯, 아삭한 연근, 붉은 파프리카를 올린 가을 면 요리입니다."
+      "zh": "以整颗八角慢熬出澄澈高汤，将细米粉染作暮色紫罗兰，配以杏鲍菇、蟹味菇、红甜椒花瓣、嫩脆莲藕与庭院香草。"
     },
     "ingredients": [
-      { "name": { "en": "Rice vermicelli", "vi": "Bún gạo sợi mảnh", "ko": "쌀국수 면" }, "baseQty": 100, "unit": "g" },
-      { "name": { "en": "Dried butterfly pea flowers", "vi": "Hoa đậu biếc khô", "ko": "말린 버터플라이피 꽃" }, "baseQty": 6, "unit": "g" },
-      { "name": { "en": "King oyster & shimeji mushrooms", "vi": "Nấm đùi gà & nấm linh chi", "ko": "새송이 및 만가닥 버섯" }, "baseQty": 90, "unit": "g" },
-      { "name": { "en": "Sliced lotus root", "vi": "Củ sen thái lát", "ko": "연근 슬라이스" }, "baseQty": 40, "unit": "g" },
-      { "name": { "en": "Whole star anise", "vi": "Hoa hồi nguyên bông", "ko": "통팔각" }, "baseQty": 2, "unit": "pcs" }
+      {
+        "name": {
+          "en": "Rice vermicelli",
+          "vi": "Bún gạo sợi mảnh",
+          "zh": "细米粉"
+        },
+        "baseQty": 100,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Dried butterfly pea flowers",
+          "vi": "Hoa đậu biếc khô",
+          "zh": "干蝶豆花"
+        },
+        "baseQty": 6,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "King oyster & shimeji mushrooms",
+          "vi": "Nấm đùi gà & nấm linh chi",
+          "zh": "杏鲍菇与蟹味菇"
+        },
+        "baseQty": 90,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Sliced lotus root",
+          "vi": "Củ sen thái lát",
+          "zh": "薄切莲藕"
+        },
+        "baseQty": 40,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Whole star anise",
+          "vi": "Hoa hồi nguyên bông",
+          "zh": "整颗八角"
+        },
+        "baseQty": 2,
+        "unit": "pcs"
+      }
     ],
     "steps": [
       {
         "en": "Simmer vegetable trimmings with whole star anise into a clear amber broth, poaching the king oyster and shimeji mushrooms until tender.",
         "vi": "Ninh nước dùng rau củ cùng hoa hồi cho trong thơm, chần nấm đùi gà và nấm linh chi đến khi vừa chín ngọt.",
-        "ko": "채소 육수에 통팔각을 넣어 맑게 끓인 뒤 새송이와 만가닥 버섯을 살짝 데쳐 건집니다."
+        "zh": "用时蔬边角与整颗八角慢熬出澄澈琥珀高汤，将杏鲍菇与蟹味菇轻煮至柔嫩。"
       },
       {
         "en": "Steep rice noodles in warm butterfly pea infusion until luminous violet, drain well, and coil in the center of a wave-patterned ceramic bowl.",
         "vi": "Ngâm bún gạo trong nước hoa đậu biếc ấm cho lên sắc tím xanh tự nhiên, để ráo rồi cuộn tròn giữa tô gốm họa tiết sóng.",
-        "ko": "따뜻한 버터플라이피 우림물에 면을 담가 보랏빛으로 물들인 뒤 물기를 빼고 그릇 가운데 담습니다."
+        "zh": "将细米粉浸入温热蝶豆花茶汤至呈通透紫罗兰色，沥干后盘于波纹瓷碗中央。"
       },
       {
         "en": "Arrange mushrooms, red bell pepper petals, star anise, and blanched lotus root crowned with fresh herbs; ladle warm broth gently around the edge.",
         "vi": "Xếp nấm, ớt chuông đỏ, hoa hồi và lát củ sen điểm rau thơm lên trên; chan nhẹ nước dùng ấm quanh viền tô.",
-        "ko": "버섯, 붉은 파프리카, 팔각, 연근과 허브를 정갈히 올린 뒤 따뜻한 채수를 가장자리로 천천히 붓습니다."
+        "zh": "码放菌菇、红甜椒花瓣、八角与焯水莲藕，点缀新鲜香草后沿碗边缓缓淋入温热高汤。"
       }
     ]
   },
@@ -108,47 +198,92 @@
     "title": {
       "en": "Autumn Persimmon & Pine Nut Salad",
       "vi": "Salad Hồng Giòn Mùa Thu & Hạt Thông",
-      "ko": "가을 단감과 잣 샐러드"
+      "zh": "秋日甜柿松子沙拉"
     },
     "italicKeyword": {
       "en": "Persimmon",
       "vi": "Hồng Giòn",
-      "ko": "단감"
+      "zh": "甜柿"
     },
     "telemetry": {
       "kcal": 245,
       "prepMinutes": 12,
       "cookMinutes": 0,
       "tempCelsius": 16,
-      "tags": ["autumn", "persimmon", "pine-nut", "raw"]
+      "tags": [
+        "autumn",
+        "persimmon",
+        "pine-nut",
+        "raw"
+      ]
     },
     "culinaryNote": {
       "en": "Ripe golden persimmon slices meet halved heirloom dark cherry tomatoes, red-veined sorrel, curly parsley, and toasted pine nuts beside a tart cranberry-persimmon dressing.",
       "vi": "Những lát hồng chín vàng ngọt dịu hòa cùng cà chua bi sẫm màu, lá chua gân đỏ, ngò tây xoăn và hạt thông rang thơm bên chén sốt nam việt quất chua thanh.",
-      "ko": "잘 익은 가을 단감 슬라이스에 흑방울토마토, 붉은 잎 소렐, 컬리 파슬리, 구운 잣을 어우르고 상큼한 크랜베리 감 드레싱을 곁들였습니다."
+      "zh": "脆甜秋日甜柿切作半月薄片，与深色传家樱桃番茄、嫩菠菜、红脉酸模及烤松子轻盈层叠，佐以酸甜蔓越莓甜柿油醋汁。"
     },
     "ingredients": [
-      { "name": { "en": "Ripe autumn persimmon", "vi": "Hồng mùa thu chín vừa", "ko": "잘 익은 단감" }, "baseQty": 140, "unit": "g" },
-      { "name": { "en": "Dark heirloom cherry tomatoes", "vi": "Cà chua bi cổ sẫm màu", "ko": "흑방울토마토" }, "baseQty": 80, "unit": "g" },
-      { "name": { "en": "Baby spinach & red-veined sorrel", "vi": "Cải bó xôi non & lá chua gân đỏ", "ko": "어린 시금치와 소렐" }, "baseQty": 45, "unit": "g" },
-      { "name": { "en": "Toasted pine nuts", "vi": "Hạt thông rang", "ko": "구운 잣" }, "baseQty": 15, "unit": "g" },
-      { "name": { "en": "Cranberry-persimmon dressing", "vi": "Sốt nam việt quất & hồng", "ko": "크랜베리 단감 드레싱" }, "baseQty": 30, "unit": "ml" }
+      {
+        "name": {
+          "en": "Ripe autumn persimmon",
+          "vi": "Hồng mùa thu chín vừa",
+          "zh": "熟透秋柿"
+        },
+        "baseQty": 140,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Dark heirloom cherry tomatoes",
+          "vi": "Cà chua bi cổ sẫm màu",
+          "zh": "深色传家樱桃番茄"
+        },
+        "baseQty": 80,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Baby spinach & red-veined sorrel",
+          "vi": "Cải bó xôi non & lá chua gân đỏ",
+          "zh": "嫩菠菜与红脉酸模"
+        },
+        "baseQty": 45,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Toasted pine nuts",
+          "vi": "Hạt thông rang",
+          "zh": "烤松子"
+        },
+        "baseQty": 15,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Cranberry-persimmon dressing",
+          "vi": "Sốt nam việt quất & hồng",
+          "zh": "蔓越莓甜柿油醋汁"
+        },
+        "baseQty": 30,
+        "unit": "ml"
+      }
     ],
     "steps": [
       {
         "en": "Slice firm ripe persimmons into thin half-moons and halve heirloom cherry tomatoes cleanly.",
         "vi": "Thái hồng chín giòn thành lát bán nguyệt mỏng và bổ đôi cà chua bi sẫm màu.",
-        "ko": "단감을 얇은 반달 모양으로 썰고 흑방울토마토는 반으로 자릅니다."
+        "zh": "将脆熟甜柿切成薄半月片，传家樱桃番茄对半切开。"
       },
       {
         "en": "Layer chilled baby spinach, curly parsley, and red-veined sorrel in a matte black coupe bowl, tucking in persimmon and tomatoes.",
         "vi": "Xếp cải bó xôi non, ngò tây xoăn và lá chua gân đỏ trong tô đen mờ, xen kẽ lát hồng và cà chua bi.",
-        "ko": "무광 흑유 볼에 어린 시금치와 컬리 파슬리, 소렐을 깔고 단감과 토마토를 사이사이 담습니다."
+        "zh": "在哑光黑釉深盘中铺上冰镇嫩菠菜、皱叶欧芹与红脉酸模，穿插摆放甜柿与番茄。"
       },
       {
         "en": "Scatter toasted pine nuts across the surface and serve the tart cranberry-persimmon dressing on the side.",
         "vi": "Rắc hạt thông rang lên mặt và dọn kèm chén sốt nam việt quất – hồng riêng bên cạnh.",
-        "ko": "구운 잣을 흩뿌리고 새콤한 크랜베리 단감 드레싱을 곁들여 냅니다."
+        "zh": "表面撒上烤松子，配酸甜蔓越莓甜柿油醋汁一同呈上。"
       }
     ]
   }

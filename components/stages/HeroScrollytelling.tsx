@@ -63,7 +63,7 @@ export function HeroScrollytelling() {
         </div>
 
         {/* Bottom Scroll Cue: 2px progress bar in #68A357 + [ SCROLL TO PREPARE ] */}
-        <div className="flex flex-col items-center gap-gutter-sm">
+        <div className="flex flex-col items-center gap-gutter-sm pb-16 sm:pb-0">
           <div className="w-40 md:w-48 h-[2px] bg-moss overflow-x-clip">
             <motion.div
               id="hero-scroll-progress"

@@ -32,9 +32,9 @@ export const BotanicalNoirTheme = {
   },
   typography: {
     fonts: {
-      display: "'Newsreader', 'Noto Serif KR', Georgia, serif",
-      headline: "'Newsreader', 'Noto Serif KR', Georgia, serif",
-      body: "'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif",
+      display: "'Newsreader', 'Noto Serif SC', Georgia, serif",
+      headline: "'Newsreader', 'Noto Serif SC', Georgia, serif",
+      body: "'Pretendard', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif",
       telemetry: "'JetBrains Mono', monospace",
     },
     scale: {

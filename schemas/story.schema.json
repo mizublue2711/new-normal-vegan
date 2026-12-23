@@ -6,11 +6,11 @@
   "$defs": {
     "localizedString": {
       "type": "object",
-      "required": ["en", "vi", "ko"],
+      "required": ["en", "vi", "zh"],
       "properties": {
         "en": { "type": "string" },
         "vi": { "type": "string" },
-        "ko": { "type": "string" }
+        "zh": { "type": "string" }
       }
     }
   },

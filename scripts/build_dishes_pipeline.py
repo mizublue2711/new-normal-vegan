@@ -291,7 +291,7 @@ CATEGORY_META: dict[str, dict[str, Any]] = {
         "tags": ["sweet", "plant-based", "refined-sugar-free"],
         "en_suffix": "Botanical Sweet",
         "vi_suffix": "Tráng Miệng Chay",
-        "ko_suffix": "비건 디저트",
+        "zh_suffix": "植物甜品",
     },
 }
 
@@ -300,12 +300,12 @@ def translate_ingredient(name: str) -> tuple[str, str, str]:
     en = name.strip()
     low = en.lower()
     if low in INGREDIENT_DICT:
-        vi, ko = INGREDIENT_DICT[low]
-        return en.title(), vi, ko
-    for k, (vi, ko) in sorted(INGREDIENT_DICT.items(), key=lambda x: -len(x[0])):
+        vi, zh = INGREDIENT_DICT[low]
+        return en.title(), vi, zh
+    for k, (vi, zh) in sorted(INGREDIENT_DICT.items(), key=lambda x: -len(x[0])):
         if k in low:
-            return en.title(), vi, ko
-    return en.title(), f"{en.capitalize()} (thực vật)", f"{en.capitalize()} (식물성)"
+            return en.title(), vi, zh
+    return en.title(), f"{en.capitalize()} (thực vật)", f"{en.capitalize()}（植物）"
 
 
 def slugify(text: str) -> str:
@@ -545,10 +545,10 @@ def main() -> None:
 
         ingredients = []
         for i_idx, ing in enumerate(raw_ings):
-            ien, ivi, iko = translate_ingredient(ing)
+            ien, ivi, izh = translate_ingredient(ing)
             ingredients.append(
                 {
-                    "name": {"en": ien, "vi": ivi, "ko": iko},
+                    "name": {"en": ien, "vi": ivi, "zh": izh},
                     "baseQty": 120 if i_idx == 0 else (60 if i_idx == 1 else 25),
                     "unit": "g",
                 }
@@ -558,17 +558,17 @@ def main() -> None:
             {
                 "en": f"Clean and prep {lead_en.lower()} along with accompanying seasonal botanicals, patting dry to preserve crisp texture.",
                 "vi": f"Sơ chế sạch {lead_vi.lower()} cùng các nguyên liệu thực vật đi kèm, để ráo nước nhằm giữ độ giòn tự nhiên.",
-                "ko": f"{lead_ko}와 제철 채소를 깨끗이 손질해 물기를 제거하고 본연의 식감을 살릴 수 있게 준비합니다.",
+                "zh": f"洗净并备好{lead_zh}及搭配的当季蔬果，轻拍沥干水分以保留清脆本味。",
             },
             {
                 "en": "Cook gently over controlled heat with light aromatic seasoning until tender yet vibrant in color.",
                 "vi": "Chế biến nhẹ nhàng ở nhiệt độ vừa phải cùng gia vị thảo mộc để giữ trọn màu sắc tươi và vị thanh ngọt.",
-                "ko": "은은한 불에 허브와 최소한의 양념을 더해 색감과 향이 살아 있도록 조리합니다.",
+                "zh": "以柔和火候佐以清浅香草轻烹，直至熟嫩且色泽依旧鲜活。",
             },
             {
                 "en": f"Compose directly onto a dark stoneware vessel as a balanced {category[:-1] if category.endswith('s') else category} study and serve immediately.",
                 "vi": "Trình bày tinh gọn trên gốm tối màu để tôn sắc độ tự nhiên của nguyên liệu và thưởng thức ngay khi còn ấm.",
-                "ko": "어두운 톤의 세라믹 그릇에 균형감 있게 담아 재료의 색감을 강조하고 바로 즐깁니다.",
+                "zh": f"克制摆盘于哑光深色炻器之中，呈献平衡的植物构图并立即享用。",
             },
         ]
 
@@ -581,8 +581,8 @@ def main() -> None:
                 "category": category,
                 "platingType": plating,
                 "instagramUrl": "https://instagram.com/new_normal_vegan_lala",
-                "title": {"en": title_en, "vi": title_vi, "ko": title_ko},
-                "italicKeyword": {"en": italic_en, "vi": italic_vi, "ko": italic_ko},
+                "title": {"en": title_en, "vi": title_vi, "zh": title_zh},
+                "italicKeyword": {"en": italic_en, "vi": italic_vi, "zh": italic_zh},
                 "telemetry": {
                     "kcal": cmeta["kcal"] + (idx % 5) * 15,
                     "prepMinutes": cmeta["prep"],
@@ -591,7 +591,7 @@ def main() -> None:
                     "tags": cmeta["tags"],
                 },
                 "angles": angles,
-                "culinaryNote": {"en": note_en, "vi": note_vi, "ko": note_ko},
+                "culinaryNote": {"en": note_en, "vi": note_vi, "zh": note_zh},
                 "ingredients": ingredients,
                 "steps": steps,
             }

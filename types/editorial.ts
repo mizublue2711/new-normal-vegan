@@ -1,4 +1,4 @@
-export type Locale = 'en' | 'vi' | 'ko';
+export type Locale = 'en' | 'vi' | 'zh';
 
 export type SeasonKey = 'spring' | 'summer' | 'autumn' | 'winter';
 
@@ -17,7 +17,7 @@ export type ActiveDrawer = 'none' | 'index' | 'recipe';
 export interface LocalizedString {
   en: string;
   vi: string;
-  ko: string;
+  zh: string;
 }
 
 export interface DishTelemetry {

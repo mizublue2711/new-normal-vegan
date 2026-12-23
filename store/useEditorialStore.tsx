@@ -80,7 +80,8 @@ export function EditorialProvider({ children }: { children: React.ReactNode }) {
   const setLang = useCallback((nextLang: Locale) => {
     setLangState(nextLang);
     if (typeof document !== 'undefined') {
-      document.documentElement.setAttribute('lang', nextLang);
+      const htmlLang = nextLang === 'zh' ? 'zh-CN' : nextLang;
+      document.documentElement.setAttribute('lang', htmlLang);
     }
   }, []);
 

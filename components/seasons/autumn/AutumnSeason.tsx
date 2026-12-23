@@ -23,39 +23,6 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-const AUTUMN_COPY = {
-  en: {
-    seasonTag: '[ SEASON 03 // AUTUMN ]',
-    phase1Tag: '[ 01 // PERSIMMON CANOPY ]',
-    phase2Tag: '[ 02 // MOONLIT MEADOW ]',
-    phase3Tag: '[ 03 // MEADOW HEARTH ]',
-    title: 'Under the autumn moon',
-    italicKeyword: 'autumn',
-    subtitle:
-      'Charred cedar pedestal, ripe persimmons, and fragrant wild herbs beneath the full moon.',
-  },
-  vi: {
-    seasonTag: '[ MÙA 03 // THU ]',
-    phase1Tag: '[ 01 // TÁN HỒNG ĐÊM TRĂNG ]',
-    phase2Tag: '[ 02 // ĐỒNG CỎ ÁNH TRĂNG ]',
-    phase3Tag: '[ 03 // BÀN TIỆC ĐỒNG CỎ ]',
-    title: 'Bàn tiệc mùa thu',
-    italicKeyword: 'mùa thu',
-    subtitle:
-      'Đế gỗ trầm, hồng chín mọng và vườn thảo mộc tỏa hương dưới ánh trăng rằm.',
-  },
-  ko: {
-    seasonTag: '[ 계절 03 // 가을 ]',
-    phase1Tag: '[ 01 // 감나무 하늘 ]',
-    phase2Tag: '[ 02 // 달빛 들판 ]',
-    phase3Tag: '[ 03 // 달빛 들판 식탁 ]',
-    title: '달빛 아래 가을 식탁',
-    italicKeyword: '가을',
-    subtitle:
-      '그을린 나무 받침과 잘 익은 감, 향긋한 야생 허브가 보름달 아래 어우러집니다.',
-  },
-} as const;
-
 const TABLE_SRC = '/images/full-table-autumn.webp';
 const TABLE_CRISP_MASK =
   'linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 56%, rgba(0, 0, 0, 0.45) 66%, rgba(0, 0, 0, 0) 74%)';
@@ -64,7 +31,7 @@ const TABLE_BLUR_FOOT_MASK =
 
 function AutumnSeasonContent() {
   const { dishesBySeason, lang } = useEditorialStore();
-  const copy = AUTUMN_COPY[lang];
+  const copy = UI_COPY[lang].seasons.autumn;
   const stageRef = useRef<HTMLElement>(null);
   const reducedMotion = Boolean(useReducedMotion());
 

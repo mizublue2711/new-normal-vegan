@@ -120,7 +120,7 @@ def build_default_dish(
     title = ov.get("title") or {
         "en": readable,
         "vi": readable,
-        "ko": readable,
+        "zh": readable,
     }
     italic_keyword = ov.get("italicKeyword")
     telemetry = ov.get("telemetry") or {
@@ -133,7 +133,7 @@ def build_default_dish(
     culinary_note = ov.get("culinaryNote") or {
         "en": f"Seasonal {season} plant-based study highlighting {readable.lower()} plated in quiet natural shadow.",
         "vi": f"Món thuần chay theo mùa {season} tôn vinh {readable.lower()} trên nền tối tĩnh lặng.",
-        "ko": f"고요한 어둠 위에 담아낸 제철 {season} 식물성 연구, {readable}.",
+        "zh": f"在静谧暗影中呈献的当季 {season} 植物性料理研究：{readable}。",
     }
     ingredients = ov.get("ingredients") or [
         {
@@ -146,12 +146,12 @@ def build_default_dish(
         {
             "en": f"Prepare and wash all fresh seasonal ingredients for {readable}.",
             "vi": f"Sơ chế và rửa sạch các nguyên liệu tươi theo mùa cho món {readable}.",
-            "ko": f"{readable}에 들어갈 제철 재료를 손질하고 씻어 준비합니다.",
+            "zh": f"洗净并备好制作 {readable} 所需的当季新鲜食材。",
         },
         {
             "en": "Compose gently on matte dark stoneware and serve immediately.",
             "vi": "Bày nhẹ nhàng lên gốm tối mờ và thưởng thức ngay.",
-            "ko": "무광 흑유 그릇에 단정히 담아 바로 냅니다.",
+            "zh": "轻盈摆盘于哑光深色炻器上，立即享用。",
         },
     ]
 
@@ -197,7 +197,7 @@ def validate_record(record: dict[str, Any]) -> None:
         raise ValueError(f"Invalid season: {record.get('season')}")
     if record["category"] not in VALID_CATEGORIES:
         raise ValueError(f"Invalid category: {record['category']}")
-    for loc in ("en", "vi", "ko"):
+    for loc in ("en", "vi", "zh"):
         if not record["title"].get(loc):
             raise ValueError(f"Missing title.{loc} on dish {record['id']}")
     if not (1 <= len(record["angles"]) <= 10):
@@ -236,9 +236,9 @@ def sync_project_counts(dishes: list[dict[str, Any]]) -> None:
         new_txt = re.sub(r"(KHÚC DẠO ĐẦU // )\d+( NGHIÊN CỨU PHÍA TRƯỚC)", rf"\g<1>{total_dishes}\g<2>", new_txt)
         new_txt = re.sub(r"(hành lang )\d+( nghiên cứu ẩm thực thực vật)", rf"\g<1>{total_dishes}\g<2>", new_txt)
         new_txt = re.sub(r"(MỤC LỤC // )\d+( NGHIÊN CỨU THỰC VẬT)", rf"\g<1>{total_dishes}\g<2>", new_txt)
-        new_txt = re.sub(r"(아카이브 프렐류드 // )\d+(개 연구 대기 중)", rf"\g<1>{total_dishes}\g<2>", new_txt)
-        new_txt = re.sub(r"(김이 )\d+(개 식물성 미식 아카이브로)", rf"\g<1>{total_dishes}\g<2>", new_txt)
-        new_txt = re.sub(r"(아카이브 인덱스 // )\d+(개 식물성 연구)", rf"\g<1>{total_dishes}\g<2>", new_txt)
+        new_txt = re.sub(r"(档案序章 // 前方 )\d+( 项植物研究)", rf"\g<1>{total_dishes}\g<2>", new_txt)
+        new_txt = re.sub(r"(引出后方 )\d+( 项植物性饮食美学档案)", rf"\g<1>{total_dishes}\g<2>", new_txt)
+        new_txt = re.sub(r"(档案索引 // )\d+( 项植物研究)", rf"\g<1>{total_dishes}\g<2>", new_txt)
         if new_txt != txt:
             copy_path.write_text(new_txt, encoding="utf-8")
             print(f"  [SYNC] Updated archive totals -> {total_dishes} in {copy_path}")

@@ -6,47 +6,92 @@
     "title": {
       "en": "Vietnamese Botanical Phở",
       "vi": "Phở Việt Nam Chay",
-      "ko": "베트남 채소 쌀국수 (포)"
+      "zh": "越南植物河粉"
     },
     "italicKeyword": {
       "en": "Phở",
       "vi": "Phở",
-      "ko": "쌀국수"
+      "zh": "河粉"
     },
     "telemetry": {
       "kcal": 350,
       "prepMinutes": 15,
       "cookMinutes": 35,
       "tempCelsius": 85,
-      "tags": ["spring", "pho", "shiitake", "bok-choy"]
+      "tags": [
+        "spring",
+        "pho",
+        "shiitake",
+        "bok-choy"
+      ]
     },
     "culinaryNote": {
       "en": "Clear amber broth simmered slowly with charred aromatics, scored shiitake caps, and sliced oyster mushrooms ladled over silky flat rice noodles, crisp bok choy, green chili rings, fresh mint, and bright lime.",
       "vi": "Nước dùng hổ phách trong thanh ninh chậm cùng hương thảo mộc nướng, nấm đông cô khía hoa và nấm mỡ thái lát chan nóng lên bánh phở mềm, cải thìa xanh, ớt xanh thái khoanh, bạc hà và chanh tươi.",
-      "ko": "맑은 호박빛 채수에 칼집 낸 표고버섯과 슬라이스 버섯, 부드러운 쌀국수 면, 아삭한 청경채, 청고추, 민트와 라임을 곁들여 정갈하게 담아낸 베트남 비건 쌀국수입니다."
+      "zh": "以炙烤辛香、干香菇与鲜蘑菇慢熬出澄澈琥珀色高汤，滚烫淋入柔滑宽扁河粉、翠嫩小青江菜、青椒圈、薄荷与青柠之中。"
     },
     "ingredients": [
-      { "name": { "en": "Flat rice phở noodles", "vi": "Bánh phở tươi", "ko": "쌀국수 포 면" }, "baseQty": 130, "unit": "g" },
-      { "name": { "en": "Shiitake & button mushrooms", "vi": "Nấm đông cô & nấm mỡ", "ko": "표고 및 양송이버섯" }, "baseQty": 110, "unit": "g" },
-      { "name": { "en": "Baby bok choy", "vi": "Cải thìa non", "ko": "청경채" }, "baseQty": 80, "unit": "g" },
-      { "name": { "en": "Green chili, mint & chives", "vi": "Ớt xanh, bạc hà & hành lá", "ko": "청고추, 민트, 부추" }, "baseQty": 20, "unit": "g" },
-      { "name": { "en": "Fresh lime wedges", "vi": "Chanh tươi cắt múi", "ko": "라임 웨지" }, "baseQty": 2, "unit": "pcs" }
+      {
+        "name": {
+          "en": "Flat rice phở noodles",
+          "vi": "Bánh phở tươi",
+          "zh": "宽扁河粉"
+        },
+        "baseQty": 130,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Shiitake & button mushrooms",
+          "vi": "Nấm đông cô & nấm mỡ",
+          "zh": "香菇与口蘑"
+        },
+        "baseQty": 110,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Baby bok choy",
+          "vi": "Cải thìa non",
+          "zh": "小青江菜"
+        },
+        "baseQty": 80,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Green chili, mint & chives",
+          "vi": "Ớt xanh, bạc hà & hành lá",
+          "zh": "青椒、薄荷与香葱"
+        },
+        "baseQty": 20,
+        "unit": "g"
+      },
+      {
+        "name": {
+          "en": "Fresh lime wedges",
+          "vi": "Chanh tươi cắt múi",
+          "zh": "新鲜青柠角"
+        },
+        "baseQty": 2,
+        "unit": "pcs"
+      }
     ],
     "steps": [
       {
         "en": "Simmer charred ginger, shallot, cinnamon, and star anise with dried mushrooms into a crystal-clear amber broth.",
         "vi": "Ninh gừng nướng, hành tím, quế và hoa hồi cùng nấm khô cho đến khi nước dùng trong thanh màu hổ phách.",
-        "ko": "구운 생강과 샬롯, 시나몬, 팔각을 말린 버섯과 함께 천천히 우려 맑은 호박빛 채수를 만듭니다."
+        "zh": "将炙烤生姜、红葱、肉桂、八角与干香菇一同慢熬，滤出澄澈琥珀色高汤。"
       },
       {
         "en": "Blanch bok choy and flat rice noodles briefly, then nest them in a deep blue-and-white porcelain bowl.",
         "vi": "Chần nhanh cải thìa và bánh phở rồi xếp gọn vào tô gốm viền xanh trắng.",
-        "ko": "청경채와 쌀국수 면을 가볍게 데쳐 청화 백자 그릇에 단정히 담습니다."
+        "zh": "将小青江菜与宽扁河粉快速焯烫，整齐码入青花深碗之中。"
       },
       {
         "en": "Top with scored shiitake, sliced mushrooms, green chili rings, mint, and chives; pour piping-hot broth over and serve with lime.",
         "vi": "Xếp nấm đông cô khía hoa, nấm thái lát, ớt xanh, bạc hà và hành lá; chan nước dùng nóng và dùng kèm chanh tươi.",
-        "ko": "표고버섯과 슬라이스 버섯, 청고추, 민트, 부추를 올린 뒤 뜨거운 채수를 붓고 라임과 함께 냅니다."
+        "zh": "放上雕花香菇、切片口蘑、青椒圈、薄荷与香葱，浇上滚烫高汤并配青柠角呈上。"
       }
     ]
   }
