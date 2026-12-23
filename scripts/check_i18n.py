@@ -151,8 +151,10 @@ def check_ui_copy_italics(path: Path, locales: list[str], errors: list[str]) -> 
                 check_italic_pair(tm.group(1), km.group(1), f"{path.name}[{loc}].{t_key}", errors)
                 pairs_checked += 1
 
+        seasons_block_m = re.search(r"(?s)\n    seasons:\s*\{(.*?)\n    \},", block)
+        seasons_scope = seasons_block_m.group(1) if seasons_block_m else ""
         for season in ("summer", "autumn", "winter"):
-            sm = re.search(rf"(?s)\b{season}:\s*\{{(.*?)\n      \}},", block)
+            sm = re.search(rf"(?s)\b{season}:\s*\{{(.*?)\n      \}},", seasons_scope)
             if not sm:
                 errors.append(f"[MISSING] {path.name}[{loc}].seasons.{season}")
                 continue

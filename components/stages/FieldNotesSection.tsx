@@ -5,6 +5,7 @@ import { UI_COPY } from '@/data/ui-copy';
 import { useEditorialStore } from '@/store/useEditorialStore';
 import { TelemetryTag } from '@/components/primitives/TelemetryTag';
 import { VignetteMedia } from '@/components/primitives/VignetteMedia';
+import { EarthStemIcon } from '@/components/primitives/BotanicalIcons';
 
 /**
  * Dedicated long-form editorial reading section placed below the seasonal strips.
@@ -22,10 +23,13 @@ export function FieldNotesSection() {
       className="relative z-10 w-full border-b border-moss/80 overflow-x-clip glass-corridor"
     >
       {/* Section Masthead Bar */}
-      <div className="px-gutter-md md:px-gutter-lg py-gutter-sm md:py-gutter-md border-b border-moss/80 flex items-center justify-between gap-gutter-sm glass-panel">
-        <TelemetryTag tone="sage" className="truncate">
-          {copy.storiesMasthead}
-        </TelemetryTag>
+      <div className="px-gutter-md md:px-gutter-lg py-gutter-sm md:py-gutter-md border-b border-moss/40 flex items-center justify-between gap-gutter-sm glass-panel">
+        <span className="inline-flex items-center gap-1.5 min-w-0">
+          <EarthStemIcon size={14} className="text-chlorophyll/85 shrink-0" />
+          <TelemetryTag tone="sage" className="truncate">
+            {copy.storiesMasthead}
+          </TelemetryTag>
+        </span>
         <TelemetryTag tone="sage" className="hidden sm:inline">
           {copy.storiesCount}
         </TelemetryTag>
@@ -56,7 +60,7 @@ export function FieldNotesSection() {
                 fallbackTitle={story.title[lang]}
               />
               {story.media.isLiveShot ? (
-                <div className="absolute top-gutter-sm left-gutter-sm bg-abyss/85 border border-moss px-gutter-sm py-gutter-xs flex items-center gap-gutter-xs z-10">
+                <div className="absolute top-gutter-sm left-gutter-sm bg-abyss/65 backdrop-blur-sm px-gutter-sm py-gutter-xs flex items-center gap-1.5 z-10">
                   <span
                     className="w-1.5 h-1.5 bg-chlorophyll inline-block shrink-0"
                     aria-hidden="true"

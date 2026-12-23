@@ -15,10 +15,29 @@ export interface SeasonShowcaseCopy {
   ingredientsTelemetry?: string;
 }
 
+export type SeasonMenuTargetKey =
+  | 'intro'
+  | 'spring'
+  | 'summer'
+  | 'autumn'
+  | 'winter'
+  | 'fieldNotes';
+
+export interface SeasonMenuCopy {
+  triggerAriaLabel: string;
+  navAriaLabel: string;
+  activeSuffix: string;
+  items: Record<
+    SeasonMenuTargetKey,
+    { index: string; label: string; meta: string }
+  >;
+}
+
 export interface UiCopyEntry {
   headerBrand: string;
   headerBrandMobile: string;
   headerArchive: string;
+  seasonMenu: SeasonMenuCopy;
   heroKicker: string;
   heroHeadline: string;
   heroHeadlineItalic: string;
@@ -80,6 +99,19 @@ export const UI_COPY: Record<Locale, UiCopyEntry> = {
     headerBrand: '[ NEW NORMAL // VEGAN EDITORIAL ]',
     headerBrandMobile: '[ NEW NORMAL // VEGAN ]',
     headerArchive: '[ ARCHIVE: 1,000 ]',
+    seasonMenu: {
+      triggerAriaLabel: 'Open season navigation menu',
+      navAriaLabel: 'Season navigation',
+      activeSuffix: 'NOW',
+      items: {
+        intro: { index: '00', label: 'INTRO', meta: 'CANOPY GATE' },
+        spring: { index: '01', label: 'SPRING', meta: 'UDON & BROTH' },
+        summer: { index: '02', label: 'SUMMER', meta: 'MOSSY ISLAND' },
+        autumn: { index: '03', label: 'AUTUMN', meta: 'MOONLIT TABLE' },
+        winter: { index: '04', label: 'WINTER', meta: 'MULLED WINE' },
+        fieldNotes: { index: '05', label: 'FIELD NOTES', meta: 'DAILY STORIES' },
+      },
+    },
     heroKicker: '[ ISSUE 014 // VEGETABLE UDON STUDY ]',
     heroHeadline: 'Hand-cut udon, botanical broth',
     heroHeadlineItalic: 'botanical broth',
@@ -181,7 +213,7 @@ export const UI_COPY: Record<Locale, UiCopyEntry> = {
     ingredientsLabel: '[ INGREDIENTS ]',
     preparationLabel: '[ PREPARATION ]',
     stepLabel: 'STEP',
-    backToTop: '[ ↑ BACK TO TOP ]',
+    backToTop: '↑ BACK TO TOP',
     categories: {
       all: 'ALL',
       bowls: 'BOWLS',
@@ -194,6 +226,19 @@ export const UI_COPY: Record<Locale, UiCopyEntry> = {
     headerBrand: '[ NEW NORMAL // TẠP CHÍ THỰC VẬT ]',
     headerBrandMobile: '[ NEW NORMAL // VEGAN ]',
     headerArchive: '[ LƯU TRỮ: 1,000 ]',
+    seasonMenu: {
+      triggerAriaLabel: 'Mở menu chuyển mùa',
+      navAriaLabel: 'Điều hướng các mùa',
+      activeSuffix: 'HIỆN TẠI',
+      items: {
+        intro: { index: '00', label: 'MỞ ĐẦU', meta: 'CỔNG RỪNG' },
+        spring: { index: '01', label: 'XUÂN', meta: 'MÌ UDON' },
+        summer: { index: '02', label: 'HẠ', meta: 'ĐẢO RÊU' },
+        autumn: { index: '03', label: 'THU', meta: 'BÀN TIỆC TRĂNG' },
+        winter: { index: '04', label: 'ĐÔNG', meta: 'VANG NÓNG' },
+        fieldNotes: { index: '05', label: 'GHI CHÉP', meta: 'CHUYỆN ĐỜI THƯỜNG' },
+      },
+    },
     heroKicker: '[ SỐ 014 // NGHIÊN CỨU MÌ UDON RAU CỦ ]',
     heroHeadline: 'Mì Udon, nước dùng thảo mộc',
     heroHeadlineItalic: 'thảo mộc',
@@ -295,7 +340,7 @@ export const UI_COPY: Record<Locale, UiCopyEntry> = {
     ingredientsLabel: '[ NGUYÊN LIỆU ]',
     preparationLabel: '[ CÁCH THỰC HIỆN ]',
     stepLabel: 'BƯỚC',
-    backToTop: '[ ↑ VỀ ĐẦU TRANG ]',
+    backToTop: '↑ VỀ ĐẦU TRANG',
     categories: {
       all: 'TẤT CẢ',
       bowls: 'MÓN TÔ',
@@ -308,6 +353,19 @@ export const UI_COPY: Record<Locale, UiCopyEntry> = {
     headerBrand: '[ NEW NORMAL // 植物美学刊 ]',
     headerBrandMobile: '[ NEW NORMAL // VEGAN ]',
     headerArchive: '[ 档案: 1,000 ]',
+    seasonMenu: {
+      triggerAriaLabel: '打开四季导航菜单',
+      navAriaLabel: '四季导航',
+      activeSuffix: '当前',
+      items: {
+        intro: { index: '00', label: '序章', meta: '树冠入口' },
+        spring: { index: '01', label: '春', meta: '手工乌冬' },
+        summer: { index: '02', label: '夏', meta: '青苔石岛' },
+        autumn: { index: '03', label: '秋', meta: '月下秋席' },
+        winter: { index: '04', label: '冬', meta: '冬日热红酒' },
+        fieldNotes: { index: '05', label: '田野笔记', meta: '日常故事' },
+      },
+    },
     heroKicker: '[ 第014期 // 蔬菜乌冬档案 ]',
     heroHeadline: '手工乌冬，草本高汤',
     heroHeadlineItalic: '草本高汤',
@@ -409,7 +467,7 @@ export const UI_COPY: Record<Locale, UiCopyEntry> = {
     ingredientsLabel: '[ 食材 ]',
     preparationLabel: '[ 制作步骤 ]',
     stepLabel: '步骤',
-    backToTop: '[ ↑ 返回顶部 ]',
+    backToTop: '↑ 返回顶部',
     categories: {
       all: '全部',
       bowls: '碗装',

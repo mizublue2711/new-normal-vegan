@@ -12,6 +12,7 @@ import { SeasonalChamber } from '@/components/primitives/SeasonalChamber';
 import { SeasonalDishStrip } from '@/components/primitives/SeasonalDishStrip';
 import { ScrollPartingHeadline } from '@/components/primitives/ScrollPartingHeadline';
 import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { MoonLeafIcon } from '@/components/primitives/BotanicalIcons';
 import { UI_COPY } from '@/data/ui-copy';
 import { SEASON_STRIP_IDS } from '@/lib/season-resolver';
 import { useEditorialStore } from '@/store/useEditorialStore';
@@ -277,7 +278,10 @@ function AutumnSeasonContent() {
               }}
             />
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-              <TelemetryTag tone="chlorophyll">{copy.seasonTag}</TelemetryTag>
+              <span className="inline-flex items-center gap-1.5">
+                <MoonLeafIcon size={14} className="text-chlorophyll/85 shrink-0" />
+                <TelemetryTag tone="chlorophyll">{copy.seasonTag}</TelemetryTag>
+              </span>
               <TelemetryTag tone="sage">{activePhaseTag}</TelemetryTag>
             </div>
             <ScrollPartingHeadline

@@ -6,6 +6,7 @@ import { UI_COPY } from '@/data/ui-copy';
 import { useEditorialStore } from '@/store/useEditorialStore';
 import { useUdonIntroReveal } from '@/components/stages/UdonIntroRevealContext';
 import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { SproutWoodIcon } from '@/components/primitives/BotanicalIcons';
 import { ScrollPartingHeadline } from '@/components/primitives/ScrollPartingHeadline';
 
 export function HeroScrollytelling() {
@@ -44,12 +45,15 @@ export function HeroScrollytelling() {
         style={{ opacity: copyOpacity }}
         className="sticky top-14 z-30 h-[calc(100vh-3.5rem)] flex flex-col items-center justify-between px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl overflow-x-clip pointer-events-none"
       >
-        <TelemetryTag
-          tone="sage"
-          className="text-center whitespace-normal sm:whitespace-nowrap bg-abyss/55 backdrop-blur-sm border border-moss/60 px-gutter-sm py-gutter-xs"
-        >
-          {copy.heroKicker}
-        </TelemetryTag>
+        <div className="inline-flex items-center justify-center gap-1.5 bg-abyss/30 backdrop-blur-[2px] border-b border-moss/40 px-gutter-sm py-gutter-xs">
+          <SproutWoodIcon size={13} className="text-chlorophyll/85 shrink-0" />
+          <TelemetryTag
+            tone="sage"
+            className="text-center whitespace-normal sm:whitespace-nowrap"
+          >
+            {copy.heroKicker}
+          </TelemetryTag>
+        </div>
 
         <div className="w-full max-w-[90rem] mx-auto">
           <ScrollPartingHeadline

@@ -20,6 +20,7 @@ const CanopyGlassLogoOverlay = dynamic(
 import { UdonIntroRevealContext } from '@/components/stages/UdonIntroRevealContext';
 import { PedestalDebugOverlay } from '@/components/debug/PedestalDebugOverlay';
 import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { EnsoIcon } from '@/components/primitives/BotanicalIcons';
 import { UI_COPY } from '@/data/ui-copy';
 import { useEditorialStore } from '@/store/useEditorialStore';
 import {
@@ -536,7 +537,8 @@ export function UdonScrollJourney({ children }: { children: React.ReactNode }) {
             style={{ opacity: entryCueOpacity }}
             className="fixed inset-x-0 bottom-0 z-[29] flex justify-center px-gutter-md pb-16 sm:pb-10 pointer-events-none select-none"
           >
-            <div className="border border-moss/70 bg-abyss/70 backdrop-blur-sm px-gutter-md py-gutter-sm whitespace-nowrap">
+            <div className="bg-abyss/40 backdrop-blur-sm border-b border-moss/40 px-gutter-md py-gutter-xs flex items-center gap-2 whitespace-nowrap">
+              <EnsoIcon size={13} className="text-chlorophyll/80 shrink-0" />
               <TelemetryTag tone="sage" className="motion-safe:animate-pulse">
                 {copy.canopyEntryCue}
               </TelemetryTag>

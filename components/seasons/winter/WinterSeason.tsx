@@ -14,6 +14,7 @@ import { SeasonalChamber } from '@/components/primitives/SeasonalChamber';
 import { SeasonalDishStrip } from '@/components/primitives/SeasonalDishStrip';
 import { ScrollPartingHeadline } from '@/components/primitives/ScrollPartingHeadline';
 import { TelemetryTag } from '@/components/primitives/TelemetryTag';
+import { HearthEmberIcon } from '@/components/primitives/BotanicalIcons';
 import { WinterEmbersLayer } from '@/components/seasons/winter/WinterEmbersLayer';
 import { solveWinterLanding } from '@/data/winter-calibration';
 import { UI_COPY } from '@/data/ui-copy';
@@ -370,7 +371,10 @@ function WinterSeasonContent() {
           {/* Top phase telemetry tags clear of HudHeader (56px) */}
           <div className="pointer-events-none absolute inset-x-0 top-16 md:top-20 z-30 flex flex-col items-center px-gutter-md md:px-gutter-lg">
             <div className="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-xs">
-              <TelemetryTag tone="chlorophyll">{copy.seasonTag}</TelemetryTag>
+              <span className="inline-flex items-center gap-1.5">
+                <HearthEmberIcon size={14} className="text-chlorophyll/85 shrink-0" />
+                <TelemetryTag tone="chlorophyll">{copy.seasonTag}</TelemetryTag>
+              </span>
               <TelemetryTag tone="sage">{activePhaseTag}</TelemetryTag>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { UI_COPY } from '@/data/ui-copy';
 import { useEditorialStore } from '@/store/useEditorialStore';
 import { TelemetryTag } from '@/components/primitives/TelemetryTag';
 import { LocalizedTitle } from '@/components/primitives/LocalizedTitle';
+import { SproutWoodIcon } from '@/components/primitives/BotanicalIcons';
 
 export function UdonFinale() {
   const { lang } = useEditorialStore();
@@ -27,10 +28,13 @@ export function UdonFinale() {
       />
 
       {/* z-30: Top Prelude Telemetry Bar */}
-      <div className="relative z-30 w-full flex items-center justify-between gap-gutter-sm border-b border-moss/70 pb-gutter-sm">
-        <TelemetryTag tone="chlorophyll" className="truncate">
-          {copy.finaleTelemetry}
-        </TelemetryTag>
+      <div className="relative z-30 w-full flex items-center justify-between gap-gutter-sm border-b border-moss/40 pb-gutter-sm">
+        <span className="inline-flex items-center gap-1.5 min-w-0">
+          <SproutWoodIcon size={13} className="text-chlorophyll/85 shrink-0" />
+          <TelemetryTag tone="chlorophyll" className="truncate">
+            {copy.finaleTelemetry}
+          </TelemetryTag>
+        </span>
         <TelemetryTag tone="sage" className="hidden sm:inline shrink-0">
           [ FOOD_DROPPING // 063 FRAMES ]
         </TelemetryTag>
@@ -44,8 +48,8 @@ export function UdonFinale() {
       />
 
       {/* z-30: Bottom Quiet Editorial Caption & Corridor Cue (cleared above FloatingIndexTrigger) */}
-      <div className="relative z-30 w-full border-t border-moss/70 pt-gutter-md md:pt-gutter-lg pb-16 md:pb-14 flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-        <div className="flex flex-col gap-gutter-xs max-w-xl glass-stage px-gutter-md py-gutter-sm border">
+      <div className="relative z-30 w-full border-t border-moss/40 pt-gutter-md md:pt-gutter-lg pb-16 md:pb-14 flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div className="flex flex-col gap-gutter-xs max-w-xl glass-stage px-gutter-md py-gutter-sm border-l border-moss/50">
           <h2
             className="type-display-dish text-cream text-balance"
             data-design-text-token="display-dish"

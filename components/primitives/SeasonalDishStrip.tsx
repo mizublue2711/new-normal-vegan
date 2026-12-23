@@ -461,7 +461,7 @@ export function SeasonalDishStrip({
                               setActiveDishId(dish.id);
                               openRecipeDrawer(dish.id);
                             }}
-                            className="shrink-0 pb-1 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
+                            className="shrink-0 border border-moss/70 px-gutter-sm py-1 hover:border-chlorophyll transition-colors duration-150 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-chlorophyll"
                           >
                             <TelemetryTag
                               tone="chlorophyll"
